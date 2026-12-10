@@ -1,6 +1,10 @@
-# Built-in fallback
+# Built-in fallback and standalone mode
 
-Read only the section for a routed skill that is not installed. Tell the developer which skill was missing and that this shorter fallback was used; installing the companion skills ([INSTALL.md](../INSTALL.md)) gives the full version. These are minimums, not replacements.
+Read only the section for a routed skill that is not installed. These are minimums, not replacements; the full kit of companion skills ([INSTALL.md](../INSTALL.md)) gives the complete versions.
+
+- **One companion missing** from an otherwise full install: tell the developer which one, and that this shorter fallback was used.
+- **Standalone mode** (no companions installed, for example the plugin install): these sections are the normal path. Mention once per conversation that the full kit would add depth, then use them without repeating it.
+- Either way, never claim a companion ran, and label checks a companion would have run as not run.
 
 ## Discovery and planning
 

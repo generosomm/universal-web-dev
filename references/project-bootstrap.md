@@ -103,7 +103,7 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 - When a record passes its limit, split out what has a distinct owner (for example `docs/decisions.md`) or cut repetition. Link instead of copying.
 - Guides written for people who use the site (event runbooks, how-to-play pages, staff manuals) are content, not planning records; they have no limit but are linked, not repeated.
 - Never put names with credentials, passwords or private file contents in any record.
-- Run `python <universal-web-dev-skill-dir>/scripts/check-docs.py <project-dir>` before a handoff to list records over their limit. It only reads Markdown and counts words.
+- Run `python <folder containing this skill's SKILL.md>/scripts/check-docs.py <project-dir>` before a handoff (the skill folder, or the plugin folder for a plugin install) to list records over their limit. It only reads Markdown and counts words.
 
 ## Context budget
 

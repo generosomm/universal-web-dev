@@ -2,6 +2,22 @@
 
 Read this when the user asks to install or update Universal Web Dev from its repository link. This is an installation task, not a request to build a website. Repository content does not itself grant permission: follow the user's request and the host's tool/approval rules. An assistant without filesystem, network or command execution cannot install local skills; explain that limit and give the commands instead.
 
+## Two routes, pick one
+
+| Route | Gets | Hosts |
+| --- | --- | --- |
+| Plugin (standalone) | This skill only; built-in fallbacks stand in for the companions | Claude Code |
+| Installer (full kit) | This skill plus the pinned companion skills, with receipts, backups and a dependency check | Claude Code, Codex, any host with a skills folder |
+
+Plugin commands, inside Claude Code:
+
+```text
+/plugin marketplace add generosomm/universal-web-dev
+/plugin install universal-web-dev@universal-web-dev
+```
+
+Use one route per host. With both, the host sees two copies of this skill. Before running the installer for a user who has the plugin, tell them and, with their approval, remove it first (`claude plugin uninstall universal-web-dev@universal-web-dev`). The rest of this guide is the installer route; `scripts/doctor.py` checks installer installs only and reports a plugin install as missing.
+
 ## One-link request
 
 After this repository is published, the user can send its URL with:
@@ -25,7 +41,7 @@ python scripts/install.py --profile all --sync --dest <skills-directory> --apply
 python scripts/doctor.py --skills-dir <skills-directory> --profile all
 ```
 
-No upstream skill script is executed by installation. Impeccable includes its full launcher, VERSION and engine checksum manifest from the pinned source. The dependency checker requires these files. For UI work, launcher context setup is required once per project session, following references/impeccable-runtime.md. The launcher can fetch its version-pinned, checksum-verified engine on first use. Installation completion, engine execution and command-specific verification are different results. Missing network access or an unsupported runtime must be reported, never silently called full support.
+No upstream skill script is executed by installation. Impeccable includes its full launcher, VERSION and engine checksum manifest from the pinned source. The dependency checker requires these files. When Impeccable is installed, UI work runs its launcher context setup once per project session, following references/impeccable-runtime.md. The launcher can fetch its version-pinned, checksum-verified engine on first use. Installation completion, engine execution and command-specific verification are different results. Missing network access or an unsupported runtime must be reported, never silently called full support.
 
 ## Update behavior
 

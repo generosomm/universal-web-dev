@@ -1,6 +1,6 @@
-# Required Impeccable runtime for UI work
+# Impeccable runtime for UI work
 
-The full Impeccable skill, including its launchers, VERSION and engine checksum manifest, ships in core and in the default all-skills installation. Do not substitute a guidance-only installation or skip setup by choice. Backend-only, copy-only and non-UI work do not need a design runtime.
+Applies when `impeccable` is installed. The full Impeccable skill, including its launchers, VERSION and engine checksum manifest, ships in the installer's core profile and in the default all-skills installation; standalone mode has no Impeccable and uses the design sections of [fallback](fallback.md). When it is installed, do not substitute a guidance-only installation or skip setup by choice. Backend-only, copy-only and non-UI work do not need a design runtime.
 
 1. Resolve the actual installed Impeccable skill folder and read its SKILL.md. From the user's project directory, run `<impeccable-skill-dir>/scripts/impeccable context` once per project session, or its `scripts/impeccable.cmd context` on Windows. Follow its applicable reference instructions and read craft-floor immediately before editing UI. Preserve the existing design unless a redesign was requested.
 2. The upstream launcher can fetch its VERSION-pinned engine on first use and checks downloaded binaries against the checksum manifest shipped in the commit-pinned skill. This is runtime setup, separate from copying skill files. Respect host permissions and explicit offline/network restrictions. Never disable checksum verification, substitute an unpinned latest binary, or set an executable/download override just to make setup pass.

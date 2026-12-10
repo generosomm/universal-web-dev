@@ -15,7 +15,7 @@ The rules behind SKILL.md's "Always" list. Read once per conversation, before lo
 - `using-superpowers` is not a second router: its broad relevance rule does not add rows to the routing table.
 - `brainstorming` supplies interview techniques; [discovery](discovery.md) decides approval and [bootstrap](project-bootstrap.md) decides document size. `writing-plans` supplies sequencing, with no extra execution-choice question after "proceed".
 - Companion fixed spec paths, commits, reviewer agents and exact response formats apply only when the task needs them and the developer allows them. Preserve upstream files.
-- A routed skill that is not installed: say which one, use its [fallback](fallback.md) section, and never claim it ran.
+- A routed skill that is not installed: use its [fallback](fallback.md) section and never claim it ran. Name a single missing companion in an otherwise full install; in standalone mode (no companions), mention the full kit once per conversation instead.
 - When a provider-specific need appears, check [stack packs](stack-packs.md) once and offer a relevant missing pack. Install only with approval. For anything else uncovered, see [more skills](more-skills.md).
 
 ## Honesty

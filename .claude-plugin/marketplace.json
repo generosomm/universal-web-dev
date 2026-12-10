@@ -1,0 +1,16 @@
+{
+  "name": "universal-web-dev",
+  "description": "Universal Web Dev: one skill that plans, builds and checks websites, including client projects.",
+  "owner": {
+    "name": "generosomm",
+    "url": "https://github.com/generosomm"
+  },
+  "plugins": [
+    {
+      "name": "universal-web-dev",
+      "source": "./",
+      "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Works on its own; the full kit of pinned companion skills is optional.",
+      "category": "development"
+    }
+  ]
+}

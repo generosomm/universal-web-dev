@@ -14,7 +14,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-186B53?style=flat-square)](LICENSE)
 
-**[Install](#install-in-one-message)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
+**[Install](#install)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
 
 </div>
 
@@ -32,9 +32,25 @@ It supports portfolios, landing pages, shops, booking systems, dashboards and fu
 
 <br>
 
-## Install in one message
+## Install
 
-Paste this into Claude Code, Codex or any coding assistant that can run commands:
+### Quick start in Claude Code
+
+1. In Claude Code, run these two commands:
+
+   ```text
+   /plugin marketplace add generosomm/universal-web-dev
+   /plugin install universal-web-dev@universal-web-dev
+   ```
+
+2. Run `/reload-plugins`, or restart Claude Code.
+3. Describe your website: `use universal-web-dev to plan a site for my bakery`.
+
+This installs the skill on its own (standalone mode). It works straight away, using short built-in versions of the companion techniques for design, debugging and testing. It adds about 110 tokens to each session until a web task loads it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
+
+### Full kit in one message
+
+For the full kit (this skill plus 33 pinned companion skills), or for Codex and other assistants, paste this into any coding assistant that can run commands:
 
 ```text
 install or update universal-web-dev and all of its skills from:
@@ -46,6 +62,7 @@ Your assistant downloads this skill and the 33 skills it uses, each from a revie
 
 - Updating later? Send the same message. Skills you edited or installed another way are kept and listed in the report, and never overwritten.
 - Want a smaller setup? Say "core skills" instead of "all of its skills".
+- Pick one route. If you already installed the plugin, remove it first (`/plugin uninstall universal-web-dev@universal-web-dev`), or your assistant will see the skill twice.
 
 <details>
 <summary><strong>Install it yourself instead</strong></summary>
@@ -82,7 +99,7 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 
 **The official expert for your stack.** It recognizes WordPress, Shopify, Laravel, Svelte, React, Stripe, Sanity, Prisma and more, and offers the official skill from that tool's maker, where one exists. See [works with your stack](#works-with-your-stack).
 
-**Useful from the first minute.** If a companion skill isn't installed yet, it says so and uses a short built-in version of the essentials, so it still works on its own.
+**Useful from the first minute.** Installed on its own, it uses short built-in versions of the companion techniques and mentions once that the full kit adds depth. In the full kit, if one companion is missing, it says which and uses the built-in version for that part.
 
 ### Why it's different
 
@@ -201,7 +218,7 @@ The checks caught five real bugs before it was finished, including a script erro
 After installing, there are two ways to start:
 
 - Just describe web work. The skill turns on by itself when your request is about a website or a web app.
-- Call it by name: type `/universal-web-dev` in Claude Code or `$universal-web-dev` in Codex, followed by what you want.
+- Call it by name: type `/universal-web-dev` in Claude Code and pick it from the menu, or `$universal-web-dev` in Codex, followed by what you want.
 
 Then talk to it the way you'd brief a developer. For example:
 
@@ -272,7 +289,7 @@ Existing projects keep their own structure. See [project bootstrap](references/p
 Planning files have size limits so they stay readable: 400 words for each brief and sprint record, and 150 for the current handoff, which is rewritten rather than added to. To list the files over their limit, run this from your project folder:
 
 ```sh
-python <skills-folder>/universal-web-dev/scripts/check-docs.py .
+python <universal-web-dev folder>/scripts/check-docs.py .
 ```
 
 </details>
@@ -435,7 +452,7 @@ No. Once it's working on a project, it keeps using the workflow for that project
 
 <br>
 
-You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it with [one message](#install-in-one-message) and keep working the way you already do.
+You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it with [two commands or one message](#install) and keep working the way you already do.
 
 </details>
 
