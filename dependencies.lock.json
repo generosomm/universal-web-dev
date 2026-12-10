@@ -363,6 +363,24 @@
           "path": "skills/supabase-postgres-best-practices"
         }
       ]
+    },
+    {
+      "id": "owasp-security",
+      "profiles": [
+        "core"
+      ],
+      "repo": "agamm/claude-code-owasp",
+      "ref": "1ae29cb22518560e3625d77f2ae64f61647d9201",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "skills": [
+        {
+          "name": "owasp-security",
+          "path": ".claude/skills/owasp-security"
+        }
+      ]
     }
   ]
 }

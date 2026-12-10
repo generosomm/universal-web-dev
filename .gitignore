@@ -6,3 +6,6 @@ artifacts/
 *.local
 .env
 .env.*
+
+# Eval run output
+evals/results/

@@ -9,12 +9,12 @@
 
 [![Checks](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml/badge.svg)](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml)
 ![Price](https://img.shields.io/badge/price-free-17703f?style=flat-square)
-![Skills](https://img.shields.io/badge/skills-33%20pinned-17703f?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-34%20pinned-17703f?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-0d1411?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-186B53?style=flat-square)](LICENSE)
 
-**[Install](#install-in-one-message)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
+**[Install](#install)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
 
 </div>
 
@@ -24,7 +24,7 @@
 
 If you've asked an AI to build a website, you've probably seen the result: a centred headline, three icon cards and a soft gradient. It also tends to skip the boring parts that make a site ready to launch, like colour contrast, phone layouts, broken links and secrets left in the browser.
 
-Universal Web Dev is one free skill you add to your coding assistant. It routes each task to relevant guidance from 33 pinned community skills. Start with a simple idea, refine the plan together, then build features with recorded verification. Ask for a **Launch Readiness Score** to see checked results, coverage and unresolved launch work.
+Universal Web Dev is one free skill you add to your coding assistant. It routes each task to relevant guidance from 34 pinned community skills. Start with a simple idea, refine the plan together, then build features with recorded verification. Ask for a **Launch Readiness Score** to see checked results, coverage and unresolved launch work.
 
 It supports portfolios, landing pages, shops, booking systems, dashboards and full-stack apps across stacks. It preserves your existing technology and can recommend a suitable default if you want it to choose. Unfamiliar platforms need current documentation and actual verification; no skill guarantees every feature or platform.
 
@@ -32,9 +32,25 @@ It supports portfolios, landing pages, shops, booking systems, dashboards and fu
 
 <br>
 
-## Install in one message
+## Install
 
-Paste this into Claude Code, Codex or any coding assistant that can run commands:
+### Quick start in Claude Code
+
+1. In Claude Code, run these two commands:
+
+   ```text
+   /plugin marketplace add generosomm/universal-web-dev
+   /plugin install universal-web-dev@universal-web-dev
+   ```
+
+2. Run `/reload-plugins`, or restart Claude Code.
+3. Describe your website: `use universal-web-dev to plan a site for my bakery`.
+
+This installs the skill and its 34 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The skill names and descriptions add about 2,500 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
+
+### Full kit in one message
+
+For Codex and other assistants, or to install into a skills folder instead of as a plugin, paste this into any coding assistant that can run commands:
 
 ```text
 install or update universal-web-dev and all of its skills from:
@@ -42,10 +58,11 @@ https://github.com/generosomm/universal-web-dev
 follow INSTALL.md, preserve my customized skills, and report what changed.
 ```
 
-Your assistant downloads this skill and the 33 skills it uses, each from a reviewed, pinned commit. Then it runs a check and tells you what it installed. Restart or refresh your assistant afterwards so it picks up the new skills.
+Your assistant downloads this skill and the 34 skills it uses, each from a reviewed, pinned commit. Then it runs a check and tells you what it installed. Restart or refresh your assistant afterwards so it picks up the new skills.
 
 - Updating later? Send the same message. Skills you edited or installed another way are kept and listed in the report, and never overwritten.
 - Want a smaller setup? Say "core skills" instead of "all of its skills".
+- Pick one route. If you already installed the plugin, remove it first (`/plugin uninstall universal-web-dev@universal-web-dev`), or your assistant will see the skill twice.
 
 <details>
 <summary><strong>Install it yourself instead</strong></summary>
@@ -82,7 +99,7 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 
 **The official expert for your stack.** It recognizes WordPress, Shopify, Laravel, Svelte, React, Stripe, Sanity, Prisma and more, and offers the official skill from that tool's maker, where one exists. See [works with your stack](#works-with-your-stack).
 
-**Useful from the first minute.** If a companion skill isn't installed yet, it says so and uses a short built-in version of the essentials, so it still works on its own.
+**The whole kit, every time.** Its 34 companion skills are required and install with it. If one goes missing, it stops, names it and gives the install command, and continues with a shorter built-in version only if you say so.
 
 ### Why it's different
 
@@ -173,8 +190,10 @@ Each item is marked done, pending, or "doesn't apply" with a reason, so a portfo
 | HTTPS and secure sessions | Sitemap and robots.txt | Phone, tablet and desktop layouts |
 | Cookie consent only where needed | Heading order and structured data | Custom 404 and no broken links |
 | Form validation and spam protection | Hreflang for multilingual sites | Fast pages: images, slow scripts |
+| Server-side access checks and database rules | 301 redirects when URLs change | Uptime alerts and tested backups |
+| Security headers, dependency audit, AI-feature limits | Search Console and local business details | Domain and accounts in the owner's name |
 
-See the full checklist in [website readiness](references/website-readiness.md). The [Launch Readiness Score](#launch-readiness-score) turns it into a number.
+See the full checklist in [website readiness](references/website-readiness.md) and the security defaults by site type in [security](references/security.md), mapped to the OWASP Top 10:2025. The [Launch Readiness Score](#launch-readiness-score) turns it into a number.
 
 <br>
 
@@ -201,7 +220,7 @@ The checks caught five real bugs before it was finished, including a script erro
 After installing, there are two ways to start:
 
 - Just describe web work. The skill turns on by itself when your request is about a website or a web app.
-- Call it by name: type `/universal-web-dev` in Claude Code or `$universal-web-dev` in Codex, followed by what you want.
+- Call it by name: type `/universal-web-dev` in Claude Code and pick it from the menu, or `$universal-web-dev` in Codex, followed by what you want.
 
 Then talk to it the way you'd brief a developer. For example:
 
@@ -272,7 +291,7 @@ Existing projects keep their own structure. See [project bootstrap](references/p
 Planning files have size limits so they stay readable: 400 words for each brief and sprint record, and 150 for the current handoff, which is rewritten rather than added to. To list the files over their limit, run this from your project folder:
 
 ```sh
-python <skills-folder>/universal-web-dev/scripts/check-docs.py .
+python <universal-web-dev folder>/scripts/check-docs.py .
 ```
 
 </details>
@@ -312,11 +331,11 @@ fix the bugs, and draft change requests for the rest.
 
 ## Included skills
 
-All 33 skills are listed below by their real names, the ones you'll see in your assistant and in [SKILL.md](SKILL.md). You don't have to call them yourself. Universal Web Dev picks the right ones for each task, except the two marked "only when you ask".
+All 34 skills are listed below by their real names, the ones you'll see in your assistant and in [SKILL.md](SKILL.md). You don't have to call them yourself. Universal Web Dev picks the right ones for each task, except the two marked "only when you ask".
 
-They come from 14 projects. Most projects add one skill, while [Superpowers](https://github.com/obra/superpowers) adds 14, [Emil's skills](https://github.com/emilkowalski/skills) adds 5 and [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) adds 2. Every skill installs from a pinned commit listed in [dependencies.lock.json](dependencies.lock.json), and authors and licenses are in [CREDITS.md](CREDITS.md).
+They come from 15 projects. Most projects add one skill, while [Superpowers](https://github.com/obra/superpowers) adds 14, [Emil's skills](https://github.com/emilkowalski/skills) adds 5 and [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) adds 2. Every skill installs from a pinned commit listed in [dependencies.lock.json](dependencies.lock.json), and authors and licenses are in [CREDITS.md](CREDITS.md).
 
-A profile is an installation filter. The default installs all 33 companion skills, including the full Impeccable launcher. Select `core`, `lean`, `backend` or `postgres` explicitly for a smaller setup. Installed skills stay unloaded until a task needs them.
+All 34 companion skills are required, and both install routes install them all, including the full Impeccable launcher. The profile shown for each skill is only a grouping. Installed skills stay unloaded until a task needs them.
 
 ### Planning and teamwork
 
@@ -392,6 +411,7 @@ Additional profiles, included in the default all-skills installation.
 | 31 | `api-design-principles` | Rules for designing a clean REST or GraphQL API, the part of your app that other code talks to: naming, errors, paging and versions. Profile: `backend`. From [API Design](https://github.com/wshobson/agents) by Seth Hobson. | Designing an API |
 | 32 | `security-best-practices` | Reviews Python, JavaScript, TypeScript or Go code for security problems and suggests safer defaults. Profile: `backend`. From [Security Best Practices](https://github.com/openai/skills) by OpenAI. | You ask for a security review |
 | 33 | `supabase-postgres-best-practices` | Rules for Postgres databases: tables, migrations, queries, indexes, and RLS (row-level security, which controls which rows each user is allowed to see). Profile: `postgres`. From [Postgres Best Practices](https://github.com/supabase/agent-skills) by Supabase. | Any Postgres database work |
+| 34 | `owasp-security` | Checks code for security holes using the OWASP Top 10:2025 and the OWASP lists for AI features and agents: login, permissions, uploads, secrets, prompt injection. Profile: `core`. From [OWASP Security](https://github.com/agamm/claude-code-owasp) by Agam More. | Security reviews, logins, payments, AI features |
 
 Also recommended, but not installed or pinned: components and icons from FeralUI, Motion Primitives, Magic UI, Cult UI, Animata, React Bits, Animate UI, Sonner, Lucide, lucide-animated, itshover, Tabler and Phosphor. Your AI adds them only when a project wants them, restyled to match the site's design. See [component sources](references/component-sources.md) for the rules and [credits](CREDITS.md#referenced-not-installed) for authors and licenses.
 
@@ -435,7 +455,7 @@ No. Once it's working on a project, it keeps using the workflow for that project
 
 <br>
 
-You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it with [one message](#install-in-one-message) and keep working the way you already do.
+You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it with [two commands or one message](#install) and keep working the way you already do.
 
 </details>
 
@@ -444,7 +464,7 @@ You tell your AI "build me a website," and this makes it plan first, design some
 
 <br>
 
-You can use both. Universal Web Dev doesn't replace or edit your skill: it installs next to it, and it only decides which of its 33 web skills to load for each request.
+You can use both. Universal Web Dev doesn't replace or edit your skill: it installs next to it, and it only decides which of its 34 web skills to load for each request.
 
 </details>
 
@@ -458,7 +478,7 @@ Yes. Universal Web Dev is MIT licensed and free to use, share and change, includ
 </details>
 
 <details>
-<summary><strong>Does installing 33 skills make my assistant slower or more expensive?</strong></summary>
+<summary><strong>Does installing 34 skills make my assistant slower or more expensive?</strong></summary>
 
 <br>
 
@@ -466,7 +486,7 @@ Installed skills still have discovery overhead. The host initially sees metadata
 
 | What | Tokens | When |
 | --- | --- | --- |
-| All 34 skill descriptions | about 2,000 (2026-10-31 measurement) | Initial discovery; names, paths and host formatting add overhead |
+| All 35 skill descriptions | about 2,500 | Initial discovery; names, paths and host formatting add overhead |
 | This skill's routing | about 2,200 | Once when selected in a conversation; reuse loaded context |
 | Every pinned upstream skill's full instructions added up | about 91,000 (2026-10-27 snapshot) | Not a normal task budget: only relevant techniques and references should load |
 
@@ -506,7 +526,16 @@ Your stack, brand and accepted design come first. If you want recommendations, t
 
 <br>
 
-Yes: installation includes the full skill, launchers, engine version and checksum manifest from the pinned source. UI work requires launcher context setup once per project session. The launcher can download its version-pinned, checksum-verified engine on first use. Installation copies files without executing upstream code. Live browser mode and detector commands still need their documented environment and actual execution; missing runtime support is reported, not silently treated as complete. See [runtime setup](references/impeccable-runtime.md).
+Yes. Impeccable is a required companion, and both install routes include the full skill, launchers, engine version and checksum manifest from the pinned source. UI work requires launcher context setup once per project session. The launcher can download its version-pinned, checksum-verified engine on first use. Installation copies files without executing upstream code. Live browser mode and detector commands still need their documented environment and actual execution; missing runtime support is reported, not silently treated as complete. See [runtime setup](references/impeccable-runtime.md).
+
+</details>
+
+<details>
+<summary><strong>The skill doesn't load, or it says companions are missing</strong></summary>
+
+<br>
+
+Run `/reload-plugins` (or restart Claude Code), then `/plugin` to see that `universal-web-dev` and its companions are installed and enabled. `/skill-doctor` explains why a skill isn't loading or triggering. If you installed with the Python installer, run `python scripts/doctor.py --skills-dir ~/.claude/skills --profile all` from this repository. Using both install routes gives you two copies of every skill; keep one.
 
 </details>
 
@@ -515,7 +544,7 @@ Yes: installation includes the full skill, launchers, engine version and checksu
 
 <br>
 
-Maintainers run `python scripts/check-updates.py`, review any changes to installed files, and release new pins. Your install updates when you send the install message again. The [release checklist](docs/release-checklist.md) records what has been verified.
+Every Monday a GitHub workflow checks each pinned skill for upstream changes and opens an issue. Maintainers review the changes, move the pin and regenerate the plugin's dependency list. Plugin installs update from the Marketplaces tab of `/plugin`; installer installs update when you send the install message again. The [release checklist](docs/release-checklist.md) records what has been verified.
 
 </details>
 
@@ -524,6 +553,16 @@ Maintainers run `python scripts/check-updates.py`, review any changes to install
 ## Status and limits
 
 This is a community preview. The installer, the checker and a static reference site are tested on Windows and in CI on Linux and Windows. Trials with business systems (logins, databases, roles) come next. The routing is tuned for medium-effort models such as Opus 5.5 and GPT 6.1 Sol, and works with higher settings too. No skill guarantees bug-free output; this one helps you catch problems earlier.
+
+Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): twelve cases, from client feedback and a typo fix to security traps such as a checkout that trusts the browser's price, each run with and without the skill. The latest run (Haiku, 3 runs each) scored 76% with the skill and 71% without. The clearest gain: on a discount-code change, the skill moved the price check to the server in 2 of 3 runs, plain Claude in none. In tests on Haiku it didn't load by itself for code-only requests like that one, so mention it by name with smaller models; on Sonnet it loaded by itself in 3 of 3 runs. Full results are in the [release checklist](docs/release-checklist.md). Run them with Claude Code signed in; they use your plan's usage or API credit:
+
+```sh
+claude plugin eval . --model haiku --runs 1 --max-cost-usd 5
+```
+
+The runs use your own Claude Code setup. If you also have the skill installed in your skills folder, check one baseline (W/OUT) trace in the report: if it lists `universal-web-dev`, the comparison is against that installed copy, not against no skill.
+
+A weekly workflow compares every pinned skill with its upstream and opens an issue when any pin falls behind, saying which changes touch installed files.
 
 Want to contribute? Follow [AGENTS.md](https://github.com/generosomm/universal-web-dev/blob/main/AGENTS.md), keep changes focused, and include test evidence. Found a problem? [Open an issue](https://github.com/generosomm/universal-web-dev/issues) with your AI tool, your setup and what you expected, and remove any secrets or private project data first.
 

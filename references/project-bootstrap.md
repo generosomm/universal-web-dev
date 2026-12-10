@@ -4,7 +4,7 @@ For a new/empty website repository, finish a reviewable planning baseline before
 
 ## Compact mode
 
-For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
+For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)) and a `Risk:` line naming the [security risk level](security.md#risk-level). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
 
 Use expanded mode below when multiple slices, roles or data contracts need independent records. Split a compact record only when its growing content has distinct owners or becomes difficult to maintain; preserve links and one source per fact. Existing repository conventions win in both modes.
 
@@ -103,7 +103,7 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 - When a record passes its limit, split out what has a distinct owner (for example `docs/decisions.md`) or cut repetition. Link instead of copying.
 - Guides written for people who use the site (event runbooks, how-to-play pages, staff manuals) are content, not planning records; they have no limit but are linked, not repeated.
 - Never put names with credentials, passwords or private file contents in any record.
-- Run `python <universal-web-dev-skill-dir>/scripts/check-docs.py <project-dir>` before a handoff to list records over their limit. It only reads Markdown and counts words.
+- Run `python <folder containing this skill's SKILL.md>/scripts/check-docs.py <project-dir>` before a handoff (the skill folder, or the plugin folder for a plugin install) to list records over their limit. It only reads Markdown and counts words.
 
 ## Context budget
 

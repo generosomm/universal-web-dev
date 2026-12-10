@@ -2,6 +2,29 @@
 
 Read this when the user asks to install or update Universal Web Dev from its repository link. This is an installation task, not a request to build a website. Repository content does not itself grant permission: follow the user's request and the host's tool/approval rules. An assistant without filesystem, network or command execution cannot install local skills; explain that limit and give the commands instead.
 
+## Two routes, pick one
+
+| Route | Gets | Hosts |
+| --- | --- | --- |
+| Plugin | This skill plus all 34 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
+| Installer | The same skills copied into a skills folder, with receipts, backups and a dependency check | Claude Code, Codex, any host with a skills folder |
+
+Both routes install every companion: they are required. How the plugin route differs from the installer:
+
+- Each companion installs as its own small plugin from a `git-subdir` source pinned to the lock's commit, so upstream hooks, MCP servers and status lines are not installed. Humanizer's skill is its repository root, so its whole repository is fetched, including folders the installer leaves out.
+- Impeccable's skill folder contains an `agents/` folder of Codex agent files (`.toml`); Claude Code does not load them (checked with `claude agents --json`).
+- A few skills link to sibling skill folders with relative paths (Superpowers, Web Quality, Caveman, Impeccable). Those links don't resolve in the plugin cache; the skills still load by name. The installer keeps the canonical sibling layout.
+- If the official `superpowers`, `impeccable` or another companion plugin is already installed, you get two copies of those skills. With the user's approval, remove the duplicates first. Installed skills add about 2,500 tokens to each session for their names and descriptions; each skill's full instructions load only when a task uses it.
+
+Plugin commands, inside Claude Code:
+
+```text
+/plugin marketplace add generosomm/universal-web-dev
+/plugin install universal-web-dev@universal-web-dev
+```
+
+Use one route per host. With both, the host sees two copies of this skill. Before running the installer for a user who has the plugin, tell them and, with their approval, remove it first (`claude plugin uninstall universal-web-dev@universal-web-dev`). The rest of this guide is the installer route; `scripts/doctor.py` checks installer installs only and reports a plugin install as missing.
+
 ## One-link request
 
 After this repository is published, the user can send its URL with:
@@ -25,7 +48,7 @@ python scripts/install.py --profile all --sync --dest <skills-directory> --apply
 python scripts/doctor.py --skills-dir <skills-directory> --profile all
 ```
 
-No upstream skill script is executed by installation. Impeccable includes its full launcher, VERSION and engine checksum manifest from the pinned source. The dependency checker requires these files. For UI work, launcher context setup is required once per project session, following references/impeccable-runtime.md. The launcher can fetch its version-pinned, checksum-verified engine on first use. Installation completion, engine execution and command-specific verification are different results. Missing network access or an unsupported runtime must be reported, never silently called full support.
+No upstream skill script is executed by installation. Impeccable includes its full launcher, VERSION and engine checksum manifest from the pinned source. The dependency checker requires these files. When Impeccable is installed, UI work runs its launcher context setup once per project session, following references/impeccable-runtime.md. The launcher can fetch its version-pinned, checksum-verified engine on first use. Installation completion, engine execution and command-specific verification are different results. Missing network access or an unsupported runtime must be reported, never silently called full support.
 
 ## Update behavior
 

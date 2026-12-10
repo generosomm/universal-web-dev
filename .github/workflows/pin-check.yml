@@ -1,0 +1,42 @@
+name: Weekly pin check
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare pins with upstream
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/check-updates.py > report.txt
+      - name: Open or update the review issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Pinned skills have upstream changes to review"
+          if ! grep -q 'new commits' report.txt; then
+            echo "All pins match upstream."
+            exit 0
+          fi
+          {
+            echo "The weekly pin check found upstream commits. Review each change before moving a pin, as AGENTS.md describes: read the diff of every listed installed file, then run \`python scripts/check-updates.py --write owner/repo\`, the tests, a disposable install and \`doctor.py\`."
+            echo
+            echo '```text'
+            cat report.txt
+            echo '```'
+          } > body.md
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

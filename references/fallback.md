@@ -1,10 +1,13 @@
-# Built-in fallback
+# Built-in fallbacks
 
-Read only the section for a routed skill that is not installed. Tell the developer which skill was missing and that this shorter fallback was used; installing the companion skills ([INSTALL.md](../INSTALL.md)) gives the full version. These are minimums, not replacements.
+The companion skills are required ([INSTALL.md](../INSTALL.md)). Use these sections only after the developer has seen which companions are missing and said to continue without them. Read only the section for the missing skill. They are minimums, not replacements.
+
+- Say once which shorter fallback stood in for which companion.
+- Never claim a companion ran, and label checks a companion would have run as not run.
 
 ## Discovery and planning
 
-Use [discovery](discovery.md) and [bootstrap](project-bootstrap.md). Reuse approved decisions, recommend defaults and keep records proportional to the project. A companion's absence is not a reason to stop a clear task.
+Use [discovery](discovery.md) and [bootstrap](project-bootstrap.md). Reuse approved decisions, recommend defaults and keep records proportional to the project. Once the developer has chosen to continue without companions, don't raise their absence again for each task.
 
 ## Motion and component usability
 

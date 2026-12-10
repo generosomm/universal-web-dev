@@ -1,6 +1,6 @@
 # Web quality baseline
 
-Use for new builds and releases; select affected areas for edits. Reviewed 2026-10-31. Re-check official sources when versions, browser support or requirements affect a decision. "Modern" means useful, accessible, fast and maintainable for the target audience; it does not require every new API or visual trend.
+Use for new builds and releases; select affected areas for edits. Re-check official sources when versions, browser support or requirements affect a decision. "Modern" means useful, accessible, fast and maintainable for the target audience; it does not require every new API or visual trend.
 
 | Area | Default and evidence |
 | --- | --- |
@@ -15,6 +15,9 @@ Use for new builds and releases; select affected areas for edits. Reviewed 2026-
 Account for privacy, consent and policy requirements for the actual audience and data. Check current official jurisdiction guidance when applicable. A banner or generic legal template is not proof of compliance. See [website readiness](website-readiness.md) for release details.
 
 ## Sources
+
+Last reviewed: see [review dates](../docs/review-dates.md).
+
 
 - [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [Web Platform Baseline](https://web.dev/baseline)
