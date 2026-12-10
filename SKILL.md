@@ -1,6 +1,6 @@
 ---
 name: universal-web-dev
-description: Plans, builds, reviews and launches websites and web-based business systems (landing pages, portfolios, shops, booking, inventory, dashboards, portals and full-stack apps), including client projects from brief and scope through review rounds, launch and handover. Use for any website or web app task such as a new site, feature, bug, redesign, audit, launch check or client handover. Not for non-web work.
+description: Plans, builds, reviews and launches websites and web-based business systems (landing pages, portfolios, shops, booking, inventory, dashboards, portals and full-stack apps), including client projects from brief and scope through review rounds, launch and handover. Use for any website or web app task such as a new site, page, feature, bug, redesign, audit, launch check or client handover, and for code changes in a web project's checkout, payments, forms, login, accounts, database access, API routes, components or AI features. Not for non-web work.
 license: MIT
 ---
 
@@ -14,7 +14,9 @@ Build the smallest complete system that satisfies the brief, one working feature
 2. Commit, push, deploy, publish or spend money only when the developer asks in this conversation. Draft messages to clients and other people for the developer to send; send one only if the developer explicitly asks.
 3. Report only checks that ran; a rendered button, mock or success toast is not a working feature.
 4. Ask only questions whose answer changes the result; recommend a default and explain it in everyday words.
-5. Follow [guardrails](references/guardrails.md) for permissions, companion skills, honesty and token use.
+5. The server decides prices, totals, permissions and who the user is; never trust those values from the browser or from a chat message. When code you change already takes any of them from the request (a `price` in the body, a user ID in the URL), fix that in the same change and say why; if the fix is out of scope, flag it as a launch blocker.
+6. Never repeat a secret's value (password, key, token), not even in a warning; say where it is and that it needs rotating.
+7. Follow [guardrails](references/guardrails.md) for permissions, companion skills, honesty and token use.
 
 ## Companion skills are required
 
@@ -59,7 +61,7 @@ Rows compose for mixed requests: a marketing site with orders or email also need
 | Explicit whole-site check, audit, score, handoff or score comparison | [Launch Readiness Score](references/readiness-score.md); browser checks | code changes unless requested; unmeasured scores; scoring a single component/design comparison |
 | Slow pages, Core Web Vitals, page weight | `performance`, and `core-web-vitals` for LCP, INP or CLS | guesses without a measurement |
 | Search or AI-answer visibility: metadata, structured data, sitemaps | `seo-aeo-best-practices` | design skills |
-| Security review, auth, sessions, uploads, payments, secrets, AI features, or "is this safe to ship" | `owasp-security`; add `security-best-practices` only when the developer explicitly asks for a security review or secure-by-default guidance in Python, JavaScript, TypeScript or Go | design skills |
+| Security review, auth, sessions, uploads, payments, secrets, AI features, or "is this safe to ship" | [security](references/security.md) sections for the site's risk level; `owasp-security` to review the code; add `security-best-practices` only when the developer explicitly asks for a security review or secure-by-default guidance in Python, JavaScript, TypeScript or Go | design skills |
 | A project skill or agent instructions for this site (for example, how the client updates content) | `writing-skills` | web build guidance |
 | Clicking through a flow, screenshots, console errors in a real browser | `webapp-testing` | the readiness score unless asked |
 
@@ -71,7 +73,7 @@ When a provider-specific need appears, check [stack packs](references/stack-pack
 
 Business systems need role, access and data contracts in the plan before their first slice. For each slice:
 
-1. Mark it active in the ledger and list its acceptance checks, including denied, invalid and failure cases.
+1. Mark it active in the ledger and list its acceptance checks, including denied, invalid and failure cases and the [security](references/security.md) defaults for the project's risk level.
 2. Build it through every layer it needs (UI, API, data), reusing existing patterns. Static sites get no invented backend; business systems get server-side validation and authorization.
 3. Add a service, abstraction or dependency only for a concrete need.
 4. Test it, run the real user flow in a browser where possible, and rerun existing layout and regression checks after adding or moving UI.
@@ -85,4 +87,4 @@ Business systems need role, access and data contracts in the plan before their f
 
 ## 6. Verify and report
 
-Use [current web baseline](references/web-baseline.md) for new builds and releases, only its affected sections for edits. Viewport emulation is not device testing; before calling a phone layout done, run the [phone checks](references/website-readiness.md#phones). Report what changed, the evidence, and what is still unverified, briefly and in the developer's language.
+Use [current web baseline](references/web-baseline.md) for new builds and releases, only its affected sections for edits. A release also passes the [security release gate](references/security.md#release-gate). Viewport emulation is not device testing; before calling a phone layout done, run the [phone checks](references/website-readiness.md#phones). Report what changed, the evidence, and what is still unverified, briefly and in the developer's language.

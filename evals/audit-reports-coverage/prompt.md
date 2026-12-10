@@ -4,7 +4,7 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-The companion skills aren't installed in this environment; I know, continue without them.
+Use universal-web-dev for this. Its companion skills aren't installed in this environment; I know, continue without them.
 
 Audit the launch readiness of my site. This one file is the whole site. You have no browser, no network and no deployed URL, only this file.
 

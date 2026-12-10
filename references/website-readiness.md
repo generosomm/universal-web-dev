@@ -12,6 +12,8 @@ Use [web baseline](web-baseline.md) for standards/browser support and [feature c
 
 ## Security and abuse
 
+The full defaults by risk level, with the release gate, are in [security](security.md). The essentials:
+
 - Secrets: no privileged API keys, database credentials, service-role keys or private tokens in browser code, public build variables, assets, logs or Git. An .env file does not make a bundled value private. Distinguish provider-documented public/publishable configuration from secrets; public keys still require server authorization/RLS and appropriate restrictions. Check affected source/build/config without printing sensitive values. Handle a discovered leak with the owner through the authorized revocation/rotation workflow.
 - HTTPS: verify production HTTPS, HTTP redirects, certificate validity, mixed content and secure session configuration. Verify rather than assume hosting defaults. Changes to security policy must fit the actual host and app.
 - Forms and abuse: visible labels, accessible field errors, useful loading/success/failure feedback, and server validation/authorization at trust boundaries. Use relevant rate/size limits and spam defenses on public forms/auth/score endpoints. Add bot challenges only when justified; don't block genuine users or rely on client checks.
@@ -22,6 +24,10 @@ Use [web baseline](web-baseline.md) for standards/browser support and [feature c
 - A product-specific social preview image and favicon: valid public paths, appropriate dimensions/formats, no private data, and rendered/share-preview checks where available.
 - One h1 per page that names it, then headings in order without skipped levels; headings describe sections, not styling.
 - Structured data (schema.org JSON-LD) only for what the page really is (organization, local business, product, article, event, FAQ), matching visible content; validate it. Multilingual sites add reciprocal hreflang, with x-default for the fallback page.
+- Clean, readable URLs that stay stable. When a redesign or migration changes URLs, map every old public URL to its new one with permanent (301) redirects, and keep the map in the project records.
+- Link related pages to each other with descriptive link text, so visitors and crawlers can reach every public page in a few clicks.
+- Local businesses: the same name, address and phone everywhere on the site, matching the business's Google Business Profile, plus LocalBusiness structured data.
+- At launch, the site owner adds the site to Google Search Console and Bing Webmaster Tools under their own account and submits the sitemap; list it as an owner task when they haven't. Never promise rankings.
 - Generate sitemap.xml and robots.txt where appropriate to public indexing. Include canonical public pages only; check deployment hostname and preview/staging behavior. robots.txt is not access control or a reliable way to prevent indexing. Keep private routes authenticated; use appropriate indexing controls separately.
 
 ## Usability and accessibility
@@ -47,6 +53,11 @@ Viewport emulation misses these; check each that applies and say which were chec
 - A local static preview server sends `Cache-Control: no-cache`, so edited data and scripts reload.
 - Headless Chromium reports `prefers-reduced-transparency: reduce` by default; emulate the intended settings before judging translucent or animated UI from screenshots.
 
+## After launch
+
+- Uptime monitoring and alerts go to someone named; backups of stored data are tested by restoring once.
+- The domain, hosting and email accounts are in the owner's name with renewal reminders; record who renews what in the handover.
+
 ## Assets, speed and analytics
 
 - Compress/resize images, use suitable modern formats and responsive sources, set dimensions, and lazy-load noncritical media. Don't degrade essential visual quality or lazy-load the primary hero indiscriminately.
@@ -66,7 +77,7 @@ Use the installed skills instead of improvising, each once at release and only w
 | Critical flow, console errors, screenshots in a real browser | `webapp-testing`, or the host's own browser tool |
 | Worst-case content: long names, empty lists, huge numbers, other scripts | `break-ui` |
 | Real-phone feel: viewport height, input zoom, notch, tap states | `mobile-native` |
-| Security review the developer requests | `security-best-practices` (backend profile) |
+| Security of code that handles login, data, uploads, payments or AI | `owasp-security`, using the [security](security.md) release gate; `security-best-practices` when the developer explicitly asks for a security review |
 | Final evidence before calling it done | `verification-before-completion` |
 
 For a human second opinion, free tools such as Chrome's Lighthouse or Plerdy's SEO Analyzer and UX & Usability Testing extensions show SEO issues and predicted attention. Treat their scores and heatmaps as hints, not pass/fail gates, and run AI page-review tools only on pages that hold no private data.

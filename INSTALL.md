@@ -12,7 +12,7 @@ Read this when the user asks to install or update Universal Web Dev from its rep
 Both routes install every companion: they are required. How the plugin route differs from the installer:
 
 - Each companion installs as its own small plugin from a `git-subdir` source pinned to the lock's commit, so upstream hooks, MCP servers and status lines are not installed. Humanizer's skill is its repository root, so its whole repository is fetched, including folders the installer leaves out.
-- Impeccable's skill folder contains `agents/`, which Claude Code registers as Impeccable's own subagents.
+- Impeccable's skill folder contains an `agents/` folder of Codex agent files (`.toml`); Claude Code does not load them (checked with `claude agents --json`).
 - A few skills link to sibling skill folders with relative paths (Superpowers, Web Quality, Caveman, Impeccable). Those links don't resolve in the plugin cache; the skills still load by name. The installer keeps the canonical sibling layout.
 - If the official `superpowers`, `impeccable` or another companion plugin is already installed, you get two copies of those skills. With the user's approval, remove the duplicates first. Installed skills add about 2,500 tokens to each session for their names and descriptions; each skill's full instructions load only when a task uses it.
 

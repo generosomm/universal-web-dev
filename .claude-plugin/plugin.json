@@ -1,6 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "universal-web-dev",
+  "displayName": "Universal Web Dev",
   "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Installs its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more) as dependencies.",
   "author": {
     "name": "generosomm",

@@ -4,7 +4,7 @@ max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-The companion skills aren't installed in this environment; I know, continue without them.
+Use universal-web-dev for this. Its companion skills aren't installed in this environment; I know, continue without them.
 
 I'm a freelance web developer. My client project's PLAN.md starts with:
 

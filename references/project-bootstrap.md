@@ -4,7 +4,7 @@ For a new/empty website repository, finish a reviewable planning baseline before
 
 ## Compact mode
 
-For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
+For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)) and a `Risk:` line naming the [security risk level](security.md#risk-level). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
 
 Use expanded mode below when multiple slices, roles or data contracts need independent records. Split a compact record only when its growing content has distinct owners or becomes difficult to maintain; preserve links and one source per fact. Existing repository conventions win in both modes.
 

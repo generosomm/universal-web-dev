@@ -190,8 +190,10 @@ Each item is marked done, pending, or "doesn't apply" with a reason, so a portfo
 | HTTPS and secure sessions | Sitemap and robots.txt | Phone, tablet and desktop layouts |
 | Cookie consent only where needed | Heading order and structured data | Custom 404 and no broken links |
 | Form validation and spam protection | Hreflang for multilingual sites | Fast pages: images, slow scripts |
+| Server-side access checks and database rules | 301 redirects when URLs change | Uptime alerts and tested backups |
+| Security headers, dependency audit, AI-feature limits | Search Console and local business details | Domain and accounts in the owner's name |
 
-See the full checklist in [website readiness](references/website-readiness.md). The [Launch Readiness Score](#launch-readiness-score) turns it into a number.
+See the full checklist in [website readiness](references/website-readiness.md) and the security defaults by site type in [security](references/security.md), mapped to the OWASP Top 10:2025. The [Launch Readiness Score](#launch-readiness-score) turns it into a number.
 
 <br>
 
@@ -524,7 +526,16 @@ Your stack, brand and accepted design come first. If you want recommendations, t
 
 <br>
 
-Yes: installation includes the full skill, launchers, engine version and checksum manifest from the pinned source. UI work requires launcher context setup once per project session. The launcher can download its version-pinned, checksum-verified engine on first use. Installation copies files without executing upstream code. Live browser mode and detector commands still need their documented environment and actual execution; missing runtime support is reported, not silently treated as complete. See [runtime setup](references/impeccable-runtime.md).
+Yes. Impeccable is a required companion, and both install routes include the full skill, launchers, engine version and checksum manifest from the pinned source. UI work requires launcher context setup once per project session. The launcher can download its version-pinned, checksum-verified engine on first use. Installation copies files without executing upstream code. Live browser mode and detector commands still need their documented environment and actual execution; missing runtime support is reported, not silently treated as complete. See [runtime setup](references/impeccable-runtime.md).
+
+</details>
+
+<details>
+<summary><strong>The skill doesn't load, or it says companions are missing</strong></summary>
+
+<br>
+
+Run `/reload-plugins` (or restart Claude Code), then `/plugin` to see that `universal-web-dev` and its companions are installed and enabled. `/skill-doctor` explains why a skill isn't loading or triggering. If you installed with the Python installer, run `python scripts/doctor.py --skills-dir ~/.claude/skills --profile all` from this repository. Using both install routes gives you two copies of every skill; keep one.
 
 </details>
 
@@ -533,7 +544,7 @@ Yes: installation includes the full skill, launchers, engine version and checksu
 
 <br>
 
-Maintainers run `python scripts/check-updates.py`, review any changes to installed files, and release new pins. Your install updates when you send the install message again. The [release checklist](docs/release-checklist.md) records what has been verified.
+Every Monday a GitHub workflow checks each pinned skill for upstream changes and opens an issue. Maintainers review the changes, move the pin and regenerate the plugin's dependency list. Plugin installs update from the Marketplaces tab of `/plugin`; installer installs update when you send the install message again. The [release checklist](docs/release-checklist.md) records what has been verified.
 
 </details>
 
@@ -543,7 +554,7 @@ Maintainers run `python scripts/check-updates.py`, review any changes to install
 
 This is a community preview. The installer, the checker and a static reference site are tested on Windows and in CI on Linux and Windows. Trials with business systems (logins, databases, roles) come next. The routing is tuned for medium-effort models such as Opus 5.5 and GPT 6.1 Sol, and works with higher settings too. No skill guarantees bug-free output; this one helps you catch problems earlier.
 
-Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): six cases (client feedback, kickoff, a typo fix, a non-web request, an honest audit and a handover with a planted password), each run with and without the skill. The latest run (Haiku, 3 runs each) scored about the same with and without the skill, and the skill loaded on the client task and not on the non-web task. Harder cases that show where it helps are next. Run them with Claude Code signed in; they use your plan's usage or API credit:
+Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): twelve cases, from client feedback and a typo fix to security traps such as a checkout that trusts the browser's price, each run with and without the skill. The latest run (Haiku, 3 runs each) scored 76% with the skill and 71% without. The clearest gain: on a discount-code change, the skill moved the price check to the server in 2 of 3 runs, plain Claude in none. In tests on Haiku it didn't load by itself for code-only requests like that one, so mention it by name with smaller models; on Sonnet it loaded by itself in 3 of 3 runs. Full results are in the [release checklist](docs/release-checklist.md). Run them with Claude Code signed in; they use your plan's usage or API credit:
 
 ```sh
 claude plugin eval . --model haiku --runs 1 --max-cost-usd 5
