@@ -542,7 +542,7 @@ Maintainers run `python scripts/check-updates.py`, review any changes to install
 
 This is a community preview. The installer, the checker and a static reference site are tested on Windows and in CI on Linux and Windows. Trials with business systems (logins, databases, roles) come next. The routing is tuned for medium-effort models such as Opus 5.5 and GPT 6.1 Sol, and works with higher settings too. No skill guarantees bug-free output; this one helps you catch problems earlier.
 
-Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): six cases (client feedback, kickoff, a typo fix, a non-web request, an honest audit and a handover with a planted password), each run with and without the skill. Run them with Claude Code signed in; they use your plan's usage or API credit:
+Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): six cases (client feedback, kickoff, a typo fix, a non-web request, an honest audit and a handover with a planted password), each run with and without the skill. The latest run (Haiku, 3 runs each) scored about the same with and without the skill, and the skill loaded on the client task and not on the non-web task. Harder cases that show where it helps are next. Run them with Claude Code signed in; they use your plan's usage or API credit:
 
 ```sh
 claude plugin eval . --model haiku --runs 1 --max-cost-usd 5
