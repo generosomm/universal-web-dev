@@ -14,7 +14,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-186B53?style=flat-square)](LICENSE)
 
-**[Install](#install-in-one-message)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
+**[Install](#install-in-one-message)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
 
 </div>
 
@@ -75,6 +75,8 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 **Only the help a task needs.** Fixing a typo loads nothing extra and a bug loads the debugging skill. The big design manuals load for new pages, not for every edit.
 
 **Clear feature status.** Each promised outcome carries implementation mode and verification evidence. A demo form, local test and delivered email are different results. Missing credentials or browser tools stay visible, with the next step to finish. The launch checklist fits the site's actual needs.
+
+**A workflow for client work.** From the first brief to the handover, it tracks which phase the project is in, sorts client feedback into bugs, small adjustments and new requests, and drafts the brief, change requests and handover pack for you to send. See [building for a client](#building-for-a-client).
 
 **A score you can show.** Say "check" or "audit" and you get a Launch Readiness Score from 0 to 100, with the evidence behind every point and the fixes that matter most. Freelancers can turn it into a plain-language handoff report for a client.
 
@@ -155,6 +157,7 @@ A token is a small piece of text, roughly four characters, and it's what AI tool
 | "Check my site" or "audit my site" | the Launch Readiness Score, Webapp Testing for the browser | code changes before the report |
 | Slow pages | Performance, Core Web Vitals | guesses without a measurement |
 | Search or AI-answer visibility | SEO and AEO best practices | design skills |
+| A client brief, feedback round, change request or handover | the client workflow and its templates | code for requests the client hasn't approved |
 | A WordPress, Shopify or Laravel project | an offer to add that platform's official skill pack | packs for stacks you don't use |
 
 All the routing lives in [SKILL.md](SKILL.md), about 8 KB.
@@ -266,7 +269,44 @@ tests/
 
 Existing projects keep their own structure. See [project bootstrap](references/project-bootstrap.md).
 
+Planning files have size limits so they stay readable: 400 words for each brief and sprint record, and 150 for the current handoff, which is rewritten rather than added to. To list the files over their limit, run this from your project folder:
+
+```sh
+python <skills-folder>/universal-web-dev/scripts/check-docs.py .
+```
+
 </details>
+
+<br>
+
+## Building for a client
+
+When someone else approves the work, tell your assistant so ("this is for a client", "my boss signs off on the design"). The project then moves through these phases, and the plan's first line records where it is:
+
+| Phase | What you get | Client decision |
+| --- | --- | --- |
+| 1. Brief | A filled [client brief](references/templates/client-brief.md), with unknowns marked and questions for you to send | |
+| 2. Scope | What's in the first launch, what waits, and the accounts and running costs | Approve the scope |
+| 3. Content | Who sends which text, photos and logins, and by when | |
+| 4. Design | One finished screen on phone and desktop, or two or three options to pick from | Approve the direction |
+| 5. Build | One working feature at a time, on a preview link | |
+| 6. Review rounds | Client feedback sorted into bugs, small adjustments and new requests | Approve each [change request](references/templates/change-request.md) |
+| 7. Acceptance | A Launch Readiness check, and the client tries the main flows | Sign off |
+| 8. Launch | Domain, HTTPS, real form delivery, live keys and backups checked on the live site | |
+| 9. Handover | A [handover pack](references/templates/handover.md): accounts in the client's name, how to update the site, open items | |
+| 10. Care period | The agreed support window | |
+
+The assistant drafts; you send. It contacts your client only if you explicitly ask, and never sets prices, deadlines or legal terms. It only records a client decision when you tell it one was made, such as "the client approved the design today". New requests go through a change request before any work starts, so scope creep is visible. Small sites move through the early phases in one conversation. Details are in [client workflow](references/client-workflow.md).
+
+```text
+use universal-web-dev. This is for a client: a dental clinic that wants online booking.
+Start the brief from what I know, and list the questions I should ask them.
+```
+
+```text
+The client sent feedback on the preview. Sort it into bugs, adjustments and new requests,
+fix the bugs, and draft change requests for the rest.
+```
 
 <br>
 
@@ -386,7 +426,7 @@ The full list, with how each stack is detected, is in [stack packs](references/s
 <details>
 <summary><strong>Do I need to mention the skill in every prompt?</strong></summary>
 
-At a website project's kickoff, the assistant asks once whether to use Universal Web Dev throughout that project's development and fixes in the conversation or only for the current task. If you already stated your preference, it skips the question. You can then send normal follow-ups without repeating a special phrase. You can change the preference or say "stop universal-web-dev" anytime. This records your intent; automatic skill activation and continuity in a new chat still depend on your assistant.
+No. Once it's working on a project, it keeps using the workflow for that project's follow-ups in the same conversation, without asking first. Say "stop universal-web-dev" to pause it, or "just for this task" if you only want it once. In a new chat, it picks up from the project's plan, which records the current phase and next step. Whether a new chat loads the skill automatically still depends on your assistant.
 
 </details>
 

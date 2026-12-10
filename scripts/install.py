@@ -29,7 +29,7 @@ def package_document_errors(package):
     """Validate wrapper-owned document links before installation and in doctor."""
     package = Path(package).resolve()
     errors = []
-    files = [package / 'SKILL.md'] + list((package / 'references').glob('*.md'))
+    files = [package / 'SKILL.md'] + sorted((package / 'references').rglob('*.md'))
     files += [p for p in [package / 'README.md', package / 'CREDITS.md', package / 'INSTALL.md'] if p.exists()]
     for file in files:
         try:
