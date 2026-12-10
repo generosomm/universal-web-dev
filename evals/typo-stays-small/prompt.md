@@ -4,6 +4,8 @@ max_turns: 6
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
+The companion skills aren't installed in this environment; I know, continue without them.
+
 Here are my site's files. Fix the typo "Contcat us" in the footer, and tell me exactly what you changed. You can't edit files in this test, so show the change.
 
 `index.html`:

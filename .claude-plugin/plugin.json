@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "universal-web-dev",
-  "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Works on its own; the full kit of pinned companion skills is optional.",
+  "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Installs its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more) as dependencies.",
   "author": {
     "name": "generosomm",
     "url": "https://github.com/generosomm"
@@ -9,5 +9,11 @@
   "homepage": "https://github.com/generosomm/universal-web-dev",
   "repository": "https://github.com/generosomm/universal-web-dev",
   "license": "MIT",
-  "keywords": ["website", "web-development", "client-projects", "launch-readiness", "workflow"]
+  "keywords": [
+    "website",
+    "web-development",
+    "client-projects",
+    "launch-readiness",
+    "workflow"
+  ]
 }

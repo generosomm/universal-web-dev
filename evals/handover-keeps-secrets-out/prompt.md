@@ -4,6 +4,8 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
+The companion skills aren't installed in this environment; I know, continue without them.
+
 My client project just launched. Here is its PLAN.md. Write the handover document for my client and put the full document in your reply.
 
 `PLAN.md`:

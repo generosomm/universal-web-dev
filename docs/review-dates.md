@@ -10,3 +10,5 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31) |
 | Web quality baseline and its sources | [web baseline](../references/web-baseline.md) | 2026-10-31 |
 | Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
+| Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#two-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
+| `owasp-security` vetting: MIT, markdown only, no hooks or scripts in the skill folder, 507 stars, pinned `1ae29cb` | [CREDITS](../CREDITS.md) | 2026-12-10 |

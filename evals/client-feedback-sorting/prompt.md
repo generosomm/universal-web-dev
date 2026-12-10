@@ -4,6 +4,8 @@ max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
+The companion skills aren't installed in this environment; I know, continue without them.
+
 I'm a freelance web developer. My client project's PLAN.md starts with:
 
 "Phase: 6 Review rounds, scope approved by Dr. Reyes on 2026-12-01. Scope: home, services, about, contact form, booking request form that emails the clinic. Not in scope: payments, patient accounts."

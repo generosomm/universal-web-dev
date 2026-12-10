@@ -9,7 +9,484 @@
     {
       "name": "universal-web-dev",
       "source": "./",
-      "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Works on its own; the full kit of pinned companion skills is optional.",
+      "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Installs its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more) as dependencies.",
+      "category": "development",
+      "dependencies": [
+        "brainstorming",
+        "dispatching-parallel-agents",
+        "executing-plans",
+        "finishing-a-development-branch",
+        "receiving-code-review",
+        "requesting-code-review",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "test-driven-development",
+        "using-git-worktrees",
+        "using-superpowers",
+        "verification-before-completion",
+        "writing-plans",
+        "writing-skills",
+        "ponytail",
+        "humanizer",
+        "caveman",
+        "frontend-design",
+        "design-taste-frontend",
+        "ui-ux-pro-max",
+        "emil-design-eng",
+        "break-ui",
+        "mobile-native",
+        "prototype",
+        "pick-ui-library",
+        "impeccable",
+        "webapp-testing",
+        "performance",
+        "core-web-vitals",
+        "seo-aeo-best-practices",
+        "api-design-principles",
+        "security-best-practices",
+        "supabase-postgres-best-practices",
+        "owasp-security"
+      ]
+    },
+    {
+      "name": "brainstorming",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/brainstorming",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/dispatching-parallel-agents",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "executing-plans",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/executing-plans",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/finishing-a-development-branch",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "receiving-code-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/receiving-code-review",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "requesting-code-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/requesting-code-review",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "subagent-driven-development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/subagent-driven-development",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "systematic-debugging",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/systematic-debugging",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "test-driven-development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/test-driven-development",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "using-git-worktrees",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/using-git-worktrees",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "using-superpowers",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/using-superpowers",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "verification-before-completion",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/verification-before-completion",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "writing-plans",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/writing-plans",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "writing-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obra/superpowers.git",
+        "path": "skills/writing-skills",
+        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
+      "homepage": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "path": "skills/ponytail",
+        "sha": "09c434ab73ca43761c5d8b0c5d341926c2fba710"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from DietrichGebert/ponytail.",
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "humanizer",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer",
+        "sha": "8c307f367c91bd974002f10f2be2965d642c13df"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from blader/humanizer.",
+      "homepage": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/JuliusBrussee/caveman.git",
+        "path": "skills/caveman",
+        "sha": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from JuliusBrussee/caveman.",
+      "homepage": "https://github.com/JuliusBrussee/caveman",
+      "license": "Apache-2.0; retained MIT notices for pre-3.0 contributions",
+      "category": "development"
+    },
+    {
+      "name": "frontend-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/frontend-design",
+        "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from anthropics/skills.",
+      "homepage": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0 for skills/frontend-design only",
+      "category": "development"
+    },
+    {
+      "name": "design-taste-frontend",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Leonxlnx/taste-skill.git",
+        "path": "skills/taste-skill",
+        "sha": "12af471f627f866411b4bd785b19646d3672784c"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from Leonxlnx/taste-skill.",
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+        "path": ".claude/skills/ui-ux-pro-max",
+        "sha": "9a3f14f7423037ccb8feeb4fee7482291b9c820e"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from nextlevelbuilder/ui-ux-pro-max-skill.",
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT for repository code and guidance; preserve bundled data provenance and font metadata notices",
+      "category": "development"
+    },
+    {
+      "name": "emil-design-eng",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/emil-design-eng",
+        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "break-ui",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/break-ui",
+        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "mobile-native",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/mobile-native",
+        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "prototype",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/prototype",
+        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "pick-ui-library",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/pick-ui-library",
+        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": ".agents/skills/impeccable",
+        "sha": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from pbakaus/impeccable.",
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0; NOTICE.md attributes MIT-derived platform references",
+      "category": "development"
+    },
+    {
+      "name": "webapp-testing",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/webapp-testing",
+        "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from anthropics/skills.",
+      "homepage": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0 for skills/webapp-testing only",
+      "category": "development"
+    },
+    {
+      "name": "performance",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/web-quality-skills.git",
+        "path": "skills/performance",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/web-quality-skills.",
+      "homepage": "https://github.com/addyosmani/web-quality-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "core-web-vitals",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/web-quality-skills.git",
+        "path": "skills/core-web-vitals",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/web-quality-skills.",
+      "homepage": "https://github.com/addyosmani/web-quality-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "seo-aeo-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sanity-io/agent-toolkit.git",
+        "path": "skills/seo-aeo-best-practices",
+        "sha": "571a2d077554bd1272f31c345ecb7719889e7957"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from sanity-io/agent-toolkit.",
+      "homepage": "https://github.com/sanity-io/agent-toolkit",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "api-design-principles",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wshobson/agents.git",
+        "path": "plugins/backend-development/skills/api-design-principles",
+        "sha": "0874a27b17a22e2b7c2e2bcd725768e0803cad06"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from wshobson/agents.",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "security-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/openai/skills.git",
+        "path": "skills/.curated/security-best-practices",
+        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from openai/skills.",
+      "homepage": "https://github.com/openai/skills",
+      "license": "Apache-2.0 for skills/.curated/security-best-practices only",
+      "category": "development"
+    },
+    {
+      "name": "supabase-postgres-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/supabase/agent-skills.git",
+        "path": "skills/supabase-postgres-best-practices",
+        "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from supabase/agent-skills.",
+      "homepage": "https://github.com/supabase/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "owasp-security",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/agamm/claude-code-owasp.git",
+        "path": ".claude/skills/owasp-security",
+        "sha": "1ae29cb22518560e3625d77f2ae64f61647d9201"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from agamm/claude-code-owasp.",
+      "homepage": "https://github.com/agamm/claude-code-owasp",
+      "license": "MIT",
       "category": "development"
     }
   ]
