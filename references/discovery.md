@@ -22,7 +22,7 @@ Start from what is already known. Briefly describe the likely goal and ask the m
 - Data that must persist, owner/admin work, accounts and permissions.
 - Budget, deadline, existing stack/hosting and providers that affect feasibility.
 
-Translate features into outcomes: "booking" needs availability rules and somewhere to store reservations; "email" needs a sending service and recipient delivery verification. Explain account, cost and credential dependencies early without requesting secret values in chat. Use supported free/local options when appropriate, never promise a free tier or provision infrastructure without checking.
+Translate features into outcomes: "booking" on the site needs availability rules and somewhere to store reservations, while booking through an external channel (Messenger, WhatsApp, a booking service) needs only a working link to the right account; "email" needs a sending service and recipient delivery verification. Explain account, cost and credential dependencies early without requesting secret values in chat. Use supported free/local options when appropriate, never promise a free tier or provision infrastructure without checking.
 
 Recommend the simplest suitable stack with a short reason. Ask a beginner about the tradeoff they understand, such as who updates content or recurring cost, rather than making them choose libraries. Use an existing stack unless there is a concrete reason to change it.
 

@@ -23,7 +23,7 @@ Once used for a project, keep using this workflow for that project's web work in
 | Situation | Start with |
 | --- | --- |
 | New idea or empty folder | [Discovery](references/discovery.md), then [project bootstrap](references/project-bootstrap.md) |
-| Built for a client, employer or other approver | [Client workflow](references/client-workflow.md) phases and gates, together with the other rows |
+| Built for a paying client, employer or committee that approves the work (not a favour for family or friends unless the developer says someone signs off) | [Client workflow](references/client-workflow.md) phases and gates, together with the other rows |
 | Existing project with a plan | Its `Phase:` line (infer and add one if missing), current handoff and active slice; resume, don't restart discovery |
 | A single task | The routing table below |
 
@@ -41,8 +41,8 @@ Rows compose for mixed requests: a marketing site with orders or email also need
 | Rewrite AI-sounding copy | `humanizer`, preserving supplied facts | design skills |
 | Bug or failing test | `systematic-debugging`; `webapp-testing` to reproduce a UI bug in a browser | design skills |
 | New feature in an existing project | `ponytail`; `test-driven-development` when behavior changes | a new design direction; reuse the accepted one |
-| New marketing page, landing page, portfolio | `design-taste-frontend` full run, then `impeccable` polish | `frontend-design`, backend references |
-| Change to an existing page | the project's accepted design; Taste house rules only if Taste set its direction | a new direction |
+| New marketing page, landing page, portfolio with no accepted design yet | `design-taste-frontend` full run, then `impeccable` polish | `frontend-design`, backend references |
+| Change to an existing page, or a new page in a project with an accepted design | the project's accepted design; Taste house rules only if Taste set its direction | a new direction |
 | App screens, dashboard, admin, portal | `frontend-design` for direction; `ui-ux-pro-max` for focused lookups | `design-taste-frontend` |
 | Component states, gestures, motion | `emil-design-eng` | a full redesign |
 | Backend, database, auth, integrations | [full-stack contracts](references/full-stack.md) sections and [backend routing](references/backend-skills.md) | design skills |

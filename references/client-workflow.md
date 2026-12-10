@@ -1,6 +1,6 @@
 # Client project workflow
 
-Use when a website is built for someone else: a client, an employer, a committee or any business owner who approves the work. For a personal project, follow the same phases but skip the client gates. Existing project records and the developer's own process win; map these phases onto them instead of adding paperwork.
+Use when a website is built for someone else: a client, an employer, a committee or any business owner who approves the work. A site for yourself, family or friends is a personal project unless the developer says someone formally signs off: follow the same phases, skip the client gates, and write the phase line without approvals (`Phase: 5 Build`). Existing project records and the developer's own process win; map these phases onto them instead of adding paperwork.
 
 Contents: [Roles](#roles) · [Phases](#phases) · [Gates](#gates) · [Scope changes](#scope-changes) · [Launch day](#launch-day) · [Handover](#handover) · [Resume a project](#resume-a-project)
 
