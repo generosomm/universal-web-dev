@@ -10,6 +10,6 @@ Use when establishing a visual direction, not for every existing-page edit. The 
 
 Generic patterns are warning signs, not forbidden technologies. Gradients, cards, rounded corners and familiar navigation can be appropriate when justified by content and user needs. Swapping purple for green does not create art direction. Do not substitute elaborate motion, 3D or unusual fonts for usability. Do not fabricate customers, ratings, testimonials, metrics or awards. Use licensed assets, real supplied content or clearly marked draft placeholders; no unresolved placeholders in a claimed launch-ready critical path.
 
-For a specific missing reference or token-tooling need, [more skills](more-skills.md#additional-on-demand-capabilities-reviewed-2026-10-31) includes Awesome DESIGN.md and Google's optional format/tooling. Read one relevant source; keep the project's existing design record.
+For a specific missing reference or token-tooling need, [more skills](more-skills.md#additional-on-demand-capabilities) includes Awesome DESIGN.md and Google's optional format/tooling. Read one relevant source; keep the project's existing design record.
 
 Copied components must match the same tokens, accessibility and performance requirements. Consult [component sources](component-sources.md) only for an actual component need. One suitable specialist beats combining competing design engines.

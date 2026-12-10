@@ -1,6 +1,6 @@
 # More skills
 
-Read this only when a task needs something the routing table doesn't cover. Nothing here is installed by Universal Web Dev. Recommend an entry with its license and what it runs; install it only with the developer's approval, using the source's own instructions, into their skills folder. Checked on 2026-10-27; re-check before installing.
+Read this only when a task needs something the routing table doesn't cover. Nothing here is installed by Universal Web Dev. Recommend an entry with its license and what it runs; install it only with the developer's approval, using the source's own instructions, into their skills folder. Re-check the source before installing. Review dates are in [review dates](../docs/review-dates.md).
 
 ## Vetted, not installed
 
@@ -8,12 +8,12 @@ Read this only when a task needs something the routing table doesn't cover. Noth
 | --- | --- | --- | --- |
 | Diagrams for docs or case studies: architecture, flows, data models | [diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | About 6 MB, with a long description every session loads. Its Python scripts run only when asked |
 | A second copy pass, or a detect-only review | [no-ai-slop](https://github.com/petergyang/no-ai-slop) | MIT | Same job as the installed `humanizer`; keep one |
-| A different website design direction | [Hallmark](https://github.com/Nutlope/hallmark) | MIT | Alternative to the existing director, never another simultaneous layer. Render checks need Node 18+, Chrome/Chromium and a resolvable local/global `puppeteer-core` (or its documented configured path). Rechecked 2026-10-31 |
+| A different website design direction | [Hallmark](https://github.com/Nutlope/hallmark) | MIT | Alternative to the existing director, never another simultaneous layer. Render checks need Node 18+, Chrome/Chromium and a resolvable local/global `puppeteer-core` (or its documented configured path). |
 | Finding another skill | [find-skills](https://github.com/vercel-labs/skills) | MIT | Its commands install globally with `-y` (no confirmation): show the command and get approval first |
 | A demo GIF of the site for a README | [demo-gif](https://github.com/conorbronsdon/demo-gif-skill) | MIT | In maintenance mode. Needs vhs, ffmpeg or Playwright; it commits the GIF and edits the README |
 | A UI finish gate grounded in real product screens | [anti-ui-slop](https://github.com/uizze/uizze) | Apache-2.0, with MIT notices | Its playbooks are derived from the installed `impeccable`, and its description matches almost every UI task. Use it instead of Impeccable's final review, never both. Its hosted reference library is optional and partly paid |
 
-## Additional on-demand capabilities, reviewed 2026-10-31
+## Additional on-demand capabilities
 
 These extend capability without increasing the installed core catalog. Review current source/license and runtime before installing or executing; browsing a reference needs no installation. Star counts and marketplace descriptions are not validation.
 
@@ -39,7 +39,7 @@ Promising, but very new. Review the source before use.
 
 ## Not recommended
 
-| Repository | Reason, as of 2026-10-27 |
+| Repository | Reason |
 | --- | --- |
 | [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill) | Works in your logged-in browser profile, and its background service updates its own binary. If used at all, use a separate browser profile |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | The first time it reads a site, it copies that site's login from your Chrome |

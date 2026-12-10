@@ -542,6 +542,16 @@ Maintainers run `python scripts/check-updates.py`, review any changes to install
 
 This is a community preview. The installer, the checker and a static reference site are tested on Windows and in CI on Linux and Windows. Trials with business systems (logins, databases, roles) come next. The routing is tuned for medium-effort models such as Opus 5.5 and GPT 6.1 Sol, and works with higher settings too. No skill guarantees bug-free output; this one helps you catch problems earlier.
 
+Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): six cases (client feedback, kickoff, a typo fix, a non-web request, an honest audit and a handover with a planted password), each run with and without the skill. Run them with Claude Code signed in; they use your plan's usage or API credit:
+
+```sh
+claude plugin eval . --model haiku --runs 1 --max-cost-usd 5
+```
+
+The runs use your own Claude Code setup. If you also have the skill installed in your skills folder, check one baseline (W/OUT) trace in the report: if it lists `universal-web-dev`, the comparison is against that installed copy, not against no skill.
+
+A weekly workflow compares every pinned skill with its upstream and opens an issue when any pin falls behind, saying which changes touch installed files.
+
 Want to contribute? Follow [AGENTS.md](https://github.com/generosomm/universal-web-dev/blob/main/AGENTS.md), keep changes focused, and include test evidence. Found a problem? [Open an issue](https://github.com/generosomm/universal-web-dev/issues) with your AI tool, your setup and what you expected, and remove any secrets or private project data first.
 
 The [MIT license](LICENSE) covers this wrapper's own files. Each included skill keeps its own license. None of them are bundled here, and nothing here implies their authors endorse this project.

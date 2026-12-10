@@ -1,0 +1,12 @@
+# Review dates
+
+When each time-sensitive list in the skill was last checked against its sources. Dates live here, not in SKILL.md or references, so the instructions don't go stale. Update the row when you re-check a list; pins for installed companions are checked weekly by the pin-check workflow and recorded in `dependencies.lock.json`.
+
+| List | File | Last checked |
+| --- | --- | --- |
+| Vetted, not installed | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-10-27 (Hallmark rechecked 2026-10-31) |
+| Additional on-demand capabilities | [more skills](../references/more-skills.md#additional-on-demand-capabilities) | 2026-10-31 |
+| Watch list and not recommended | [more skills](../references/more-skills.md#watch-list) | 2026-10-27 |
+| Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31) |
+| Web quality baseline and its sources | [web baseline](../references/web-baseline.md) | 2026-10-31 |
+| Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
