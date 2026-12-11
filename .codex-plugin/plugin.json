@@ -1,0 +1,36 @@
+{
+  "name": "universal-web-dev",
+  "version": "1.0.0",
+  "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Includes its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more).",
+  "author": {
+    "name": "generosomm",
+    "url": "https://github.com/generosomm"
+  },
+  "homepage": "https://github.com/generosomm/universal-web-dev",
+  "repository": "https://github.com/generosomm/universal-web-dev",
+  "license": "MIT",
+  "keywords": [
+    "website",
+    "web-development",
+    "client-projects",
+    "launch-readiness",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Universal Web Dev",
+    "shortDescription": "Turn a website idea into a plan and verified features",
+    "longDescription": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Includes its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more).",
+    "developerName": "generosomm",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/generosomm/universal-web-dev",
+    "defaultPrompt": [
+      "Use $universal-web-dev to turn my website idea or client brief into a clear plan, recommend sensible defaults, and build distinctive pages with evidence that the promised features work."
+    ]
+  }
+}

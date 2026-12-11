@@ -1,0 +1,4 @@
+sanity-io/agent-toolkit
+Commit: 571a2d077554bd1272f31c345ecb7719889e7957
+License: MIT
+Upstream content retains its original license.

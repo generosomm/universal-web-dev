@@ -1,0 +1,4 @@
+pbakaus/impeccable
+Commit: d34c87e1a00989ae8dbdd7f6b30b70f23319e860
+License: Apache-2.0; NOTICE.md attributes MIT-derived platform references
+Upstream content retains its original license.

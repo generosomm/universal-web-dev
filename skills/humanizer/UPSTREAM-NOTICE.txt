@@ -1,0 +1,5 @@
+blader/humanizer
+Commit: 8c307f367c91bd974002f10f2be2965d642c13df
+License: MIT
+Upstream content retains its original license.
+Not installed: .claude-plugin, .cursor-plugin, .github, AGENTS.md, CHANGELOG.md, README.md, scripts

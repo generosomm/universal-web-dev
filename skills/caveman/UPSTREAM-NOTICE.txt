@@ -1,0 +1,4 @@
+JuliusBrussee/caveman
+Commit: 9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4
+License: Apache-2.0; retained MIT notices for pre-3.0 contributions
+Upstream content retains its original license.

@@ -1,0 +1,102 @@
+import json
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SHA = re.compile(r'^[0-9a-f]{40}$')
+# Keys claude.ai uploads and the Skills API accept; anything else breaks sharing.
+PORTABLE_FRONTMATTER = {'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'}
+
+
+def skill_text():
+    return (ROOT / 'SKILL.md').read_text(encoding='utf-8')
+
+
+def frontmatter_keys():
+    block = skill_text().split('---', 2)[1]
+    return {m.group(1) for m in re.finditer(r'^([A-Za-z][\w-]*):', block, re.M)}
+
+
+def lock_skills():
+    lock = json.loads((ROOT / 'dependencies.lock.json').read_text(encoding='utf-8'))
+    return [(package, skill) for package in lock['packages'] for skill in package['skills']]
+
+
+class PluginManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.plugin = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
+        self.market = json.loads((ROOT / '.claude-plugin' / 'marketplace.json').read_text(encoding='utf-8'))
+        self.own = self.market['plugins'][0]
+        self.companions = self.market['plugins'][1:]
+
+    def test_plugin_name_matches_skill(self):
+        self.assertEqual(self.plugin['name'], re.search(r'^name:\s*(\S+)\s*$', skill_text(), re.M).group(1))
+
+    def test_frontmatter_stays_portable(self):
+        self.assertLessEqual(frontmatter_keys(), PORTABLE_FRONTMATTER)
+
+    def test_marketplace_required_fields(self):
+        self.assertTrue(self.market['name'])
+        self.assertTrue(self.market['owner']['name'])
+
+    def test_first_entry_points_at_this_plugin(self):
+        self.assertEqual(self.own['name'], self.plugin['name'])
+        self.assertEqual(self.own['source'], './')
+        self.assertTrue((ROOT / 'SKILL.md').is_file())
+
+    def test_every_companion_is_a_pinned_dependency(self):
+        expected = [(skill['name'], package['repo'], skill['path'], package['ref']) for package, skill in lock_skills()]
+        found = []
+        for entry in self.companions:
+            source = entry['source']
+            self.assertRegex(source['sha'], SHA)
+            repo = source['repo'] if source['source'] == 'github' else source['url'][len('https://github.com/'):-len('.git')]
+            found.append((entry['name'], repo, source.get('path', '.'), source['sha']))
+        self.assertEqual(sorted(found), sorted(expected))
+        self.assertEqual(self.own['dependencies'], [e['name'] for e in self.companions])
+
+    def test_dependencies_stay_off_plugin_json(self):
+        # Declared on the marketplace entry, so loading the folder directly
+        # (--plugin-dir, plugin eval) works without the companions installed.
+        self.assertNotIn('dependencies', self.plugin)
+
+    def test_no_hooks_or_servers_anywhere(self):
+        for entry in [self.plugin] + self.market['plugins']:
+            for key in ('hooks', 'mcpServers', 'lspServers', 'skills', 'commands'):
+                self.assertNotIn(key, entry)
+        for folder in ('hooks', 'skills', 'commands'):
+            self.assertFalse((ROOT / folder).exists(), folder)
+        self.assertFalse((ROOT / '.mcp.json').exists())
+
+    def test_generated_files_are_current(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build-marketplace.py'), '--check'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_no_contact_details_beyond_handle(self):
+        for owner in (self.plugin['author'], self.market['owner']):
+            self.assertNotIn('email', owner)
+
+
+class CompanionRoutingTests(unittest.TestCase):
+    def test_required_list_matches_lock(self):
+        text = skill_text()
+        section = text.split('## Companion skills are required', 1)[1].split('\n\n', 2)[1]
+        listed = re.findall(r'`([\w-]+)`', section)
+        self.assertEqual(listed, [skill['name'] for _, skill in lock_skills()])
+
+    def test_every_companion_is_routed(self):
+        # Each companion must be named outside the required list, so a task can reach it.
+        text = skill_text()
+        required = text.split('## Companion skills are required', 1)[1].split('\n\n', 2)[1]
+        routing = text.replace(required, '') + ''.join(
+            p.read_text(encoding='utf-8') for p in (ROOT / 'references').glob('*.md'))
+        missing = [skill['name'] for _, skill in lock_skills() if '`{}`'.format(skill['name']) not in routing]
+        self.assertEqual(missing, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
