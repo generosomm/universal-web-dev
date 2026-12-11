@@ -2,17 +2,19 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img src=".github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: any website your AI builds, planned, distinctive, and checked before it ships.">
+  <img src=".github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: your AI builds your website, then checks it's safe to launch. Same request, two checkouts: without the skill the shopper sets the price; with it the server does.">
 </picture>
 
 <br>
 
-[![Checks](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml/badge.svg)](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml)
-![Price](https://img.shields.io/badge/price-free-17703f?style=flat-square)
-![Skills](https://img.shields.io/badge/skills-34%20pinned-17703f?style=flat-square)
-[![Installs in](https://img.shields.io/badge/installs%20in-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20more-0d1411?style=flat-square)](INSTALL.md)
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
-[![License](https://img.shields.io/badge/license-MIT-186B53?style=flat-square)](LICENSE)
+[![Checks](https://img.shields.io/github/actions/workflow/status/generosomm/universal-web-dev/check.yml?branch=main&style=flat-square&label=checks&labelColor=0b0b0c)](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml)
+![Price](https://img.shields.io/badge/price-free-1d1d20?style=flat-square&labelColor=0b0b0c)
+![Skills](https://img.shields.io/badge/skills-34%20pinned-1d1d20?style=flat-square&labelColor=0b0b0c)
+[![Installs in](https://img.shields.io/badge/installs%20in-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20more-1d1d20?style=flat-square&labelColor=0b0b0c)](INSTALL.md)
+![Python](https://img.shields.io/badge/python-3.10%2B-1d1d20?style=flat-square&labelColor=0b0b0c)
+[![License](https://img.shields.io/badge/license-MIT-1d1d20?style=flat-square&labelColor=0b0b0c)](LICENSE)
+
+**Try it first:** [cheat a checkout and build your first prompt on the website →](https://uwd.generosomm.dev)
 
 **[Website](https://uwd.generosomm.dev)** · **[Install](#install)** · **[What you get](#what-you-get)** · **[Launch score](#launch-readiness-score)** · **[How it works](#how-it-works)** · **[How to use it](#how-to-use-it)** · **[Client projects](#building-for-a-client)** · **[Included skills](#included-skills)** · **[Your stack](#works-with-your-stack)** · **[FAQ](#faq)**
 
