@@ -394,6 +394,11 @@ def main(argv=None):
         entries.extend((s['name'], package, s) for s in package['skills'])
     pending = []
     for name, package, skill in entries:
+        link = dest / name
+        if package is None and link.is_symlink() and link.resolve() == SOURCE_ROOT:
+            # skills.sh links each tool's folder to one main copy; this is that copy.
+            print('skip (this copy is running the installer) {} -> {}'.format(name, link))
+            continue
         target = locate_existing(dest, name)
         if package and package.get('canonical_folders') and target.name != name:
             raise ValueError('canonical folder required for {}: found {}; review and manually relocate it to {} before retrying, because this package uses sibling references'.format(name, target, dest / name))
