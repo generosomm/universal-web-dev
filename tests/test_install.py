@@ -69,13 +69,55 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse(self.dest.exists())
         self.assertIn('example', out.getvalue())
 
-    def test_default_dest_obeys_codex_home(self):
+    def test_default_dest_is_codex_personal_skills_folder(self):
+        # Current Codex reads personal skills from ~/.agents/skills, not $CODEX_HOME/skills.
         with patch.dict(os.environ, {'CODEX_HOME': str(self.root)}):
-            self.assertEqual(self.mod.default_dest(), self.root / 'skills')
-        environment = dict(os.environ)
-        environment.pop('CODEX_HOME', None)
-        with patch.dict(os.environ, environment, clear=True):
-            self.assertEqual(self.mod.default_dest(), Path.home() / '.codex' / 'skills')
+            self.assertEqual(self.mod.default_dest(), Path.home() / '.agents' / 'skills')
+            self.assertEqual(self.mod.default_dest('codex'), Path.home() / '.agents' / 'skills')
+
+    def test_named_tool_hosts(self):
+        expected = {'agents': ('.agents', 'skills'), 'cursor': ('.cursor', 'skills'),
+                    'gemini-cli': ('.gemini', 'skills'), 'github-copilot': ('.copilot', 'skills'),
+                    'opencode': ('.config', 'opencode', 'skills'),
+                    'windsurf': ('.codeium', 'windsurf', 'skills')}
+        for host, parts in expected.items():
+            self.assertEqual(self.mod.default_dest(host), Path.home().joinpath(*parts))
+
+    def test_copy_running_the_installer_is_never_replaced(self):
+        # A skills.sh install copies the whole skill folder, installer included, into the
+        # tool's skills folder; running that copy must leave its own folder alone.
+        dest = self.root / 'skills'
+        wrapper = dest / 'universal-web-dev'
+        wrapper.mkdir(parents=True)
+        (wrapper / 'SKILL.md').write_text('---\nname: universal-web-dev\n---\nwrapper')
+        for mode in ('--update', '--sync'):
+            with patch.object(self.mod, 'SOURCE_ROOT', wrapper.resolve()), \
+                    patch.object(self.mod, 'download', side_effect=AssertionError('network')), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                self.mod.main(['--manifest', str(self.manifest), '--dest', str(dest), mode])
+            self.assertIn('skip (this copy is running the installer) universal-web-dev', out.getvalue())
+
+    def test_linked_copy_running_the_installer_is_never_replaced(self):
+        # skills.sh links each tool's folder to one main copy by default.
+        main_copy = self.root / 'main' / 'universal-web-dev'
+        main_copy.mkdir(parents=True)
+        (main_copy / 'SKILL.md').write_text('---\nname: universal-web-dev\n---\nwrapper')
+        tool = self.root / 'tool-skills'
+        tool.mkdir()
+        try:
+            (tool / 'universal-web-dev').symlink_to(main_copy, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            try:  # Windows without symlink rights: a directory junction behaves the same here
+                import _winapi
+                _winapi.CreateJunction(str(main_copy), str(tool / 'universal-web-dev'))
+            except (ImportError, OSError):
+                self.skipTest('directory links not available')
+        with patch.object(self.mod, 'SOURCE_ROOT', main_copy.resolve()), \
+                patch.object(self.mod, 'download', side_effect=AssertionError('network')), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.mod.main(['--manifest', str(self.manifest), '--dest', str(tool), '--update'])
+        self.assertIn('skip (this copy is running the installer) universal-web-dev', out.getvalue())
+        self.assertIn(str(tool.resolve() / 'example'), out.getvalue())
 
     def test_missing_wrapper_reference_never_commits_partial_install(self):
         (self.source / 'SKILL.md').write_text(

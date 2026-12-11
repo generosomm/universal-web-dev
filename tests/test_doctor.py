@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import tempfile
@@ -106,6 +108,13 @@ class DoctorTests(unittest.TestCase):
     def test_default_roots_include_claude_skills(self):
         with patch.dict(os.environ, {'CLAUDE_CONFIG_DIR': str(self.root)}):
             self.assertIn(self.root / 'skills', doctor.default_roots())
+
+    def test_host_checks_only_that_tools_folder(self):
+        seen = []
+        with patch.object(doctor, 'check', side_effect=lambda package, roots, *rest: seen.append(roots) or {'errors': [], 'dependencies': {}, 'limits': ''}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            doctor.main(['--host', 'cursor'])
+        self.assertEqual(seen, [[Path.home() / '.cursor' / 'skills']])
 
     def test_manual_dependency_is_not_verified(self):
         self.manifest['packages'][0]['manual_reason'] = 'Requires supported tool'

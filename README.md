@@ -74,10 +74,10 @@ You need Python 3.10 or newer. From a clone of this repository:
 ```sh
 python scripts/install.py --host claude --profile all --sync           # preview, changes nothing
 python scripts/install.py --host claude --profile all --sync --apply   # install
-python scripts/doctor.py --profile all                                 # check
+python scripts/doctor.py --host claude --profile all                   # check
 ```
 
-Use `--host codex` for Codex, or `--dest <folder>` for any other skills directory. Profiles: `core` (design, workflow, testing, speed and search), `lean` (adds Caveman), `backend` (API design, security review), `postgres` (Supabase's Postgres guidance), or `all`.
+Use `--host codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode` or `windsurf` for those tools (folders in [INSTALL.md](INSTALL.md#skills-folders-by-host)), or `--dest <folder>` for any other skills directory. Profiles: `core` (design, workflow, testing, speed and search), `lean` (adds Caveman), `backend` (API design, security review), `postgres` (Supabase's Postgres guidance), or `all`.
 
 The installer never runs code from the skills it downloads. It keeps a backup whenever it replaces something, and rolls back if an install fails. Details are in [INSTALL.md](INSTALL.md).
 
@@ -508,7 +508,7 @@ No. Sync installs missing skills and updates only the copies it installed itself
 
 <br>
 
-Claude Code and Codex have built-in install paths (`--host claude`, `--host codex`). Other assistants that support agent skills work with `--dest <their skills folder>`. A chat-only AI without file and terminal access can't install skills, but it can give you the commands to run.
+It uses the standard skill format that many AI coding tools read. For Codex, Cursor and Gemini CLI, the `dist` branch packages it with all its companions as one plugin ([bundle route](INSTALL.md#bundle-route)); that route hasn't been tested in those tools yet. The installer knows the folders for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and Windsurf (`--host`); other assistants that support agent skills work with `--dest <their skills folder>`. The published tests ran in Claude Code only; other tools should work but haven't been tested yet. A chat-only AI without file and terminal access can't install skills, but it can give you the commands to run.
 
 </details>
 
