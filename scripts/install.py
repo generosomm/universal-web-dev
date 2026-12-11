@@ -16,7 +16,20 @@ import zipfile
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {'core', 'lean', 'backend', 'postgres'}
-HOSTS = {'codex': ('.codex', 'CODEX_HOME'), 'claude': ('.claude', 'CLAUDE_CONFIG_DIR')}
+# Personal skills folder of each named tool, relative to the home folder, and the
+# environment variable that moves it. Sources: each tool's docs and the skills.sh
+# agent list (github.com/vercel-labs/skills, docs/agents.md); review date in
+# docs/review-dates.md. Any other tool: pass --dest <its skills folder>.
+HOSTS = {
+    'claude': ('.claude/skills', 'CLAUDE_CONFIG_DIR'),
+    'codex': ('.agents/skills', None),
+    'agents': ('.agents/skills', None),
+    'cursor': ('.cursor/skills', None),
+    'gemini-cli': ('.gemini/skills', None),
+    'github-copilot': ('.copilot/skills', None),
+    'opencode': ('.config/opencode/skills', None),
+    'windsurf': ('.codeium/windsurf/skills', None),
+}
 MAX_DOWNLOAD = 64 * 1024 * 1024
 MAX_EXPANDED = 256 * 1024 * 1024
 MAX_FILES = 20000
@@ -226,7 +239,9 @@ def load_manifest(path):
 
 def default_dest(host='codex'):
     folder, variable = HOSTS[host]
-    return Path(os.environ[variable]) / 'skills' if os.environ.get(variable) else Path.home() / folder / 'skills'
+    if variable and os.environ.get(variable):
+        return Path(os.environ[variable]) / 'skills'
+    return Path.home().joinpath(*folder.split('/'))
 
 
 def download(package):
@@ -379,6 +394,11 @@ def main(argv=None):
         entries.extend((s['name'], package, s) for s in package['skills'])
     pending = []
     for name, package, skill in entries:
+        link = dest / name
+        if package is None and link.is_symlink() and link.resolve() == SOURCE_ROOT:
+            # skills.sh links each tool's folder to one main copy; this is that copy.
+            print('skip (this copy is running the installer) {} -> {}'.format(name, link))
+            continue
         target = locate_existing(dest, name)
         if package and package.get('canonical_folders') and target.name != name:
             raise ValueError('canonical folder required for {}: found {}; review and manually relocate it to {} before retrying, because this package uses sibling references'.format(name, target, dest / name))
@@ -391,6 +411,10 @@ def main(argv=None):
                 action = 'update' if status == 'update' else 'skip (' + status + ')'
             else:
                 action = 'skip'
+            if package is None and target.resolve() == SOURCE_ROOT:
+                # Installed by copying the whole skill folder (for example `npx skills add`)
+                # and run from that copy: never replace the folder this script runs from.
+                action = 'skip (this copy is running the installer)'
         print('{} {} -> {}'.format(action, name, target))
         if action in {'install', 'update'}:
             pending.append((name, package, skill, target))
