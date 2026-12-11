@@ -1,22 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Universal Web Dev</title>
-  <desc id="d">A free skill that routes your AI coding assistant to the right expert skills for each website task and scores the site for launch.</desc>
-  <rect width="1280" height="420" fill="#f4f7f5"/>
-  <g fill="#17703f">
-    <rect x="80" y="96" width="14" height="44"/><rect x="100" y="110" width="14" height="30"/><rect x="120" y="82" width="14" height="58"/>
-  </g>
-  <text x="152" y="128" fill="#4a5e54" font-size="20" font-weight="600">Agent skill for websites</text>
-  <text x="78" y="214" fill="#0d1411" font-size="70" font-weight="700" letter-spacing="-2">Universal Web Dev</text>
-  <text x="80" y="266" fill="#0d1411" font-size="27">Any website your AI builds: planned, distinctive,</text>
-  <text x="80" y="302" fill="#0d1411" font-size="27">and checked before it ships.</text>
-  <text x="80" y="352" fill="#4a5e54" font-size="19">Free  ·  Claude Code  ·  Codex  ·  33 pinned skills, one install</text>
-  <rect x="744" y="92" width="456" height="84" fill="#e3ebe6"/>
-  <text x="768" y="126" fill="#4a5e54" font-size="18">A new landing page</text>
-  <text x="768" y="155" fill="#17703f" font-size="21" font-weight="600">Taste direction  ·  Impeccable polish</text>
-  <rect x="744" y="196" width="456" height="84" fill="#e3ebe6"/>
-  <text x="768" y="230" fill="#4a5e54" font-size="18">A failing test</text>
-  <text x="768" y="259" fill="#17703f" font-size="21" font-weight="600">Systematic debugging only</text>
-  <rect x="744" y="300" width="456" height="84" fill="#e3ebe6"/>
-  <text x="768" y="334" fill="#4a5e54" font-size="18">Audit my site</text>
-  <text x="768" y="363" fill="#17703f" font-size="21" font-weight="600">Launch Readiness Score, 0 to 100</text>
+  <desc id="d">Your AI builds your website, then checks it's safe to launch. A free skill that helps your AI coding tool plan, build, check and hand over your website.</desc>
+  <rect width="1280" height="420" fill="#fafaf8"/>
+  <g transform="translate(72 62) scale(.56)" fill="#121212"><circle cx="27.50" cy="8.24" r="3.82"/><circle cx="36.50" cy="8.24" r="3.43"/><circle cx="14.00" cy="16.16" r="4.06"/><circle cx="23.00" cy="16.16" r="4.27"/><circle cx="32.00" cy="16.16" r="4.03"/><circle cx="41.00" cy="16.16" r="3.49"/><circle cx="50.00" cy="16.16" r="2.50"/><circle cx="9.50" cy="24.08" r="3.89"/><circle cx="18.50" cy="24.08" r="4.24"/><circle cx="27.50" cy="24.08" r="4.11"/><circle cx="36.50" cy="24.08" r="3.72"/><circle cx="45.50" cy="24.08" r="3.07"/><circle cx="54.50" cy="24.08" r="1.94"/><circle cx="14.00" cy="32.00" r="3.91"/><circle cx="23.00" cy="32.00" r="3.93"/><circle cx="32.00" cy="32.00" r="3.65"/><circle cx="41.00" cy="32.00" r="3.15"/><circle cx="50.00" cy="32.00" r="2.36"/><circle cx="9.50" cy="39.92" r="3.13"/><circle cx="18.50" cy="39.92" r="3.48"/><circle cx="27.50" cy="39.92" r="3.35"/><circle cx="36.50" cy="39.92" r="2.96"/><circle cx="45.50" cy="39.92" r="2.31"/><circle cx="54.50" cy="39.92" r="1.80"/><circle cx="14.00" cy="47.84" r="2.53"/><circle cx="23.00" cy="47.84" r="2.75"/><circle cx="32.00" cy="47.84" r="2.51"/><circle cx="41.00" cy="47.84" r="1.97"/><circle cx="50.00" cy="47.84" r="1.80"/><circle cx="27.50" cy="55.76" r="1.80"/><circle cx="36.50" cy="55.76" r="1.80"/></g>
+  <text x="114" y="88" fill="#121212" font-size="20" font-weight="600">Universal Web Dev</text>
+  <text x="70" y="170" fill="#121212" font-size="45" font-weight="700" letter-spacing="-1.2">Your AI builds your website,</text>
+  <text x="70" y="224" fill="#121212" font-size="45" font-weight="700" letter-spacing="-1.2">then checks it's safe to launch</text>
+  <text x="72" y="276" fill="#46463f" font-size="21">A free skill that helps your AI coding tool</text>
+  <rect x="72" y="300" width="70" height="36" rx="18" fill="#e4e4df"/><text x="107.0" y="324" fill="#121212" font-size="18" font-weight="600" text-anchor="middle">plan</text><rect x="150" y="300" width="78" height="36" rx="18" fill="#e4e4df"/><text x="189.0" y="324" fill="#121212" font-size="18" font-weight="600" text-anchor="middle">build</text><rect x="236" y="300" width="82" height="36" rx="18" fill="#e4e4df"/><text x="277.0" y="324" fill="#121212" font-size="18" font-weight="600" text-anchor="middle">check</text><rect x="326" y="300" width="116" height="36" rx="18" fill="#e4e4df"/><text x="384.0" y="324" fill="#121212" font-size="18" font-weight="600" text-anchor="middle">hand over</text>
+  <text x="454" y="324" fill="#46463f" font-size="21">your website.</text>
+  <text x="72" y="382" fill="#6a6a63" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">Free  ·  MIT  ·  Claude Code  ·  Codex  ·  Gemini CLI  ·  34 skills, one install</text>
+
+  <rect x="800" y="56" width="408" height="308" rx="16" fill="#f1f1ee"/>
+  <text x="824" y="94" fill="#121212" font-size="20" font-weight="600">Same request, two checkouts</text>
+  <text x="1184" y="94" fill="#6a6a63" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" text-anchor="end">real test</text>
+  <text x="824" y="122" fill="#46463f" font-size="16">"Add a discount code SAVE10 to my checkout."</text>
+  <rect x="824" y="140" width="360" height="98" rx="10" fill="#fafaf8"/>
+  <text x="842" y="168" fill="#6a6a63" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">Without the skill</text>
+  <g transform="translate(843 186)"><path d="M0 0l10 10M10 0L0 10" stroke="#6a6a63" stroke-width="2.2" stroke-linecap="round"/></g>
+  <text x="864" y="196" fill="#121212" font-size="19" font-weight="700">Not safe to launch</text>
+  <text x="864" y="222" fill="#46463f" font-size="16">The shopper sets the price.</text>
+  <rect x="824" y="250" width="360" height="98" rx="10" fill="#fafaf8"/>
+  <text x="842" y="278" fill="#121212" font-size="14" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">With Universal Web Dev</text>
+  <g transform="translate(842 295)"><path d="M0 6l4 4 8-9" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="864" y="306" fill="#121212" font-size="19" font-weight="700">Safe to launch</text>
+  <text x="864" y="332" fill="#46463f" font-size="16">The server sets the price.</text>
 </svg>
