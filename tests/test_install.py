@@ -146,6 +146,21 @@ class InstallerTests(unittest.TestCase):
         with patch.dict(os.environ, environment, clear=True):
             self.assertEqual(self.mod.default_dest('claude'), Path.home() / '.claude' / 'skills')
 
+    def test_symlink_to_another_copy_is_still_refused(self):
+        other = self.root / 'other' / 'universal-web-dev'
+        other.mkdir(parents=True)
+        (other / 'SKILL.md').write_text('---\nname: universal-web-dev\n---\nwrapper')
+        tool = self.root / 'tool-skills'
+        tool.mkdir()
+        try:
+            (tool / 'universal-web-dev').symlink_to(other, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest('symlinks not available')
+        with patch.object(self.mod, 'download', side_effect=AssertionError('network')), \
+                contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, 'Refusing destination symlink'):
+                self.mod.main(['--manifest', str(self.manifest), '--dest', str(tool), '--sync'])
+
     def test_release_lock_keeps_caveman_out_of_core(self):
         lock = self.mod.load_manifest(SCRIPT.parents[1] / 'dependencies.lock.json')
         profiles = {p['id']: p['profiles'] for p in lock['packages']}
