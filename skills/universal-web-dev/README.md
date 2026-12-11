@@ -10,7 +10,7 @@
 [![Checks](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml/badge.svg)](https://github.com/generosomm/universal-web-dev/actions/workflows/check.yml)
 ![Price](https://img.shields.io/badge/price-free-17703f?style=flat-square)
 ![Skills](https://img.shields.io/badge/skills-34%20pinned-17703f?style=flat-square)
-![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-0d1411?style=flat-square)
+[![Installs in](https://img.shields.io/badge/installs%20in-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20more-0d1411?style=flat-square)](INSTALL.md)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-186B53?style=flat-square)](LICENSE)
 
