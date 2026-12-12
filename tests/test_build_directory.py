@@ -80,7 +80,9 @@ class BuildDirectoryTests(unittest.TestCase):
             for old, new in changes:
                 self.assertNotIn(old, text)
                 self.assertIn(new, text)
-        self.assertIn('Changed for the Claude directory', (self.out / 'skills/break-ui/UPSTREAM-NOTICE.txt').read_text())
+        for skill, _ in directory.PATCHES:
+            if skill != 'universal-web-dev':
+                self.assertIn('Changed for the Claude directory', (self.out / 'skills' / skill / 'UPSTREAM-NOTICE.txt').read_text())
         refs = (self.out / 'skills/universal-web-dev/references/stack-packs.md').read_text(encoding='utf-8')
         self.assertNotIn('npx', refs)
 
