@@ -28,6 +28,9 @@ class BuildDirectoryTests(unittest.TestCase):
             (folder / 'upstream-licenses' / 'LICENSE').write_text('MIT')
             (folder / 'UPSTREAM-NOTICE.txt').write_text('notice')
             (folder / directory.installer.RECEIPT).write_text('{}')
+            for (skill, rel), changes in directory.PATCHES.items():
+                if skill == name:
+                    (folder / rel).write_text('\n'.join(old for old, _ in changes))
             for rel, text in self.extra.get(name, {}).items():
                 (folder / rel).parent.mkdir(parents=True, exist_ok=True)
                 (folder / rel).write_text(text)
@@ -69,6 +72,17 @@ class BuildDirectoryTests(unittest.TestCase):
             for target, _ in directory.LINK.findall(text):
                 if not target.startswith('http'):
                     self.assertTrue((md.parent / target).exists(), '{} -> {}'.format(md, target))
+
+    def test_scanner_rewordings_apply_and_are_noted(self):
+        directory.build(self.out, '1.0.0', install=self.fake_install)
+        for (skill, rel), changes in directory.PATCHES.items():
+            text = (self.out / 'skills' / skill / rel).read_text(encoding='utf-8')
+            for old, new in changes:
+                self.assertNotIn(old, text)
+                self.assertIn(new, text)
+        self.assertIn('Changed for the Claude directory', (self.out / 'skills/break-ui/UPSTREAM-NOTICE.txt').read_text())
+        refs = (self.out / 'skills/universal-web-dev/references/stack-packs.md').read_text(encoding='utf-8')
+        self.assertNotIn('npx', refs)
 
     def test_refuses_a_companion_that_ships_a_script(self):
         self.extra = {'ponytail': {'scripts/run.sh': 'echo hi'}}

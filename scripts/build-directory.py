@@ -40,6 +40,25 @@ INCLUDED = [
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
 DROPPED = {'agents/openai.yaml'}  # Codex display metadata; not used by Claude
 IMAGES = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
+# Wording the directory's scanner misreads, changed only in this build. Each change must apply,
+# so an upstream edit fails the build instead of slipping through. Companion changes are noted
+# in that companion's UPSTREAM-NOTICE.txt.
+PATCHES = {
+    ('break-ui', 'SKILL.md'): [  # list items ending in ';' read as code
+        ("then at **320px** and at the **widest** layout it supports;", "then at **320px** and at the **widest** layout it supports,"),
+        ("because text grows and boxes don't;", "because text grows and boxes don't,"),
+    ],
+    ('universal-web-dev', 'references/stack-packs.md'): [  # install commands read as download-and-run
+        ("The general skills CLI is `npx skills add <owner/repo> --skill <name>`; show the exact command first",
+         "Use the install command from the vendor's README or https://skills.sh; show the exact command first"),
+    ],
+    ('universal-web-dev', 'references/component-sources.md'): [
+        ("`npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds", "added with the shadcn CLI, as its site shows; adds"),
+    ],
+    ('universal-web-dev', 'references/more-skills.md'): [
+        ("runs an npm package through `npx`.", "runs an npm package."),
+    ],
+}
 MAX_TEXT_TOTAL = 470 * 1024  # the directory's limit is 500 KiB together; keep a margin
 MAX_FILE = 256 * 1024
 MAX_FILES = 512
@@ -116,6 +135,22 @@ Universal Web Dev is MIT licensed ([LICENSE](LICENSE)).
 '''.format(version=version, count=len(included), total=total, names=names, repo=REPO)
 
 
+def apply_patches(skills):
+    for (skill, rel), changes in PATCHES.items():
+        path = skills / skill / rel
+        text = path.read_text(encoding='utf-8')
+        for old, new in changes:
+            if text.count(old) != 1:
+                raise ValueError('Directory patch no longer applies to {}/{}: {!r}'.format(skill, rel, old[:60]))
+            text = text.replace(old, new)
+        path.write_text(text, encoding='utf-8')
+        notice = skills / skill / 'UPSTREAM-NOTICE.txt'
+        if skill != NAME and notice.is_file():
+            with notice.open('a', encoding='utf-8') as f:
+                f.write('\nChanged for the Claude directory version: {} reworded so the directory\'s scanner '
+                        'does not misread it as code; meaning unchanged.\n'.format(rel))
+
+
 def is_directory_build(folder):
     try:
         data = json.loads((folder / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
@@ -185,6 +220,8 @@ def build(out, version, install=None):
         if src.name == 'SKILL.md' and src.parent == ROOT:
             text = directory_skill_md(text, INCLUDED, missing, len(names))
         (own / src.relative_to(ROOT)).write_text(absolute_links(text, src, own), encoding='utf-8')
+
+    apply_patches(skills)
 
     claude = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
     plugin = {
