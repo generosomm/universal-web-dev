@@ -2,7 +2,7 @@
 
 Universal Web Dev is a free skill for building websites and web apps with Claude: it plans first, builds one tested feature at a time, keeps prices and permissions on the server, and ends with a Launch Readiness Score that shows its evidence.
 
-This version includes 16 of the skill's 34 companion skills: ponytail, verification-before-completion, test-driven-development, writing-plans, requesting-code-review, receiving-code-review, frontend-design, emil-design-eng, break-ui, mobile-native, performance, core-web-vitals, seo-aeo-best-practices, humanizer, pick-ui-library, owasp-security. For the rest, the skill uses built-in fallbacks and tells you once how to get the full kit:
+This version includes 15 of the skill's 34 companion skills: ponytail, verification-before-completion, test-driven-development, writing-plans, requesting-code-review, receiving-code-review, frontend-design, emil-design-eng, mobile-native, performance, core-web-vitals, seo-aeo-best-practices, humanizer, pick-ui-library, owasp-security. For the rest, the skill uses built-in fallbacks and tells you once how to get the full kit:
 
 ```
 /plugin marketplace add generosomm/universal-web-dev
