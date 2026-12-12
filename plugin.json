@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "universal-web-dev",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Includes its 34 pinned companion skills (Impeccable, Superpowers, OWASP security, SEO and more).",
   "author": {
     "name": "generosomm",
     "url": "https://github.com/generosomm"
   },
-  "homepage": "https://github.com/generosomm/universal-web-dev",
+  "homepage": "https://uwd.generosomm.dev",
   "repository": "https://github.com/generosomm/universal-web-dev",
   "license": "MIT",
   "keywords": [

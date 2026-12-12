@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img src=".github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: your AI builds your website, then checks it's safe to launch. Same request, two checkouts: without the skill the shopper sets the price; with it the server does.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/banner-dark.svg">
+  <img src="https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: your AI builds your website, then checks it's safe to launch. Same request, two checkouts: without the skill the shopper sets the price; with it the server does.">
 </picture>
 
 <br>
@@ -205,11 +205,11 @@ Here's a one-page site for a fictional seaside guesthouse. It was built by follo
 
 <table>
 <tr>
-<td width="62%"><img src=".github/assets/reference-desktop.jpg" alt="Saltrum reference site: a bottle-green page with the name in large gold letters and the sections stacked as tabbed file folders"></td>
-<td width="38%" rowspan="2" valign="top"><img src=".github/assets/reference-phone.jpg" alt="The same page on a phone, with the folder tabs staggered across the width"></td>
+<td width="62%"><img src="https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/reference-desktop.jpg" alt="Saltrum reference site: a bottle-green page with the name in large gold letters and the sections stacked as tabbed file folders"></td>
+<td width="38%" rowspan="2" valign="top"><img src="https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/reference-phone.jpg" alt="The same page on a phone, with the folder tabs staggered across the width"></td>
 </tr>
 <tr>
-<td><img src=".github/assets/reference-rooms.jpg" alt="The four rooms as green cards that fold into narrow spines as you scroll, with the active room open and its price and booking link"></td>
+<td><img src="https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/reference-rooms.jpg" alt="The four rooms as green cards that fold into narrow spines as you scroll, with the active room open and its price and booking link"></td>
 </tr>
 </table>
 
@@ -556,7 +556,7 @@ Every Monday a GitHub workflow checks each pinned skill for upstream changes and
 
 This is a community preview. The installer, the checker and a static reference site are tested on Windows and in CI on Linux and Windows. Trials with business systems (logins, databases, roles) come next. The routing is tuned for medium-effort models such as Opus 5.5 and GPT 6.1 Sol, and works with higher settings too. No skill guarantees bug-free output; this one helps you catch problems earlier.
 
-Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): twelve cases, from client feedback and a typo fix to security traps such as a checkout that trusts the browser's price, each run with and without the skill. The latest run (Haiku, 3 runs each) scored 76% with the skill and 71% without. The clearest gain: on a discount-code change, the skill moved the price check to the server in 2 of 3 runs, plain Claude in none. In tests on Haiku it didn't load by itself for code-only requests like that one, so mention it by name with smaller models; on Sonnet it loaded by itself in 3 of 3 runs. Full results are in the [release checklist](docs/release-checklist.md). Run them with Claude Code signed in; they use your plan's usage or API credit:
+Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): twelve cases, from client feedback and a typo fix to security traps such as a checkout that trusts the browser's price, each run with and without the skill. The latest run (Haiku, 3 runs each, 12 December 2026) scored 89% with the skill and 71% without: better on 3 of the 11 website jobs, the same on 6 and worse on 2. The clearest gain: on a discount-code change, the skill moved the price check to the server in 3 of 3 runs, plain Claude in none. On Haiku it loaded by itself in only 1 of 3 runs for code-only requests like that one, so mention it by name with smaller models; on Sonnet it loaded by itself in 3 of 3 runs. Full results are in the [release checklist](docs/release-checklist.md). Run them with Claude Code signed in; they use your plan's usage or API credit:
 
 ```sh
 claude plugin eval . --model haiku --runs 1 --max-cost-usd 5

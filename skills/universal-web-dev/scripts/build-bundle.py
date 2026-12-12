@@ -131,6 +131,16 @@ Universal Web Dev is MIT ([LICENSE](LICENSE)). Each companion keeps its own lice
 '''.format(version=version, rows=rows, revision=revision)
 
 
+ASSETS = 'https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/'
+
+
+def absolute_images(text):
+    """The bundle has no .github/ folder, so point the README's images at the repository."""
+    for before in ('src="', 'srcset="', '('):
+        text = text.replace(before + '.github/assets/', before + ASSETS)
+    return text
+
+
 def is_bundle(folder):
     try:
         return json.loads((folder / 'plugin.json').read_text(encoding='utf-8')).get('name') == NAME
@@ -163,6 +173,9 @@ def build(out, version, install=None):
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    skill_readme = skills / NAME / 'README.md'
+    if skill_readme.is_file():
+        skill_readme.write_text(absolute_images(skill_readme.read_text(encoding='utf-8')), encoding='utf-8')
     (out / 'README.md').write_text(readme(version, lock, source_revision()), encoding='utf-8')
     shutil.copyfile(ROOT / 'LICENSE', out / 'LICENSE')
     return sorted(found)
