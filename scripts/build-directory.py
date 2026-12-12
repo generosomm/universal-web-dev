@@ -30,12 +30,11 @@ BLOB = REPO + '/blob/main/'
 # Script-free companions, in routing priority. Companions that ship scripts (brainstorming,
 # executing-plans, systematic-debugging, webapp-testing...) or are too large for the limit
 # (impeccable, design-taste-frontend, ui-ux-pro-max, security-best-practices) are left out, and so is the
-# explicit-only prototype, to stay under the size limit. break-ui is left out because the directory's
-# scanner reads its SKILL.md as a program.
+# explicit-only prototype, to stay under the size limit.
 INCLUDED = [
     'ponytail', 'verification-before-completion', 'test-driven-development', 'writing-plans',
     'requesting-code-review', 'receiving-code-review', 'frontend-design', 'emil-design-eng',
-    'mobile-native', 'performance', 'core-web-vitals', 'seo-aeo-best-practices',
+    'break-ui', 'mobile-native', 'performance', 'core-web-vitals', 'seo-aeo-best-practices',
     'humanizer', 'pick-ui-library', 'owasp-security',
 ]
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
@@ -45,6 +44,15 @@ IMAGES = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 # so an upstream edit fails the build instead of slipping through. Companion changes are noted
 # in that companion's UPSTREAM-NOTICE.txt.
 PATCHES = {
+    # A shell command that names SKILL.md makes the scanner treat every skill's SKILL.md as a program.
+    # The word-count script it runs is not in this build anyway.
+    ('universal-web-dev', 'references/project-bootstrap.md'): [
+        ("- Run `python <folder containing this skill's SKILL.md>/scripts/check-docs.py <project-dir>` before a handoff "
+         "(the skill folder, or the plugin folder for a plugin install) to list records over their limit. "
+         "It only reads Markdown and counts words.",
+         "- Before a handoff, check each record against the size rules above. (The full install from GitHub adds a "
+         "script that lists records over their limit.)"),
+    ],
     ('universal-web-dev', 'references/stack-packs.md'): [  # install commands read as download-and-run
         ("The general skills CLI is `npx skills add <owner/repo> --skill <name>`; show the exact command first",
          "Use the install command from the vendor's README or https://skills.sh; show the exact command first"),

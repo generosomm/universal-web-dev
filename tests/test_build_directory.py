@@ -85,6 +85,8 @@ class BuildDirectoryTests(unittest.TestCase):
                 self.assertIn('Changed for the Claude directory', (self.out / 'skills' / skill / 'UPSTREAM-NOTICE.txt').read_text())
         refs = (self.out / 'skills/universal-web-dev/references/stack-packs.md').read_text(encoding='utf-8')
         self.assertNotIn('npx', refs)
+        for path in (self.out / 'skills').rglob('*.md'):
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'`(python|node|bash|sh) [^`]*SKILL\.md', path)
 
     def test_refuses_a_companion_that_ships_a_script(self):
         self.extra = {'ponytail': {'scripts/run.sh': 'echo hi'}}
