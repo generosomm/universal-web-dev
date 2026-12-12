@@ -240,6 +240,10 @@ def build(out, version, install=None):
         'homepage': claude['homepage'],
         'repository': claude['repository'],
         'license': claude['license'],
+        # Listing links the directory shows; Claude Code ignores them.
+        'privacyPolicyUrl': claude['homepage'].rstrip('/') + '/privacy/#the-skill',
+        'supportUrl': REPO + '/issues',
+        'documentationUrl': REPO + '#readme',
         'keywords': claude['keywords'],
         'icon': '.claude-plugin/icon.png',
     }

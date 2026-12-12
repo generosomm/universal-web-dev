@@ -88,6 +88,13 @@ class BuildDirectoryTests(unittest.TestCase):
         for path in (self.out / 'skills').rglob('*.md'):
             self.assertNotRegex(path.read_text(encoding='utf-8'), r'`(python|node|bash|sh) [^`]*SKILL\.md', path)
 
+    def test_plugin_json_has_listing_links(self):
+        directory.build(self.out, '1.0.0', install=self.fake_install)
+        plugin = json.loads((self.out / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))
+        self.assertTrue(plugin['privacyPolicyUrl'].startswith('https://uwd.generosomm.dev/privacy/'))
+        self.assertEqual(plugin['supportUrl'], 'https://github.com/generosomm/universal-web-dev/issues')
+        self.assertIn('documentationUrl', plugin)
+
     def test_refuses_a_companion_that_ships_a_script(self):
         self.extra = {'ponytail': {'scripts/run.sh': 'echo hi'}}
         with self.assertRaisesRegex(ValueError, 'refuses: scripts/run.sh'):
