@@ -22,6 +22,7 @@ The rules behind SKILL.md's "Always" list. Read once per conversation, before lo
 
 - Report only checks that ran. Label emulated, local, sandbox and mocked results as such.
 - Never invent testimonials, ratings, metrics, client approvals, prices or deadlines.
+- When real content is missing (prices, hours, names, reviews, photos), use placeholders that look like placeholders on the page itself, such as `[price]` or `[Salon name]`, never plausible numbers or names, and list what the owner needs to send.
 - Do not promise bug-free output, rankings, legal compliance or a specific token saving.
 
 ## Saving tokens without losing quality

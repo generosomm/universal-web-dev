@@ -45,6 +45,24 @@ class BuildBundleTests(unittest.TestCase):
         self.assertTrue((self.out / 'LICENSE').is_file())
         self.assertIn('--ref dist', (self.out / 'README.md').read_text(encoding='utf-8'))
 
+    def test_skill_readme_images_point_at_the_repo(self):
+        # .github/ isn't copied into the bundle, so relative image paths in the skill's README would break.
+        def install(argv):
+            self.fake_install(argv)
+            dest = Path(argv[argv.index('--dest') + 1])
+            (dest / 'universal-web-dev' / 'README.md').write_text(
+                '<source srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg">\n'
+                '![shot](.github/assets/shot.jpg) [Install](INSTALL.md)\n', encoding='utf-8')
+            return 0
+        bundle.build(self.out, '1.0.0', install=install)
+        text = (self.out / 'skills/universal-web-dev/README.md').read_text(encoding='utf-8')
+        base = 'https://raw.githubusercontent.com/generosomm/universal-web-dev/main/.github/assets/'
+        self.assertNotIn('".github/', text)
+        self.assertNotIn('(.github/', text)
+        for name in ('banner-dark.svg', 'banner-light.svg', 'shot.jpg'):
+            self.assertIn(base + name, text)
+        self.assertIn('[Install](INSTALL.md)', text)  # links to files the bundle has stay relative
+
     def test_rebuild_replaces_an_earlier_bundle_but_keeps_git(self):
         bundle.build(self.out, '1.0.0', install=self.fake_install)
         (self.out / '.git').write_text('gitdir: elsewhere')
