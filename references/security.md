@@ -81,7 +81,7 @@ Pick one at kickoff and record it in the plan; it decides how many sections belo
 - Assume prompt injection: text from users, web pages, files and emails can carry instructions. Keep instructions and untrusted content separate, and never let fetched content trigger actions on its own.
 - Give AI tools the least access that works: read-only by default, per-user data scoping, and human confirmation for sending, paying or deleting.
 - Keep API keys server-side, put no secrets or other users' data in prompts, and don't rely on the system prompt staying private.
-- Cap cost and abuse: per-user rate limits, maximum tokens, spending alerts at the provider.
+- Cap cost and abuse on every AI endpoint with all three: a per-user rate limit (for example, messages per minute per signed-in account), size limits on each request and reply (input length, `max_tokens`, tool rounds), and a spending cap or alert at the provider. Size limits alone don't stop one account from sending thousands of requests.
 
 ## Release gate
 
