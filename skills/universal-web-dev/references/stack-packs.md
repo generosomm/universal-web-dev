@@ -6,7 +6,7 @@ Official skills published by the makers of a framework or service. Universal Web
 
 1. Detect the stack from the project files below, once per project. Skip a pack that is already installed.
 2. Tell the developer the pack, its publisher, its license and what it runs, in two lines.
-3. Install only after approval, into their skills folder, using the vendor's README. The general skills CLI is `npx skills add <owner/repo> --skill <name>`; show the exact command first and leave out `-y`, which installs globally without confirmation.
+3. Install only after approval, into their skills folder, using the vendor's README. Use the install command from the vendor's README or https://skills.sh; show the exact command first and leave out `-y`, which installs globally without confirmation.
 4. Route that stack's work to the pack from then on. This skill's design, testing and release rules still apply.
 
 ## Packs

@@ -37,7 +37,7 @@ Check the exact component/version license before copying. React Bits and Canvas 
 | Source | License | Notes |
 | --- | --- | --- |
 | [Lucide](https://lucide.dev) | ISC | Default outline set, framework packages for most stacks |
-| [lucide-animated](https://lucide-animated.com) (pqoqubbw) | MIT | `npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds `motion`, no reduced-motion fallback |
+| [lucide-animated](https://lucide-animated.com) (pqoqubbw) | MIT | added with the shadcn CLI, as its site shows; adds `motion`, no reduced-motion fallback |
 | [itshover](https://itshover.com) | Apache-2.0 | Animated hover icons |
 | [Tabler](https://tabler.io/icons), [Phosphor](https://phosphoricons.com) | MIT | Larger sets; Phosphor has several weights |
 

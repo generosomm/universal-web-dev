@@ -34,7 +34,7 @@ UI/UX Pro Max, Taste, Impeccable and Emil's core skills are already covered; Rea
 Promising, but very new. Review the source before use.
 
 - [deadcode](https://github.com/seanpaulforonda/deadcode) (MIT): finds unused CSS, JavaScript and imports, and deletes only after approval.
-- [fullstack-audit](https://github.com/Eurie92/fullstack-audit-skill) (Apache-2.0): maps routes, components and APIs; runs an npm package through `npx`.
+- [fullstack-audit](https://github.com/Eurie92/fullstack-audit-skill) (Apache-2.0): maps routes, components and APIs; runs an npm package.
 - [agent-qa](https://github.com/vostride/agent-qa) (Functional Source License 1.1, not open source): plain-language end-to-end tests for web apps. Needs Node 24 or later and a model provider key; link to it rather than redistributing it.
 
 ## Not recommended
