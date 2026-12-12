@@ -1,0 +1,92 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location('build_directory', ROOT / 'scripts' / 'build-directory.py')
+directory = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(directory)
+
+
+class BuildDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.out = Path(self.temp.name) / 'directory'
+        self.names = directory.lock_names()
+        self.extra = {}  # companion name -> {relative path: text}
+
+    def fake_install(self, argv):
+        # Stands in for install.py --apply: every companion, with a license, a notice and a receipt.
+        dest = Path(argv[argv.index('--dest') + 1])
+        for name in self.names:
+            folder = dest / name
+            (folder / 'upstream-licenses').mkdir(parents=True)
+            (folder / 'SKILL.md').write_text('---\nname: {}\ndescription: test\n---\n'.format(name))
+            (folder / 'upstream-licenses' / 'LICENSE').write_text('MIT')
+            (folder / 'UPSTREAM-NOTICE.txt').write_text('notice')
+            (folder / directory.installer.RECEIPT).write_text('{}')
+            for rel, text in self.extra.get(name, {}).items():
+                (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+                (folder / rel).write_text(text)
+        return 0
+
+    def test_builds_only_allowed_files_within_the_limits(self):
+        count, total = directory.build(self.out, '1.2.3', install=self.fake_install)
+        self.assertLessEqual(total, directory.MAX_TEXT_TOTAL)
+        skills = sorted(p.name for p in (self.out / 'skills').iterdir())
+        self.assertEqual(skills, sorted(directory.INCLUDED + ['universal-web-dev']))
+        self.assertFalse(list(self.out.glob('skills/*/' + directory.installer.RECEIPT)))
+        for p in self.out.rglob('*'):
+            if p.is_file():
+                self.assertRegex(p.name, r'(\.md|\.txt|\.json|\.png|LICENSE)$', p)
+        plugin = json.loads((self.out / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
+        self.assertEqual((plugin['version'], plugin['icon']), ('1.2.3', '.claude-plugin/icon.png'))
+        self.assertNotIn('dependencies', plugin)
+        self.assertTrue((self.out / '.claude-plugin' / 'icon.png').is_file())
+        self.assertTrue((self.out / 'LICENSE').is_file())
+        self.assertIn('{} of the skill\'s {}'.format(len(directory.INCLUDED), len(self.names)),
+                      (self.out / 'README.md').read_text(encoding='utf-8'))
+
+    def test_skill_continues_without_missing_companions(self):
+        directory.build(self.out, '1.0.0', install=self.fake_install)
+        text = (self.out / 'skills/universal-web-dev/SKILL.md').read_text(encoding='utf-8')
+        self.assertNotIn('Companion skills are required', text)
+        self.assertNotIn('stop before working', text)
+        self.assertIn("Don't stop for missing ones", text)
+        self.assertIn('/plugin install universal-web-dev@universal-web-dev', text)
+        self.assertIn('Once used for a project', text)  # the rest of SKILL.md is kept
+
+    def test_links_to_files_outside_the_build_point_at_the_repo(self):
+        directory.build(self.out, '1.0.0', install=self.fake_install)
+        skill = (self.out / 'skills/universal-web-dev/SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md)', skill)
+        self.assertIn('](references/fallback.md)', skill)  # files the build has stay relative
+        for md in (self.out / 'skills/universal-web-dev').rglob('*.md'):
+            text = md.read_text(encoding='utf-8')
+            for target, _ in directory.LINK.findall(text):
+                if not target.startswith('http'):
+                    self.assertTrue((md.parent / target).exists(), '{} -> {}'.format(md, target))
+
+    def test_refuses_a_companion_that_ships_a_script(self):
+        self.extra = {'ponytail': {'scripts/run.sh': 'echo hi'}}
+        with self.assertRaisesRegex(ValueError, 'refuses: scripts/run.sh'):
+            directory.build(self.out, '1.0.0', install=self.fake_install)
+
+    def test_fails_over_the_size_limit(self):
+        self.extra = {'ponytail': {'big.md': 'x' * (directory.MAX_TEXT_TOTAL + 1)}}
+        with self.assertRaisesRegex(ValueError, 'over the limits'):
+            directory.build(self.out, '1.0.0', install=self.fake_install)
+
+    def test_refuses_to_clear_an_unrelated_folder(self):
+        self.out.mkdir()
+        (self.out / 'notes.txt').write_text('keep me')
+        with self.assertRaises(ValueError):
+            directory.build(self.out, '1.0.0', install=self.fake_install)
+        self.assertTrue((self.out / 'notes.txt').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()
