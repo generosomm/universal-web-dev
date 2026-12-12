@@ -10,6 +10,9 @@
   "homepage": "https://uwd.generosomm.dev",
   "repository": "https://github.com/generosomm/universal-web-dev",
   "license": "MIT",
+  "privacyPolicyUrl": "https://uwd.generosomm.dev/privacy/#the-skill",
+  "supportUrl": "https://github.com/generosomm/universal-web-dev/issues",
+  "documentationUrl": "https://github.com/generosomm/universal-web-dev#readme",
   "keywords": [
     "website",
     "web-development",
