@@ -1,0 +1,4 @@
+agamm/claude-code-owasp
+Commit: 1ae29cb22518560e3625d77f2ae64f61647d9201
+License: MIT
+Upstream content retains its original license.
