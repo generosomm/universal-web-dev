@@ -16,6 +16,22 @@ For every feature, list what it needs behind the scenes: stored data, email or m
 
 The developer ticks which features go in. Nothing is added because you suggested it. Ticked features enter the blueprint or plan and are built without asking again.
 
+## Answer shape
+
+Whenever you propose features (new site or existing), answer in this shape and no other:
+
+1. One line on what you checked and what you couldn't (without the files, say you worked from the description and nothing is checked yet).
+2. One numbered table, fixes first:
+
+   | # | Feature or fix | Tier | Needs behind the scenes |
+   | --- | --- | --- | --- |
+   | 1 | Contact form shows an error when sending fails | Must-have | Server-side sending and error handling; nothing stored |
+   | 2 | "Open now" label on opening hours | Small touch | Nothing: hours in the page |
+   | 3 | Online booking | Later | Stored bookings, confirmation email, an admin screen; a booking service costs money monthly |
+
+   Every row has exactly one tier (Must-have, Small touch or Later) and its own backend needs, or "Nothing". Use all three tiers. Put an open decision inside its row ("email via a sending service or a form service: recommend the sending service").
+3. One closing question, and only this one: "Which should go in? Reply with the numbers (for example 1, 2, 5), or type your own." When you couldn't see the files, add in the same question: "and tell me where the site's files are." This replaces the usual choice list.
+
 ## Existing sites
 
 Before proposing additions, review what is there: broken flows, missing states (loading, empty, error), forms that don't deliver, phone layout problems, slow pages, missing SEO basics, and security problems in the code you read. List fixes first, then additions in the same three tiers, each with its backend needs. Report only what you checked; say what you could not check.

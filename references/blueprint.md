@@ -11,6 +11,7 @@ Every question offers 3 or more choices, recommended first with a one-line reaso
 - With a question tool (Claude Code's AskUserQuestion): 3 or 4 options; the tool adds "Other" for typing. Put the recommended option first and mark it "(Recommended)".
 - Without one (other tools, headless runs): a numbered list, recommended first, ending with "or type your own answer".
 - Approval questions: Approve / Change something / Not yet, plus type-your-own.
+- Feature lists: the numbered tick question in [feature review](feature-review.md#answer-shape) replaces the choice list.
 
 Ask one question per turn, about the decision that most changes the result. Never ask what the project, the developer's message or an earlier answer already settled. Beginners answer about outcomes they understand: what visitors must do, who updates the content, monthly budget, deadline. Recommend the technology (framework, hosting, database, services) yourself from those answers, with a plain reason; experienced developers can change it in the blueprint.
 
