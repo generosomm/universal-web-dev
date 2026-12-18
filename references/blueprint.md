@@ -23,7 +23,7 @@ Ask one question per turn, about the decision that most changes the result. Neve
 | New project, empty folder, redesign | Full blueprint, approved |
 | New feature on an existing site | [Short plan](feature-review.md#short-plan), approved |
 | Feature already ticked in an approved blueprint or plan | Nothing more; build it |
-| Typo, label, config, copy the developer supplied word for word, bug fix inside approved scope, a small visual tweak, or a page that matches the accepted design | Nothing; bug fixes still find the cause first |
+| Typo, label, config, copy the developer supplied word for word, a fix to something the site already does (an existing site counts as approved scope), a small visual tweak, or a page that matches the accepted design | Nothing; bug fixes still find the cause first |
 
 A request that adds new data, payments, logins or a role is a new feature, never a small task, even when it looks small. When unsure whether such a request is small, treat it as a new feature.
 

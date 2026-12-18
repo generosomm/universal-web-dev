@@ -11,7 +11,7 @@ Plan the whole site with the developer first, then build the smallest complete s
 ## Always
 
 1. The project's own instructions, accepted design and stack come first.
-2. Approval before building: a new project or redesign gets a full [blueprint](references/blueprint.md), approved before anything is built, even after "choose for me" or "just build it"; a new feature on an existing site gets a [short plan](references/feature-review.md#short-plan) and waits. Features already ticked in an approved blueprint are built without asking again. A typo, a label, copy the developer supplied word for word, or a bug fix inside approved scope (cause first) needs no plan. See [what needs approval](references/blueprint.md#what-needs-approval).
+2. Approval before building: a new project or redesign gets a full [blueprint](references/blueprint.md), approved before anything is built, even after "choose for me" or "just build it"; a new feature on an existing site gets a [short plan](references/feature-review.md#short-plan) and waits. Features already ticked in an approved blueprint are built without asking again. A typo, a label, copy the developer supplied word for word, or a fix to something the site already does (cause first) needs no plan. See [what needs approval](references/blueprint.md#what-needs-approval).
 3. Ask only what changes the result, never about a typo, label or in-scope fix. Every question offers 3 or more choices, recommended first with its reason, plus "type your own", and says in plain words what each choice does. Ask beginners about outcomes; recommend the technology yourself. Formats: [questions](references/blueprint.md#questions).
 4. Commit, push, deploy, publish or spend money only when the developer asks in this conversation. Draft messages to clients for the developer to send; send one only if explicitly asked.
 5. Report only checks that ran; a rendered button, mock or success toast is not a working feature.
@@ -40,7 +40,7 @@ Once used for a project, keep this workflow for its web work in this conversatio
 | New idea, empty folder or redesign | The [blueprint](references/blueprint.md): conversation with choices, then the [blueprint document](references/templates/blueprint.md) for approval, then [project bootstrap](references/project-bootstrap.md) |
 | Built for a paying client, employer or committee that approves the work (not a favour for family or friends unless the developer says someone signs off) | [Client workflow](references/client-workflow.md) phases and gates, with the blueprint covering phases 1 to 4 |
 | Existing site, new feature or "what should we add?" | [Feature review](references/feature-review.md): a short plan for one feature, tiers for several |
-| Existing project with a plan | Its `Phase:` line (infer and add one if missing), current handoff and active slice; resume, don't restart the blueprint. A new overall look is still a redesign; a tweak to a few pages gets a short plan |
+| Existing project with a plan | Its `Phase:` line (infer and add one if missing), current handoff and active slice; resume, don't restart the blueprint. A new overall look is still a redesign; a visual tweak follows the locked tokens, no plan |
 | A single small task | The routing table below |
 
 ## 2. Project lifecycle
