@@ -27,7 +27,7 @@ Track the current phase in one line at the top of the plan (`PLAN.md`, or `docs/
 | 9 | Handover | Client owns every account and knows how to edit content | [handover pack](templates/handover.md) | Readiness `handoff` mode |
 | 10 | Care period | Agreed support window ends or a maintenance plan starts | Handover pack | |
 
-Small sites compress phases: a one-page site can settle brief, scope and content in one conversation. Never skip acceptance or handover for client work.
+The [blueprint](blueprint.md) covers phases 1 to 4: it fills the client brief, drafts the questions the developer sends to the client, and shows the design previews. The client gates below still apply. Small sites compress phases: a one-page site can settle brief, scope and content in one conversation. Never skip acceptance or handover for client work.
 
 ## Gates
 
