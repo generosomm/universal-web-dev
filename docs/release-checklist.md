@@ -140,3 +140,12 @@ Verification on 2026-11-03: 64 unit tests completed (63 passed, 1 skipped); pack
 - Judge check before the rerun (Haiku, 3 votes each): under the new typo rule all six old typo answers passed by majority; a control that also edits styles failed 3/3; a control that only suggests other changes passed 2/3, so the Haiku judge can still be lenient on suggestions.
 - Evals, Claude Code 2.1.304, Haiku, 3 runs per case per arm, $0.39, all 12 cases, both arms rerun: with the skill 88.9%, without 70.8%. Better: discount price on the server 3/3 vs 0/3, missing-companion check 3/3 vs 0/3, AI order assistant 3/3 vs 2/3 (the reverse on 2026-12-10, within one run). Same: audit, client feedback, contact form, bookings RLS, kickoff, non-web. Worse: handover 1/3 vs 2/3 (no password repeated in any run; two with-skill packs judged incomplete), typo 2/3 vs 3/3 (the failed with-skill reply changed only the one word, so the judge was wrong again). Trigger without the skill name: 1 of 3 on Haiku (0 of 3 before); Sonnet not rerun.
 - The 2026-12-10 run stays on the site as the first run, and the article about it keeps its numbers with a dated update.
+
+## 1.1.0: blueprint first, 2026-12-18 (in progress)
+
+- New projects and redesigns stop at a blueprint the developer approves; new features on existing sites get a short plan first. Every question offers 3+ choices with plain explanations plus type-your-own.
+- At least 3 checked design previews, tiered feature review with backend needs, early planning of SEO, pages, hosting, database, logging, privacy, quality targets and care.
+- Companions: 35. Added `accessibility`, `copywriting`, `information-architecture`, `database-schema-designer` (reviewed in the repository's `design/companion-review.md`). Removed `caveman`, `security-best-practices`, `writing-skills` (kept on users' machines, reported "no longer required"); `--profile lean` retired with a notice.
+- Optional helper agents in `agents/` (plugin route), asked once per project.
+- New checks: `scripts/check-consistency.py` in CI; `tests/test_evals_format.py`; 18 eval cases (6 new, 4 graders changed).
+- Still to do before release: the full eval run with and without the skill, published with losses; the site sync; version tag and bundle/directory rebuild.

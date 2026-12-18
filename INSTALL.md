@@ -6,9 +6,9 @@ Read this when the user asks to install or update Universal Web Dev from its rep
 
 | Route | Gets | Hosts |
 | --- | --- | --- |
-| Plugin | This skill plus all 34 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
+| Plugin | This skill plus all 35 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
 | Installer | The same skills copied into a skills folder, with receipts, backups and a dependency check | Any host with a skills folder: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and others |
-| Bundle | This skill and copies of all 34 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
+| Bundle | This skill and copies of all 35 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
 
 Every route installs every companion: they are required. The [bundle route](#bundle-route) is for hosts whose plugins can't install skills from other repositories. How the plugin route differs from the installer:
 
@@ -28,13 +28,17 @@ Use one route per host. With both, the host sees two copies of this skill. Befor
 
 ## One-link request
 
-After this repository is published, the user can send its URL with:
+The user can paste this message into their AI tool (it is the same message the website and README show):
 
 ```text
-install or update universal-web-dev and all of its skills from this repository in my ai setup.
+install or update universal-web-dev and all of its skills from:
+https://github.com/generosomm/universal-web-dev
+follow INSTALL.md, preserve my customized skills, and report what changed.
 ```
 
-A bare URL is not guaranteed to trigger installation in every assistant. Do not claim universal AI-platform support or invent a public URL before publication.
+A bare URL is not guaranteed to trigger installation in every assistant. Do not claim universal AI-platform support.
+
+`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. Companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused.
 
 ## Autonomous setup flow
 
@@ -74,7 +78,7 @@ Codex, Cursor and Gemini CLI plugins load skills only from the plugin's own `ski
 
 | Host | Command |
 | --- | --- |
-| Codex | `codex plugin marketplace add generosomm/universal-web-dev --ref dist`, then install it from the Plugins Directory |
+| Codex | `codex plugin marketplace add generosomm/universal-web-dev --ref dist`, then `codex plugin add universal-web-dev@universal-web-dev` on Codex CLI versions that have it, or install it from the plugin list (`/plugins` inside Codex) |
 | Gemini CLI | `gemini extensions install https://github.com/generosomm/universal-web-dev --ref dist` |
 | Cursor | `git clone --depth 1 --branch dist https://github.com/generosomm/universal-web-dev ~/.cursor/plugins/local/universal-web-dev`, then reload |
 
