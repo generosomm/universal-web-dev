@@ -25,10 +25,8 @@
         "using-superpowers",
         "verification-before-completion",
         "writing-plans",
-        "writing-skills",
         "ponytail",
         "humanizer",
-        "caveman",
         "frontend-design",
         "design-taste-frontend",
         "ui-ux-pro-max",
@@ -41,9 +39,12 @@
         "webapp-testing",
         "performance",
         "core-web-vitals",
+        "accessibility",
         "seo-aeo-best-practices",
+        "copywriting",
+        "information-architecture",
         "api-design-principles",
-        "security-best-practices",
+        "database-schema-designer",
         "supabase-postgres-best-practices",
         "owasp-security"
       ]
@@ -218,19 +219,6 @@
       "category": "development"
     },
     {
-      "name": "writing-skills",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/obra/superpowers.git",
-        "path": "skills/writing-skills",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
-      },
-      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
-      "homepage": "https://github.com/obra/superpowers",
-      "license": "MIT",
-      "category": "development"
-    },
-    {
       "name": "ponytail",
       "source": {
         "source": "git-subdir",
@@ -253,19 +241,6 @@
       "description": "Companion skill for universal-web-dev, pinned from blader/humanizer.",
       "homepage": "https://github.com/blader/humanizer",
       "license": "MIT",
-      "category": "development"
-    },
-    {
-      "name": "caveman",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/JuliusBrussee/caveman.git",
-        "path": "skills/caveman",
-        "sha": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4"
-      },
-      "description": "Companion skill for universal-web-dev, pinned from JuliusBrussee/caveman.",
-      "homepage": "https://github.com/JuliusBrussee/caveman",
-      "license": "Apache-2.0; retained MIT notices for pre-3.0 contributions",
       "category": "development"
     },
     {
@@ -425,6 +400,19 @@
       "category": "development"
     },
     {
+      "name": "accessibility",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/web-quality-skills.git",
+        "path": "skills/accessibility",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/web-quality-skills.",
+      "homepage": "https://github.com/addyosmani/web-quality-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
       "name": "seo-aeo-best-practices",
       "source": {
         "source": "git-subdir",
@@ -435,6 +423,32 @@
       "description": "Companion skill for universal-web-dev, pinned from sanity-io/agent-toolkit.",
       "homepage": "https://github.com/sanity-io/agent-toolkit",
       "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "copywriting",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
+        "path": "skills/copywriting",
+        "sha": "90606af73c0848bc7d86e011a2e305c83961e0b3"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from coreyhaines31/marketingskills.",
+      "homepage": "https://github.com/coreyhaines31/marketingskills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "information-architecture",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/julianoczkowski/designer-skills.git",
+        "path": "information-architecture",
+        "sha": "c259656c76d9758d7ead46b0d2f125cbe84f8665"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from julianoczkowski/designer-skills.",
+      "homepage": "https://github.com/julianoczkowski/designer-skills",
+      "license": "Apache-2.0",
       "category": "development"
     },
     {
@@ -451,16 +465,16 @@
       "category": "development"
     },
     {
-      "name": "security-best-practices",
+      "name": "database-schema-designer",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/openai/skills.git",
-        "path": "skills/.curated/security-best-practices",
-        "sha": "49f948faa9258a0c61caceaf225e179651397431"
+        "url": "https://github.com/softaworks/agent-toolkit.git",
+        "path": "skills/database-schema-designer",
+        "sha": "3027f20f3181758385a1bb8c022d4041dfb4de84"
       },
-      "description": "Companion skill for universal-web-dev, pinned from openai/skills.",
-      "homepage": "https://github.com/openai/skills",
-      "license": "Apache-2.0 for skills/.curated/security-best-practices only",
+      "description": "Companion skill for universal-web-dev, pinned from softaworks/agent-toolkit.",
+      "homepage": "https://github.com/softaworks/agent-toolkit",
+      "license": "MIT",
       "category": "development"
     },
     {

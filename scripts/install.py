@@ -15,7 +15,9 @@ import uuid
 import zipfile
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
-PROFILES = {'core', 'lean', 'backend', 'postgres'}
+PROFILES = {'core', 'backend', 'postgres'}
+# Profiles that existed in earlier releases. Accepted so old commands keep working; they select nothing.
+RETIRED_PROFILES = {'lean'}
 # Personal skills folder of each named tool, relative to the home folder, and the
 # environment variable that moves it. Sources: each tool's docs and the skills.sh
 # agent list (github.com/vercel-labs/skills, docs/agents.md); review date in
@@ -369,9 +371,34 @@ def commit(staged, destinations, dest):
         print('Backups: ' + str(backup))
 
 
+def no_longer_required(dest, manifest):
+    """Folders this installer put in dest for a companion the lock no longer lists. Never touched."""
+    wanted = {skill['name'] for package in manifest['packages'] for skill in package['skills']}
+    found = []
+    if not dest.is_dir():
+        return found
+    for folder in sorted(dest.iterdir(), key=lambda p: p.name):
+        receipt = folder / RECEIPT
+        if folder.is_symlink() or not folder.is_dir() or receipt.is_symlink() or not receipt.is_file():
+            continue
+        try:
+            identity = json.loads(receipt.read_text(encoding='utf-8')).get('identity', {})
+        except (ValueError, OSError, UnicodeError, AttributeError):
+            continue
+        name = identity.get('name') if isinstance(identity, dict) else None
+        if isinstance(identity, dict) and identity.get('kind') == 'dependency' and isinstance(name, str) and name not in wanted:
+            found.append((name, folder))
+    return found
+
+
+def report_no_longer_required(dest, manifest):
+    for name, folder in no_longer_required(dest, manifest):
+        print('no longer required {} -> {} (kept; remove it yourself if you no longer use it)'.format(name, folder))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', action='append', choices=sorted(PROFILES | {'all'}))
+    parser.add_argument('--profile', action='append', choices=sorted(PROFILES | RETIRED_PROFILES | {'all'}))
     parser.add_argument('--host', choices=sorted(HOSTS), default='codex', help='Default skills directory when --dest is omitted')
     parser.add_argument('--dest', type=Path)
     parser.add_argument('--manifest', type=Path, default=SOURCE_ROOT / 'dependencies.lock.json')
@@ -381,7 +408,9 @@ def main(argv=None):
     mode.add_argument('--sync', action='store_true', help='Update unchanged receipt-managed skills to the lock pins')
     args = parser.parse_args(argv)
     manifest = load_manifest(args.manifest)
-    profiles = set(args.profile or ['all'])
+    for retired in sorted(set(args.profile or []) & RETIRED_PROFILES):
+        print("Profile '{}' is no longer needed: its only skill was removed in 1.1.0.".format(retired))
+    profiles = set(args.profile or ['all']) - RETIRED_PROFILES
     selected = [p for p in manifest['packages'] if 'all' in profiles or profiles.intersection(p['profiles'])]
     dest = (args.dest or default_dest(args.host)).expanduser().absolute()
     if dest.is_symlink():
@@ -418,6 +447,7 @@ def main(argv=None):
         print('{} {} -> {}'.format(action, name, target))
         if action in {'install', 'update'}:
             pending.append((name, package, skill, target))
+    report_no_longer_required(dest, manifest)
     if not args.apply or not pending:
         return 0
     # Stage on the destination filesystem; installation starts only after all checks pass.

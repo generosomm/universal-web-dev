@@ -47,6 +47,24 @@ class DoctorTests(unittest.TestCase):
         (self.package / 'SKILL.md').write_text(self.entry + '[outside](../private.md)', encoding='utf-8')
         self.assertTrue(self.check()['errors'])
 
+    def test_doctor_reports_no_longer_required(self):
+        skills = self.root / 'skills'
+        for name in ['example', 'universal-web-dev', 'caveman']:
+            (skills / name).mkdir(parents=True)
+            (skills / name / 'SKILL.md').write_text('---\nname: ' + name + '\ndescription: Test\n---\n', encoding='utf-8')
+        receipt = {'version': 1, 'identity': {'kind': 'dependency', 'name': 'caveman'}, 'digest': '0' * 64}
+        (skills / 'caveman' / '.universal-web-dev-install.json').write_text(json.dumps(receipt), encoding='utf-8')
+        result = self.check([skills], package_only=False)
+        self.assertEqual(result['dependencies']['caveman'], 'no longer required')
+        self.assertEqual(result['errors'], [])
+
+    def test_lean_profile_accepted_with_notice(self):
+        with patch.object(doctor, 'check', return_value={'errors': [], 'dependencies': {}, 'limits': ''}), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = doctor.main(['--package-only', '--profile', 'lean'])
+        self.assertEqual(code, 0)
+        self.assertIn("Profile 'lean' is no longer needed", out.getvalue())
+
     def test_missing_dependency_cannot_pass(self):
         result = self.check(package_only=False)
         self.assertEqual(result['dependencies']['example'], 'missing')
