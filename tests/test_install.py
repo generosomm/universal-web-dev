@@ -550,5 +550,18 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(error.exception.code, 2)
 
 
+class ShippedFilesTests(unittest.TestCase):
+    def test_design_folder_is_not_installed(self):
+        # design/ holds maintainer specs and plans; no install route may ship it.
+        spec = importlib.util.spec_from_file_location('uwd_install_guard', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertNotIn('design', module.WRAPPER_FILES)
+        for name in ('build-bundle.py', 'build-directory.py'):
+            text = (SCRIPT.parent / name).read_text(encoding='utf-8')
+            self.assertNotIn("'design'", text, name)
+            self.assertNotIn('"design"', text, name)
+
+
 if __name__ == '__main__':
     unittest.main()
