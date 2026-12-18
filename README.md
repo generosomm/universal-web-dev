@@ -48,7 +48,7 @@ It supports portfolios, landing pages, shops, booking systems, dashboards and fu
 2. Run `/reload-plugins`, or restart Claude Code.
 3. Describe your website: `use universal-web-dev to plan a site for my bakery`.
 
-This installs the skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The skill names and descriptions add about 2,500 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
+This installs the skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The skill names and descriptions add about 2,600 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
 
 ### Full kit in one message
 
