@@ -29,3 +29,13 @@ For webhooks, follow the provider's signature verification contract, including r
 Choose tests from the actual risk: happy path, invalid input, unauthorized/foreign-tenant access, transaction conflicts, duplicate submission, rollback/recovery and relevant provider failures. Add focused webhook replay/signature tests when webhooks exist. Use contract tests/fakes for deterministic failures, then an authorized sandbox smoke test for wiring. Clearly label any untested provider interaction; don't perform chargeable or consequential live operations merely to demonstrate a feature.
 
 Reuse a single service/client boundary where it prevents inconsistent auth/retry/error behavior. Keep safe structured logs for failures and correlation without tokens or private payloads. Show loading/empty/error/retry states; don't fabricate successful saves. Maintain a minimal environment/setup example and distinguish frontend build variables from server secrets. Record actual checks and unresolved limitations. After a change is proven, stop expanding scope.
+
+## Logging and error tracking
+
+Plan this in the blueprint for every business system, then build it with the first slice that handles data:
+
+- Users see a short, friendly message and what to do next; stack traces, SQL and internal paths stay in server logs ([security](security.md#errors-and-logging-a09-a10)).
+- Server logs are structured (time, level, route, request ID, outcome) and never contain passwords, tokens, full card numbers or ID numbers.
+- Error tracking: the host's built-in logs by default; a tracker such as Sentry only with the developer's approval and its cost stated ([stack packs](stack-packs.md)).
+- Name who gets alerted for failed payments, failed form delivery and repeated errors, and how.
+- State how long logs are kept and who can read them; personal data in logs follows the privacy notice.

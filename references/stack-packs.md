@@ -26,6 +26,8 @@ Official skills published by the makers of a framework or service. Universal Web
 | Neon Postgres | Neon connection strings, `@neondatabase/*` | [`neon`](https://github.com/neondatabase/agent-skills) | Neon, Apache-2.0 | Use with the `postgres` profile's Supabase Postgres guidance for SQL itself |
 | Supabase | `supabase/` folder, `@supabase/*` | `supabase-postgres-best-practices` | Supabase, MIT | Already available as this skill's `postgres` profile |
 | Convex | `convex/` folder, `convex` dependency | [`convex`](https://github.com/convex/agent-skills) | Convex, Apache-2.0 | Offer only when the project already uses Convex; its description promotes Convex for new backends |
+| shadcn/ui components | `components.json`, `@radix-ui/*` or `shadcn` in dependencies, or a blueprint that picks shadcn/ui | [`shadcn`](https://github.com/shadcn-ui/ui) | shadcn, MIT | Official. It runs the shadcn command-line tool to inspect and add components; show each command before running it. React and Tailwind only |
+| Error tracking with Sentry | `@sentry/*` packages, `SENTRY_DSN` in env examples, or a blueprint that picks Sentry | [Sentry skills](https://github.com/getsentry/sentry-for-ai) (`sentry-sdk-setup` plus the SDK skill for the stack) | Sentry, MIT | Official. Needs a Sentry account; state its cost. The default without approval is the host's own logs ([logging](full-stack.md#logging-and-error-tracking)) |
 | Clerk | `@clerk/*` packages | [Clerk skills](https://github.com/clerk/skills) | Clerk; no license file | Link only: read in the source, don't copy or redistribute |
 | Better Auth | `better-auth` dependency | [Better Auth skills](https://github.com/better-auth/skills) | Better Auth; no license file | Link only, as above |
 

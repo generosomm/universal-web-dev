@@ -93,3 +93,11 @@ Before calling a site ready, record what ran: the risk-level sections above, the
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [OWASP ASVS](https://asvs.owasp.org/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
+
+## Data safety and privacy
+
+Plan these in the blueprint:
+
+- Backups for stored data, with one restore actually tested before launch.
+- Where each secret lives (host environment settings, a secrets manager); an `.env.example` with names only, never real values.
+- A privacy notice whenever the site collects names, emails, phone numbers, orders or uses analytics; terms for shops, bookings and accounts; cookie consent where analytics or ads set cookies. Draft them as templates for the developer or client to review; they are not legal advice.

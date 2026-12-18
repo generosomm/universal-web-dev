@@ -98,5 +98,27 @@ class CompanionRoutingTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
 
+class HelperAgentTests(unittest.TestCase):
+    def agent(self, name):
+        text = (ROOT / 'agents' / (name + '.md')).read_text(encoding='utf-8')
+        front = re.match(r'\A---\n(.*?)\n---\n', text, re.S).group(1)
+        fields = dict(line.split(':', 1) for line in front.splitlines() if ':' in line)
+        return {k.strip(): v.strip() for k, v in fields.items()}, text
+
+    def test_helper_agents_are_narrow(self):
+        names = sorted(p.stem for p in (ROOT / 'agents').glob('uwd-*.md'))
+        self.assertEqual(names, ['uwd-browser-checker', 'uwd-docs-updater', 'uwd-researcher'])
+        for name in names:
+            fields, text = self.agent(name)
+            for key in ('name', 'description', 'tools', 'model'):
+                self.assertIn(key, fields, name)
+            self.assertEqual(fields['name'], name)
+            self.assertIn('agreed', fields['description'], name)
+            self.assertNotRegex(text.lower(), r'\bhooks?\b|mcp server', name)
+        tools = lambda n: {t.strip() for t in self.agent(n)[0]['tools'].split(',')}
+        self.assertLessEqual(tools('uwd-researcher'), {'Read', 'Grep', 'Glob', 'WebFetch', 'WebSearch'})
+        self.assertFalse({'Write', 'Edit'} & tools('uwd-browser-checker'))
+
+
 if __name__ == '__main__':
     unittest.main()
