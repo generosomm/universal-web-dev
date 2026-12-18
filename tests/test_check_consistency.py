@@ -47,6 +47,22 @@ class ConsistencyTests(unittest.TestCase):
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('README.md' in p and 'caveman' in p for p in problems), problems)
 
+    def test_count_with_a_word_between_is_reported(self):
+        self.edit('README.md', '## Included skills', '## Included skills\n\nIt decides which of its 34 web skills to load.')
+        problems = self.mod.check_consistency(self.copy)
+        self.assertTrue(any('README.md' in p and '34' in p for p in problems), problems)
+
+    def test_table_numbering_gap_is_reported(self):
+        self.edit('README.md', '| 2 | `writing-plans` |', '| 3 | `writing-plans` |')
+        problems = self.mod.check_consistency(self.copy)
+        self.assertTrue(any('numbering' in p for p in problems), problems)
+
+    def test_wrong_credit_commit_is_reported(self):
+        self.edit('CREDITS.md', 'marketingskills/tree/90606af73c0848bc7d86e011a2e305c83961e0b3',
+                  'marketingskills/tree/' + '1' * 40)
+        problems = self.mod.check_consistency(self.copy)
+        self.assertTrue(any('CREDITS.md' in p and 'copywriting' in p for p in problems), problems)
+
     def test_missing_credit_is_reported(self):
         text = (self.copy / 'CREDITS.md').read_text(encoding='utf-8')
         line = next(l for l in text.splitlines() if l.startswith('| copywriting |'))

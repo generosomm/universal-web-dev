@@ -18,13 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COUNTED = ['README.md', 'INSTALL.md', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json',
            'scripts/build-bundle.py', 'scripts/build-marketplace.py']
-# A companion count: a two-digit number right before "pinned", "companion(s)", "required companion(s)" or "skills".
-COUNT = re.compile(r'\b([2-9]\d)(?: |%20|-)(?:pinned|required companion|companion|skills\b)')
+# A companion count: a two-digit number before "pinned", "companion(s)" or "skills", with at most one word between
+# ("34 web skills"). "skill descriptions" is not a companion count, so docs say that count in words.
+COUNT = re.compile(r'\b([2-9]\d)(?: |%20|-)(?:[a-z]+ )?(?:pinned|required companion|companion|skills\b)')
 
 
 def lock(root):
     data = json.loads((root / 'dependencies.lock.json').read_text(encoding='utf-8'))
-    packages = [p['id'] for p in data['packages']]
+    packages = {p['id']: p for p in data['packages']}
     skills = [s['name'] for p in data['packages'] for s in p['skills']]
     return packages, skills
 
@@ -41,7 +42,10 @@ def check_consistency(root):
             if int(number) != len(skills):
                 problems.append('{} says {} companions; the lock has {}'.format(name, number, len(skills)))
     readme = (root / 'README.md').read_text(encoding='utf-8')
-    listed = re.findall(r'^\| \d+ \| `([\w-]+)` \|', readme, re.M)
+    numbered = re.findall(r'^\| (\d+) \| `([\w-]+)` \|', readme, re.M)
+    listed = [name for _, name in numbered]
+    if [int(n) for n, _ in numbered] != list(range(1, len(numbered) + 1)):
+        problems.append('README.md skill table numbering is not 1 to {} in order'.format(len(numbered)))
     for name in sorted(set(listed) - set(skills)):
         problems.append('README.md skill table lists {}, which is not in the lock'.format(name))
     for name in sorted(set(skills) - set(listed)):
@@ -53,6 +57,12 @@ def check_consistency(root):
         problems.append('CREDITS.md credits package {}, which is not in the lock'.format(name))
     for name in sorted(set(packages) - set(credited)):
         problems.append('CREDITS.md is missing package {}'.format(name))
+    for line in table.splitlines():
+        match = re.match(r'^\| ([a-z0-9][\w-]*) \|', line)
+        if match and match.group(1) in packages:
+            package = packages[match.group(1)]
+            if '{}/tree/{}'.format(package['repo'], package['ref']) not in line:
+                problems.append('CREDITS.md row for {} does not link {} at the locked commit'.format(match.group(1), package['repo']))
     return problems
 
 

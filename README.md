@@ -471,7 +471,7 @@ You tell your AI "build me a website," and this makes it plan first, design some
 
 <br>
 
-You can use both. Universal Web Dev doesn't replace or edit your skill: it installs next to it, and it only decides which of its 34 web skills to load for each request.
+You can use both. Universal Web Dev doesn't replace or edit your skill: it installs next to it, and it only decides which of its 35 web skills to load for each request.
 
 </details>
 
@@ -493,9 +493,9 @@ Installed skills still have discovery overhead. The host initially sees metadata
 
 | What | Tokens | When |
 | --- | --- | --- |
-| All 36 skill descriptions (35 companions plus this one) | about 2,600 | Initial discovery; names, paths and host formatting add overhead |
-| This skill's routing | about 3,000 | Once when selected in a conversation; reuse loaded context |
-| Every pinned upstream skill's full instructions added up | about 91,000 (2026-10-27 snapshot) | Not a normal task budget: only relevant techniques and references should load |
+| Every skill description (the companions plus this one) | about 2,600 | Initial discovery; names, paths and host formatting add overhead |
+| This skill's routing | about 3,400 (SKILL.md is about 13.6 KB) | Once when selected in a conversation; reuse loaded context |
+| Every pinned upstream skill's full instructions added up | about 91,000 (measured before 1.1.0 changed the companions; remeasured at release) | Not a normal task budget: only relevant techniques and references should load |
 
 A typo loads nothing extra. A new landing page loads Taste and, at the end, Impeccable. Backend and Postgres guidance stay unloaded on a static site. `Prototype` and `Pick UI Library` load only when you invoke them yourself, in assistants that honour that setting, such as Claude Code.
 
