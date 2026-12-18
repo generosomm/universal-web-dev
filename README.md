@@ -422,7 +422,7 @@ Profile: `core`.
 
 Also recommended, but not installed or pinned: components and icons from FeralUI, Motion Primitives, Magic UI, Cult UI, Animata, React Bits, Animate UI, Sonner, Lucide, lucide-animated, itshover, Tabler and Phosphor. Your AI adds them only when a project wants them, restyled to match the site's design. See [component sources](references/component-sources.md) for the rules and [credits](CREDITS.md#referenced-not-installed) for authors and licenses.
 
-Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0; copies you already have stay installed and are reported as "no longer required". Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
+Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0; with the installer (skills-folder) route, copies you already have stay installed and are reported as "no longer required"; with the Claude Code plugin, check `/plugin` after updating to see what it kept. Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
 
 <br>
 

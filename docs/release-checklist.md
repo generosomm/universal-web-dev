@@ -149,3 +149,5 @@ Verification on 2026-11-03: 64 unit tests completed (63 passed, 1 skipped); pack
 - Optional helper agents in `agents/` (plugin route), asked once per project.
 - New checks: `scripts/check-consistency.py` in CI; `tests/test_evals_format.py`; 18 eval cases (6 new, 4 graders changed).
 - Still to do before release: the full eval run with and without the skill, published with losses; the site sync; version tag and bundle/directory rebuild.
+- Not yet verified: the bundle and directory builds (they timed out on a slow connection downloading ponytail's 10.8 MB archive; the installer allows 30 s per download); the plugin route's update with 4 new and 3 dropped dependencies; whether `codex plugin add` exists on current Codex CLI versions.
+- Before merging the site: re-record the homepage "two checkouts" demo and the results notes from the 1.1.0 run, since 1.1.0 shows a short plan with the fix before building instead of changing the code at once.

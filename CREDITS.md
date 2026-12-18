@@ -45,7 +45,7 @@ No selected automatic folder requires resources outside its own tree except the 
 
 ## Referenced, not installed
 
-Former companions, removed from the required set in 1.1.0 and no longer pinned or installed: caveman (Julius Brussee, Apache-2.0 with retained MIT notices), security-best-practices (OpenAI, Apache-2.0 for its folder) and writing-skills (Superpowers, MIT). Copies already installed are kept and reported as no longer required. [More skills](references/more-skills.md#vetted-not-installed) says how to install them by hand.
+Former companions, removed from the required set in 1.1.0 and no longer pinned or installed: caveman (Julius Brussee, Apache-2.0 with retained MIT notices), security-best-practices (OpenAI, Apache-2.0 for its folder) and writing-skills (Superpowers, MIT). With the installer route, copies already installed are kept and reported as no longer required. [More skills](references/more-skills.md#vetted-not-installed) says how to install them by hand.
 
 Skills vetted but not installed are listed, with what each runs, in [more skills](references/more-skills.md); licenses were read from each repository on 2026-10-27. None are pinned or bundled here.
 

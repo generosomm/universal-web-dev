@@ -25,7 +25,7 @@ This skill works together with these companion skills, each pinned to a reviewed
 
 Before the first task in a conversation, check your available skills against this list (a plugin install may show a prefix, such as `universal-web-dev:name`). If any are missing, stop before working: name the missing ones (or say that most or all are missing) and give the install route from [INSTALL.md](INSTALL.md) that matches how this skill was installed. If the developer updated from an earlier version, say that new companions were added and give their route's update step:
 
-- Claude Code plugin (shows as `universal-web-dev:universal-web-dev`): open `/plugin`, update the universal-web-dev marketplace and plugin (a first install is `/plugin install universal-web-dev@universal-web-dev`), then run `/reload-plugins`.
+- Claude Code plugin (shows as `universal-web-dev:universal-web-dev`): open `/plugin`, update the universal-web-dev marketplace and plugin (a first install is `/plugin install universal-web-dev@universal-web-dev`), run `/reload-plugins`, then check `/plugin` lists the new companions.
 - All-in-one bundle plugin from the `dist` branch (Codex, Cursor or Gemini CLI, skills show as `universal-web-dev:name`): the companions ship inside it, so reinstall or update that plugin.
 - A skills folder, in any tool: run this skill's own `scripts/install.py --profile all --sync --dest <the skills folder the tool loaded this skill from, not where a link points>` to preview, then again with `--apply` (needs Python 3.10+).
 
@@ -49,7 +49,7 @@ Blueprint (brief, scope, content, design) → Build → Review → Acceptance �
 
 ## 3. Route each task to the fewest skills
 
-Rows compose for mixed requests. The developer never names a companion; match their everyday words.
+Rows compose for mixed requests; match the developer's everyday words, not skill names.
 
 | Everyday phrases | Task | Load | Do not load |
 | --- | --- | --- | --- |
