@@ -2,7 +2,7 @@
 
 Phase: 1 Blueprint
 Risk: <security risk level>
-Approved by <who>: <not yet>
+Approved by <who> on <date>: blueprint
 
 Mark each line **decided** (the developer chose it) or **recommended** (your proposal, waiting for approval). Write "not needed" with a reason rather than deleting a section. No invented prices, reviews or business facts.
 
@@ -48,6 +48,7 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 - What users see when something fails:
 - Server logs (no secrets) and error tracker:
 - Who gets alerted:
+- How long logs are kept, and who can read them:
 
 ## Privacy and legal
 - Privacy notice, terms, cookie consent:
@@ -57,6 +58,8 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 - Speed budget (page weight, load time):
 
 ## Costs and accounts
+Costs not checked on the provider's pricing page are marked "unchecked".
+
 | Account or service | Monthly cost | In whose name |
 | --- | --- | --- |
 

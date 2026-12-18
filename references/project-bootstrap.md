@@ -1,6 +1,6 @@
 # Empty-project bootstrap
 
-For a new/empty website repository, finish a reviewable planning baseline before application code. For an established project, map to its existing files instead of renaming or duplicating them. User instructions and governing workflow/review gates determine when implementation can begin; prior approval remains valid. Ask only consequential unknowns and label assumptions. Do not invent approved requirements, chosen branding or implemented features.
+For a new/empty website repository, finish a reviewable planning baseline before application code. For an established project, map to its existing files instead of renaming or duplicating them. Implementation begins only after the [blueprint](blueprint.md) or short plan is approved (the recorded `Approved by` line); a stack choice or a request is not approval. Prior approval remains valid. Ask only consequential unknowns and label assumptions. Do not invent approved requirements, chosen branding or implemented features.
 
 ## Compact mode
 
@@ -108,3 +108,13 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 ## Context budget
 
 On continuation, read the ledger's current handoff, active sprint and only affected owning specs. Reuse unchanged context; don't reload every completed sprint or all four briefs for each edit. Update the existing evidence instead of producing duplicate reports. Minimal documentation means concise source-of-truth records, not omitted security, data integrity or acceptance criteria.
+
+## Status updates
+
+Keep the records current as you go, not at the end:
+
+- Planning: the blueprint (in PLAN.md or the expanded set) with its approval line and `Phase:` line.
+- Each slice: mark it active before coding, record checks and evidence when done, then rewrite the current handoff with the next action.
+- Each test run: the command and result in `docs/testing.md` (or the compact plan's evidence list), including what could not be checked.
+- Business systems always keep `docs/log.md` (dated one-line decisions and events) and `docs/testing.md`.
+- A new chat resumes from the `Phase:` line and the current handoff; read those first instead of replaying the old conversation.

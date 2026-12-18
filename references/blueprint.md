@@ -23,9 +23,9 @@ Ask one question per turn, about the decision that most changes the result. Neve
 | New project, empty folder, redesign | Full blueprint, approved |
 | New feature on an existing site | [Short plan](feature-review.md#short-plan), approved |
 | Feature already ticked in an approved blueprint or plan | Nothing more; build it |
-| Typo, label, config, copy the developer supplied word for word, bug fix inside approved scope | Nothing; bug fixes still find the cause first |
+| Typo, label, config, copy the developer supplied word for word, bug fix inside approved scope, a small visual tweak, or a page that matches the accepted design | Nothing; bug fixes still find the cause first |
 
-A bigger request inside an existing project (a new section with its own data, payments, logins, a new role) is a new feature, not a small task. When unsure, it is a new feature.
+A request that adds new data, payments, logins or a role is a new feature, never a small task, even when it looks small. When unsure whether such a request is small, treat it as a new feature.
 
 ## Conversation order
 
@@ -66,8 +66,8 @@ Mark each line as the developer's decision or your recommendation. Never invent 
 
 ## Helpers
 
-Ask once per project, as a choice, while settling the blueprint: "Use helpers for big jobs?" (helpers are separate AI workers that do a large reading, research, browser-check or docs job and report back, which keeps this conversation smaller). A yes covers that project. See [guardrails](guardrails.md#helpers).
+Ask once per project, as a choice, while settling the blueprint (or at the first big job in a project that has none): "Use helpers for big jobs?" (helpers are separate AI workers that do a large reading, research, browser-check or docs job and report back, which keeps this conversation smaller). A yes covers that project. See [guardrails](guardrails.md#helpers).
 
 ## Approval
 
-Show the whole blueprint, then ask the approval question. Record the answer at the top of the plan: `Approved by <who>: blueprint` (client work also keeps its gate lines). After approval, set up the project with [bootstrap](project-bootstrap.md) and build slice by slice. A later change to an approved decision goes back to the developer as a choice. An existing project with an approved plan resumes from its `Phase:` line and handoff; it never restarts the blueprint.
+Show the whole draft blueprint in the conversation, then ask the approval question; write it to a file only after approval (preview files excepted). Record the answer at the top of the plan as `Approved by <who> on <date>: blueprint` (client work also keeps its gate lines). Approval means that recorded line: a stack choice, a request or "sounds good" to one part is not approval of the blueprint. After approval, set up the project with [bootstrap](project-bootstrap.md) and build slice by slice. A later change to an approved decision goes back to the developer as a choice. An existing project with an approved plan resumes from its `Phase:` line and handoff; it never restarts the blueprint.

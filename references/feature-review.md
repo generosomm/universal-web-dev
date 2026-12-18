@@ -22,12 +22,13 @@ Before proposing additions, review what is there: broken flows, missing states (
 
 ## Short plan
 
-A new feature on an existing site gets a short plan before any code:
+A new feature on an existing site gets a short plan before any code. Put open questions inside the plan as choices instead of asking a separate question first, so the developer sees the whole plan at once:
 
 - What changes for the visitor, in one or two sentences.
 - What it needs behind the scenes (data, email, login, payment, admin, services, cost).
 - Which pages and files it touches, and what stays the same.
-- Any security problem found in the existing code it touches, with its fix. When the developer supplied code, show the corrected security-critical part (for example, the server looking up the real price instead of trusting the browser's), so the problem is visible before approval.
+- Any security problem found in the existing code it touches, with its fix. When the developer supplied code or asked to see the change, show the proposed change itself, including the corrected security-critical part (for example, the server looking up the real price instead of trusting the browser's), so the problem is visible before approval.
+- For AI features, payments and anything that costs money per use: the limits (per-user rate, spend or token cap, data scope).
 - How it will be tested, including the denied, invalid and failure cases.
 
 Then ask the approval question with choices ([questions](blueprint.md#questions)). A feature that turns out to need new data, payments, logins or a new role is planned the same way, never folded quietly into a small task.
