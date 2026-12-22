@@ -2,7 +2,7 @@
 """Build the Claude directory version of Universal Web Dev, published on the `directory` branch.
 
 The Claude directory accepts plugins from unverified organizations only when they hold
-Markdown, text, JSON and images, about 500 KiB of non-image files in all. So this version
+Markdown, text and JSON, and little enough text for its automatic check to finish. So this version
 carries the skill's Markdown and the script-free companions that fit; the skill uses its
 fallbacks for the rest instead of stopping, and links to the website for the full version once.
 
@@ -31,13 +31,13 @@ SITE = 'https://uwd.generosomm.dev'
 SKILLS_CLI = ', with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3)'
 # Script-free companions, in routing priority. Companions that ship scripts (brainstorming,
 # executing-plans, systematic-debugging, webapp-testing...) or are too large for the limit
-# (impeccable, design-taste-frontend, ui-ux-pro-max, security-best-practices) are left out, and so is the
+# (impeccable, design-taste-frontend, ui-ux-pro-max, owasp-security) are left out, and so is the
 # explicit-only prototype, to stay under the size limit.
 INCLUDED = [
     'ponytail', 'verification-before-completion', 'test-driven-development', 'writing-plans',
     'requesting-code-review', 'receiving-code-review', 'frontend-design', 'emil-design-eng',
     'break-ui', 'mobile-native', 'performance', 'core-web-vitals', 'seo-aeo-best-practices',
-    'humanizer', 'pick-ui-library', 'owasp-security',
+    'humanizer', 'pick-ui-library',
 ]
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
 # Pages about installing things this copy doesn't have.
@@ -74,7 +74,8 @@ PATCHES = {
     ('universal-web-dev', 'references/fallback.md'): [
         ("The companion skills are required ([INSTALL.md](" + BLOB + "INSTALL.md)). Use these sections only after the "
          "developer has seen which companions are missing and said to continue without them.",
-         "Use these sections for companions that aren't available."),
+         "Use these sections for companions that aren't available. For `owasp-security`, check the code against the "
+         "matching sections and the [release gate](security.md#release-gate) of [security](security.md)."),
         (" Once the developer has chosen to continue without companions, don't raise their absence again for each task.",
          " Don't raise missing companions again for each task."),
     ],
@@ -167,9 +168,9 @@ PATCHES = {
          "[Hermes Atlas](https://hermesatlas.com/lists/top-skills).", ""),
     ],
 }
-# 500 KiB together is the limit we worked to in December 2026; the directory's public docs don't state it,
-# so the portal's own validation is the real test. Version 1.1.0 is 491 KiB.
-MAX_TEXT_TOTAL = 495 * 1024
+# The directory states no size limit. In December 2026 it refused 491 KiB with "Too much text to check",
+# so this stops the build well below that; its own check is the real test.
+MAX_TEXT_TOTAL = 400 * 1024
 MAX_FILE = 256 * 1024
 MAX_FILES = 512
 
