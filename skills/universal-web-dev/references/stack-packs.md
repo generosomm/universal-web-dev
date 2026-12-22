@@ -1,6 +1,6 @@
 # Stack packs
 
-Official skills published by the makers of a framework or service. Universal Web Dev does not install them; it recognizes the stack and names the right pack. Adding one is the developer's own step. Review dates are in [review dates](https://github.com/generosomm/universal-web-dev/blob/main/docs/review-dates.md).
+Official skills published by the makers of a framework or service. Universal Web Dev does not add them; it recognizes the stack and names the right pack. Adding one is the developer's own step. Review dates are in [review dates](https://github.com/generosomm/universal-web-dev/blob/main/docs/review-dates.md).
 
 ## How to suggest a pack
 
@@ -15,7 +15,7 @@ Official skills published by the makers of a framework or service. Universal Web
 | --- | --- | --- | --- | --- |
 | WordPress | `wp-config.php`, `wp-content/`, a theme `style.css` header, `block.json` | [`wordpress-router`](https://github.com/WordPress/agent-skills) and its sibling `wp-*` skills | WordPress contributors, GPL-2.0-or-later | The router sends work to 18 sibling skills; they work as a set |
 | Shopify | `shopify.app.toml`, `.liquid` templates, `@shopify/*` packages | [`shopify`](https://github.com/Shopify/Shopify-AI-Toolkit) | Shopify, MIT | One skill covers the CLI, Admin and Storefront APIs, Functions and Polaris |
-| Laravel | `artisan`, `laravel/framework` in composer.json | [`laravel-best-practices`](https://github.com/laravel/boost) | Laravel, MIT | The package it ships with adds more than this skill needs |
+| Laravel | `artisan`, the `laravel/framework` dependency | [`laravel-best-practices`](https://github.com/laravel/boost) | Laravel, MIT | The package it ships with adds more than this skill needs |
 | Svelte, SvelteKit | `svelte.config.js`, `svelte` dependency | [`svelte-core-bestpractices`](https://github.com/sveltejs/ai-tools) | Svelte team, MIT | |
 | React, Next.js | `react` or `next` dependency | [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills) | Vercel; MIT declared in the skill, no license file in the repository | 70 performance rules; good with `performance` |
 | GSAP motion | `gsap` dependency, or an explicit GSAP implementation request | [`gsap-core` plus the relevant module](https://github.com/greensock/gsap-skills) | GreenSock, MIT skill instructions | Official animation specialist. Choose only needed React/ScrollTrigger/timeline/plugin guidance; verify runtime terms separately, no whole-pack context load |
@@ -26,7 +26,7 @@ Official skills published by the makers of a framework or service. Universal Web
 | Neon Postgres | Neon connection strings, `@neondatabase/*` | [`neon`](https://github.com/neondatabase/agent-skills) | Neon, Apache-2.0 | Use with Supabase's Postgres guidance for SQL itself |
 | Supabase | `supabase/` folder, `@supabase/*` | `supabase-postgres-best-practices` | Supabase, MIT | Included in the full version |
 | Convex | `convex/` folder, `convex` dependency | [`convex`](https://github.com/convex/agent-skills) | Convex, Apache-2.0 | Offer only when the project already uses Convex; its description promotes Convex for new backends |
-| shadcn/ui components | `components.json`, `@radix-ui/*` or `shadcn` in dependencies, or a blueprint that picks shadcn/ui | [`shadcn`](https://github.com/shadcn-ui/ui) | shadcn, MIT | Official. It runs the shadcn command-line tool to inspect and add components; show each command before running it. React and Tailwind only |
+| shadcn/ui components | `components.json`, `@radix-ui/*` or `shadcn` in dependencies, or a blueprint that picks shadcn/ui | [`shadcn`](https://github.com/shadcn-ui/ui) | shadcn, MIT | Official. It works through shadcn's own tool. React and Tailwind only |
 | Error tracking with Sentry | `@sentry/*` packages, `SENTRY_DSN` in env examples, or a blueprint that picks Sentry | [Sentry skills](https://github.com/getsentry/sentry-for-ai) (`sentry-sdk-setup` plus the SDK skill for the stack) | Sentry, MIT | Official. Needs a Sentry account; state its cost. The default without approval is the host's own logs ([logging](full-stack.md#logging-and-error-tracking)) |
 | Clerk | `@clerk/*` packages | [Clerk skills](https://github.com/clerk/skills) | Clerk; no license file | Link only: don't copy or redistribute |
 | Better Auth | `better-auth` dependency | [Better Auth skills](https://github.com/better-auth/skills) | Better Auth; no license file | Link only, as above |

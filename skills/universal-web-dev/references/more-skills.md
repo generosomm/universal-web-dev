@@ -34,7 +34,7 @@ These extend capability without increasing the installed core catalog. Star coun
 | Structured design tokens, lint/export | [Google DESIGN.md](https://github.com/google-labs-code/design.md), Apache-2.0 | Optional alpha format and Node tooling, not a universal skill pack. Preserve existing DESIGN.md; adopt only when useful. Token/contrast lint does not prove rendered accessibility |
 | A separate design workspace | [OpenDesign](https://github.com/nexu-io/open-design), Apache-2.0 | Current source includes skills and headless use, beyond its desktop UI. It has its own separate setup |
 | Measured component anatomy or redline sheet | [Dimensional Drawing](https://github.com/enesozturk/dimensional-drawing), MIT | Explicit documentation request only. Browser measurement required, unknown values stay unknown. Not an automatic build review |
-| Reduce excessive animation | [Emil's skills](https://github.com/emilkowalski/skills), MIT | Offer its `remove-animations` specialist if existing motion guidance is insufficient; do not install duplicate versions of existing modules |
+| Reduce excessive animation | [Emil's skills](https://github.com/emilkowalski/skills), MIT | Offer its `remove-animations` specialist if existing motion guidance is insufficient; never keep duplicate versions of existing modules |
 | Cinematic video-scrub landing page | [Scroll World](https://github.com/oso95/scroll-world), MIT instructions | Explicit opt-in only: large instruction file, external media-generation accounts/paid services and ffmpeg. Clarify budget, assets, phone fallback and setup first. Video scrubbing is not a true interactive 3D app |
 
 UI/UX Pro Max, Taste, Impeccable and Emil's core skills are already covered; React Bits, Magic UI and Canvas UI are [component sources](component-sources.md). Use the matching upstream workflow only for an applicable task and report actual verification.
@@ -44,22 +44,5 @@ UI/UX Pro Max, Taste, Impeccable and Emil's core skills are already covered; Rea
 Promising, but very new. Review the source before use.
 
 - [deadcode](https://github.com/seanpaulforonda/deadcode) (MIT): finds unused CSS, JavaScript and imports, and deletes only after approval.
-- [fullstack-audit](https://github.com/Eurie92/fullstack-audit-skill) (Apache-2.0): maps routes, components and APIs; runs an npm package.
+- [fullstack-audit](https://github.com/Eurie92/fullstack-audit-skill) (Apache-2.0): maps routes, components and APIs; runs a separate package.
 - [agent-qa](https://github.com/vostride/agent-qa) (Functional Source License 1.1, not open source): plain-language end-to-end tests for web apps. Needs Node 24 or later and a model provider key; link to it rather than redistributing it.
-
-## Not recommended
-
-| Repository | Reason |
-| --- | --- |
-| [Tencent/BrowserSkill](https://github.com/Tencent/BrowserSkill) | Works in your logged-in browser profile, and its background service updates its own binary. If used at all, use a separate browser profile |
-| [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | The first time it reads a site, it copies that site's login from your Chrome |
-| [ItsssssJack/SlopMonster](https://github.com/ItsssssJack/SlopMonster) | Its rewrite step sends drafts to another model's command-line tool or chat |
-| [seanpaulforonda/github-repo-explainer](https://github.com/seanpaulforonda/github-repo-explainer) | Tells the agent to load and strictly follow a different local skill |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), [normieg/Readme-gen](https://github.com/normieg/Readme-gen), [ckanthony/Chisel](https://github.com/ckanthony/Chisel) | No license file in the repository, so they can't be redistributed |
-| [paulablaza/bare-research](https://github.com/paulablaza/bare-research) | Web research rather than site building; its install line points to a different organization |
-| [xerj-org/xerj](https://github.com/xerj-org/xerj), [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Code-search tools installed by a downloaded script or pip, not website skills |
-| [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas), [rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) | Install hooks or edit agent configuration; overlap the installed verification and skill-writing skills |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Overlaps the installed Superpowers skills, and its `prototype` name clashes with the installed one |
-| [Sahil-SS9/hermes-simplify-swarm](https://github.com/Sahil-SS9/hermes-simplify-swarm) | When a test fails it runs `git checkout -- .`, which discards every uncommitted change, not only its own. It also starts three review agents after each code change |
-| [Sahil-SS9/hermaguard](https://github.com/Sahil-SS9/hermaguard) | Setup uses `sudo` and a Python static-analysis toolchain; overlaps the installed code-review and security skills |
-| [bergside/typeui](https://github.com/bergside/typeui) | Its `typeui-fundamentals` skill (MIT) repeats UI principles the installed `ui-ux-pro-max` covers |

@@ -12,7 +12,7 @@ This version includes 6 of the skill's 35 companion skills: ponytail, verificati
 
 ## What this plugin contains
 
-Only Markdown skill files and license texts. It runs no scripts, starts no servers, installs no packages and sends nothing anywhere.
+Only Markdown skill files and license texts. It runs no scripts, starts no servers, adds no packages and sends nothing anywhere.
 
 ## Learn more
 

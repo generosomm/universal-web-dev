@@ -1,6 +1,6 @@
 # Component sources
 
-Read this when a task adds icons, a ready-made component or a ready-made service, and when writing the blueprint's reuse plan. Reusing a maintained component saves code and tokens; these sources are optional and this skill does not install or pin them. Most are React with Tailwind and the shadcn CLI. Before adding one, confirm the project's stack matches, the chosen design direction wants the effect, and the license allows the use.
+Read this when a task adds icons, a ready-made component or a ready-made service, and when writing the blueprint's reuse plan. Reusing a maintained component saves code and tokens; these sources are optional and this skill only names them. Most are React with Tailwind and shadcn/ui. Before adding one, confirm the project's stack matches, the chosen design direction wants the effect, and the license allows the use.
 
 ## Make it look like it belongs
 
@@ -8,12 +8,12 @@ Read this when a task adds icons, a ready-made component or a ready-made service
 - Pick pieces that serve the page's idea. Many showcase effects (aurora and gradient backgrounds, glowing borders, glass cards, logo marquees, sparkle text) are the generic AI look the direction skills ban; use them only when the direction asks for them.
 - One icon family per site, and at most one signature interactive piece per page.
 - Motion only where it means something, with a `prefers-reduced-motion` fallback when the component has none. Keep keyboard and screen-reader access.
-- Check it rendered at phone and desktop widths before calling it done. Don't install a package for an effect a few lines of CSS can do.
+- Check it rendered at phone and desktop widths before calling it done. Don't add a package for an effect a few lines of CSS can do.
 
-## Install safely
+## Add them safely
 
-- Add a component only with the developer's approval, using the command on its own page, copied exactly; never guess a package or registry name from a display name.
-- For npm packages, confirm the maintainer or repository matches the source below.
+- Add a component only with the developer's approval, the way its own page describes; never guess a package or registry name from a display name.
+- For packages, confirm the maintainer or repository matches the source below.
 - Components copied into the project become its code: keep the license notice the source asks for. Authors and licenses: [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md#referenced-not-installed).
 
 ## Sources
@@ -37,7 +37,7 @@ Check the exact component/version license before copying. React Bits and Canvas 
 | Source | License | Notes |
 | --- | --- | --- |
 | [Lucide](https://lucide.dev) | ISC | Default outline set, framework packages for most stacks |
-| [lucide-animated](https://lucide-animated.com) (pqoqubbw) | MIT | added with the shadcn CLI, as its site shows; adds `motion`, no reduced-motion fallback |
+| [lucide-animated](https://lucide-animated.com) (pqoqubbw) | MIT | Added the way its site shows; adds `motion`, no reduced-motion fallback |
 | [itshover](https://itshover.com) | Apache-2.0 | Animated hover icons |
 | [Tabler](https://tabler.io/icons), [Phosphor](https://phosphoricons.com) | MIT | Larger sets; Phosphor has several weights |
 
@@ -55,4 +55,4 @@ Prefer a maintained service to building the same thing from scratch, when it fit
 
 ## Reuse check
 
-List every reused part in the blueprint's reuse plan. Before adding one, check: the license allows the use; it is maintained (recent releases, open issues answered); it fits the chosen stack; its free tier and costs are stated without promising they stay free; and the install command comes from its own page. Record parts that failed the check and why.
+List every reused part in the blueprint's reuse plan. Before adding one, check: the license allows the use; it is maintained (recent releases, open issues answered); it fits the chosen stack; its free tier and costs are stated without promising they stay free; and it comes from its own official page. Record parts that failed the check and why.

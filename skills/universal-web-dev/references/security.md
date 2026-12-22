@@ -64,10 +64,10 @@ Pick one at kickoff and record it in the plan; it decides how many sections belo
 
 ## Supply chain (A03, A08)
 
-- Commit the lockfile, install with it (`npm ci` or the equivalent), and run the package manager's audit before release. Fix or explain high and critical findings.
+- Commit the lockfile, make every build use exactly its locked versions, and run the package manager's audit before release. Fix or explain high and critical findings.
 - Before adding a package, check it exists, is maintained and is the one intended: AI assistants sometimes suggest packages that don't exist, and attackers register those names.
 - Load third-party scripts only when needed, from the provider's official URL, with Subresource Integrity where the provider supports it.
-- Treat agent skills, plugins and MCP servers like packages: install only reviewed, pinned sources.
+- Treat agent skills, plugins and MCP servers like packages: use only reviewed, pinned sources.
 
 ## Errors and logging (A09, A10)
 

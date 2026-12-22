@@ -63,7 +63,7 @@ Viewport emulation misses these; check each that applies and say which were chec
 - Compress/resize images, use suitable modern formats and responsive sources, set dimensions, and lazy-load noncritical media. Don't degrade essential visual quality or lazy-load the primary hero indiscriminately.
 - Measure representative initial load and the critical user interaction, including mobile and heavy 3D routes. Record tool, route, conditions and actual findings; fix material bottlenecks. Don't invent performance scores or guarantee a target from a build alone.
 - Find slow resources: scripts, styles, fonts and images that block rendering or load slowly on a throttled mobile connection; defer, shrink or remove them. Remove third-party scripts, pixels and embeds nobody asked for.
-- Analytics: evaluate a concrete measurement goal, approved provider, minimized data and consent requirements. Configure only when in scope and authorized; don't install tracking by default or send personal data/secrets in events. If enabled, verify events and relevant consent behavior. Otherwise record deferred/not applicable.
+- Analytics: evaluate a concrete measurement goal, approved provider, minimized data and consent requirements. Configure only when in scope and authorized; don't add tracking by default or send personal data/secrets in events. If enabled, verify events and relevant consent behavior. Otherwise record deferred/not applicable.
 
 ## Who checks what
 
