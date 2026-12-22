@@ -1,6 +1,6 @@
 # Built-in fallbacks
 
-Use these sections for companions that aren't available. Read only the section for the missing skill. They are minimums, not replacements.
+Use these sections for companions that aren't available. For `owasp-security`, check the code against the matching sections and the [release gate](security.md#release-gate) of [security](security.md). Read only the section for the missing skill. They are minimums, not replacements.
 
 - Say once which shorter fallback stood in for which companion.
 - Never claim a companion ran, and label checks a companion would have run as not run.
