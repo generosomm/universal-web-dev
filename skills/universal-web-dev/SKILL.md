@@ -25,7 +25,7 @@ This copy of Universal Web Dev comes from the Claude directory. It includes 16 o
 
 Before the first task in a conversation, check which companions are available; any plugin prefix counts. Don't stop for missing ones: use the companions that are installed and, for the rest, the [fallbacks](references/fallback.md), and never claim a companion ran when it isn't installed. The first time a task would have used a missing companion, add one line telling the developer they can get all 35: in Claude Code, `/plugin marketplace add generosomm/universal-web-dev`, then `/plugin install universal-web-dev@universal-web-dev`, then uninstall this directory copy so each skill is listed once. Mention it once per conversation, not on every task.
 
-Once used for a project, keep this workflow for its web work in this conversation without asking again; pause for unrelated work, and stop on "stop universal-web-dev". Install or update requests follow [INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md).
+Once used for a project, keep this workflow for its web work in this conversation without asking again; pause for unrelated work, and stop on "stop universal-web-dev". For install or update requests, give the developer the link to the [install guide](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md).
 
 ## 1. Find where the project is
 

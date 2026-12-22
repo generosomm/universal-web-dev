@@ -16,7 +16,7 @@ A `PerformanceObserver` result injected into one browser page is a **single-sess
 
 ## Preferred low-friction route
 
-When browser tooling can record a performance trace and run Lighthouse audits, prefer this route. With Chrome DevTools MCP:
+When browser tooling can record a performance trace and run Lighthouse audits, prefer this route. If the user already has Chrome DevTools tools connected:
 
 1. Navigate to the exact route and state being audited. Record whether it is public, authenticated, local, or staging.
 2. Record a reload trace with auto-stop for page-load performance (`performance_start_trace`). Current trace summaries can include both observed lab metrics and CrUX field metrics when CrUX has eligible data. Record whether field scope is URL or origin.
@@ -28,7 +28,7 @@ Use mobile conditions by default for a general public-site audit. Add desktop wh
 
 When using emulation, set the viewport, network conditions, and CPU rate explicitly before the trace, confirm the reported conditions, and reset them before testing another profile.
 
-Chrome DevTools MCP's Lighthouse navigation mode reloads the page. Use snapshot mode for the current state when a reload would lose an authenticated or user-created state. Do not run a navigation audit on an unsaved form or destructive workflow.
+The Lighthouse navigation mode reloads the page. Use snapshot mode for the current state when a reload would lose an authenticated or user-created state. Do not run a navigation audit on an unsaved form or destructive workflow.
 
 ### Token-efficient tool use
 
@@ -101,7 +101,6 @@ Then separate:
 
 ## Sources
 
-* [Chrome DevTools MCP tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md)
 * [Chrome UX Report API](https://developer.chrome.com/docs/crux/api)
 * [Getting started with measuring Web Vitals](https://web.dev/articles/vitals-measurement-getting-started)
 * [PageSpeed Insights API](https://developers.google.com/speed/docs/insights/v5/get-started)

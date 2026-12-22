@@ -1,6 +1,6 @@
 # Sharing and dependencies
 
-Resolve skills by catalog name. This package contains the original wrapper, references, installer, checker and tests; upstream skill sources and binaries are not bundled. Install the full package rather than copying SKILL.md alone. For an AI given the repository link, start with [INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md). See [README](https://github.com/generosomm/universal-web-dev/blob/main/README.md), [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md) and [dependency lock](https://github.com/generosomm/universal-web-dev/blob/main/dependencies.lock.json).
+Resolve skills by catalog name. This package contains the original wrapper, references, installer, checker and tests; upstream skill sources and binaries are not bundled. Install the full package rather than copying SKILL.md alone. The developer's install guide is [INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md). See [README](https://github.com/generosomm/universal-web-dev/blob/main/README.md), [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md) and [dependency lock](https://github.com/generosomm/universal-web-dev/blob/main/dependencies.lock.json).
 
 ## Installation and compatibility
 

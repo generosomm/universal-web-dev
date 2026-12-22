@@ -16,7 +16,7 @@ Targeted optimization for the three Core Web Vitals using field data to identify
 When a runnable URL is available, read [the performance measurement workflow](../performance/references/MEASUREMENT.md). Prefer this sequence:
 
 1. Check page-level CrUX p75 data, with a clearly labeled origin fallback when page data is unavailable.
-2. Record a browser performance trace under stated conditions. With Chrome DevTools MCP, trace summaries can include CrUX alongside the observed lab metrics.
+2. Record a browser performance trace under stated conditions. If the user already has Chrome DevTools tools connected, trace summaries can include CrUX alongside the observed lab metrics.
 3. Analyze only the insights associated with the failing metric, then inspect the implicated code and resources.
 4. Re-run equivalent lab measurements after the fix. Do not claim an immediate field improvement; CrUX and first-party RUM need new user visits.
 
@@ -167,13 +167,13 @@ When field CLS is poor or a trace reports shifts, read [the CLS reference](refer
 
 | Source | Use |
 |--------|-----|
-| Browser performance trace (Chrome DevTools MCP: `performance_start_trace`) | Observe one load or interaction and diagnose focused insights; use included CrUX context when available |
+| Browser performance trace (`performance_start_trace`, when connected) | Observe one load or interaction and diagnose focused insights; use included CrUX context when available |
 | CrUX or Search Console | Prioritize aggregated real-user outcomes at p75 |
 | Lighthouse CLI or PageSpeed Insights | Controlled lab fallback when DevTools tools are unavailable |
 | First-party RUM | Segment current production experience by route, device, release, and attribution |
 | Raw `PerformanceObserver` | Inspect one page session during debugging |
 
-Do not route performance through Chrome DevTools MCP's `lighthouse_audit`; that capability intentionally covers non-performance Lighthouse categories. Do not compare a single lab value directly with a field p75 as if they were equivalent samples.
+Do not route performance through `lighthouse_audit`; that capability intentionally covers non-performance Lighthouse categories. Do not compare a single lab value directly with a field p75 as if they were equivalent samples.
 
 When adding or reviewing production collection, read [the first-party RUM reference](../performance/references/RUM.md). Prefer the `web-vitals` library because raw browser APIs do not by themselves implement every Core Web Vital's lifecycle and reporting rules.
 

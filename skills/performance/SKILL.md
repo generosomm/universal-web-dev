@@ -20,7 +20,7 @@ Evidence-led performance optimization using real-user signals for prioritization
 
 When no runnable page exists, perform static inspection but call findings **hypotheses**, not measured regressions. Include the command or browser workflow that can verify each high-impact hypothesis.
 
-Prefer a browser tool that records a performance trace and exposes focused insights. With Chrome DevTools MCP, use `performance_start_trace` and `performance_analyze_insight`; do not route performance through `lighthouse_audit`, which covers non-performance Lighthouse categories.
+Prefer a browser tool that records a performance trace and exposes focused insights. If the user already has Chrome DevTools tools connected, use `performance_start_trace` and `performance_analyze_insight`; do not route performance through `lighthouse_audit`, which covers non-performance Lighthouse categories.
 
 ## Starting performance budget
 
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## Measurement
 
-Use [the measurement workflow](references/MEASUREMENT.md) whenever a URL is runnable. It defines Chrome DevTools MCP routing, CrUX and fallback sources, repeatable lab conditions, and a compact evidence format.
+Use [the measurement workflow](references/MEASUREMENT.md) whenever a URL is runnable. It defines browser-tool routing, CrUX and fallback sources, repeatable lab conditions, and a compact evidence format.
 
 | Metric | Kind | Interpretation |
 |--------|------|----------------|

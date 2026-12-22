@@ -9,6 +9,12 @@ This version includes 16 of the skill's 35 companion skills: ponytail, verificat
 /plugin install universal-web-dev@universal-web-dev
 ```
 
+## Try it
+
+- "Use universal-web-dev to plan a website for my bakery. Customers order cakes for pickup."
+- "Add a discount code to my checkout."
+- "Is my site ready to go live? Check it and show me what to fix first."
+
 ## What this plugin contains
 
 Only Markdown skill files and license texts. It runs no scripts, starts no servers, installs no packages and sends nothing anywhere.
