@@ -1,7 +1,9 @@
+import importlib.util
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -58,10 +60,32 @@ class PluginManifestTests(unittest.TestCase):
         self.assertEqual(sorted(found), sorted(expected))
         self.assertEqual(self.own['dependencies'], [e['name'] for e in self.companions])
 
-    def test_dependencies_stay_off_plugin_json(self):
-        # Declared on the marketplace entry, so loading the folder directly
-        # (--plugin-dir, plugin eval) works without the companions installed.
-        self.assertNotIn('dependencies', self.plugin)
+    def test_plugin_json_lists_every_dependency(self):
+        # `claude plugin update` installs newly added companions only from plugin.json.
+        self.assertEqual(self.plugin['dependencies'], self.own['dependencies'])
+
+    def test_removed_companions_are_retired_in_the_marketplace(self):
+        # Without this, people who had them see "not found in marketplace" after updating.
+        listed = {p['name'] for p in self.market['plugins']}
+        for name in ('caveman', 'security-best-practices', 'writing-skills'):
+            self.assertIn(name, self.market['renames'])
+            self.assertIsNone(self.market['renames'][name])
+            self.assertNotIn(name, listed)
+
+    def test_evals_run_on_a_copy_without_dependencies(self):
+        spec = importlib.util.spec_from_file_location('run_evals', ROOT / 'scripts' / 'run-evals.py')
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = runner.copy_without_dependencies(Path(tmp) / 'copy')
+            plugin = json.loads((copy / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
+            expected = {k: v for k, v in self.plugin.items() if k != 'dependencies'}
+            self.assertEqual(plugin, expected)
+            self.assertEqual((copy / 'SKILL.md').read_bytes(), (ROOT / 'SKILL.md').read_bytes())
+            self.assertTrue((copy / 'evals' / 'blueprint-waits' / 'prompt.md').is_file())
+            self.assertFalse((copy / 'evals' / 'results').exists())
+        self.assertEqual(runner.command('claude', 'x', ['--output-dir', 'y']), ['claude', 'plugin', 'eval', 'x', '--output-dir', 'y'])
+        self.assertIn('--output-dir', runner.command('claude', 'x', ['--runs', '1']))
 
     def test_no_hooks_or_servers_anywhere(self):
         for entry in [self.plugin] + self.market['plugins']:
@@ -96,6 +120,28 @@ class CompanionRoutingTests(unittest.TestCase):
             p.read_text(encoding='utf-8') for p in (ROOT / 'references').glob('*.md'))
         missing = [skill['name'] for _, skill in lock_skills() if '`{}`'.format(skill['name']) not in routing]
         self.assertEqual(missing, [])
+
+
+class HelperAgentTests(unittest.TestCase):
+    def agent(self, name):
+        text = (ROOT / 'agents' / (name + '.md')).read_text(encoding='utf-8')
+        front = re.match(r'\A---\n(.*?)\n---\n', text, re.S).group(1)
+        fields = dict(line.split(':', 1) for line in front.splitlines() if ':' in line)
+        return {k.strip(): v.strip() for k, v in fields.items()}, text
+
+    def test_helper_agents_are_narrow(self):
+        names = sorted(p.stem for p in (ROOT / 'agents').glob('uwd-*.md'))
+        self.assertEqual(names, ['uwd-browser-checker', 'uwd-docs-updater', 'uwd-researcher'])
+        for name in names:
+            fields, text = self.agent(name)
+            for key in ('name', 'description', 'tools', 'model'):
+                self.assertIn(key, fields, name)
+            self.assertEqual(fields['name'], name)
+            self.assertIn('agreed', fields['description'], name)
+            self.assertNotRegex(text.lower(), r'\bhooks?\b|mcp server', name)
+        tools = lambda n: {t.strip() for t in self.agent(n)[0]['tools'].split(',')}
+        self.assertLessEqual(tools('uwd-researcher'), {'Read', 'Grep', 'Glob', 'WebFetch', 'WebSearch'})
+        self.assertFalse({'Write', 'Edit'} & tools('uwd-browser-checker'))
 
 
 if __name__ == '__main__':

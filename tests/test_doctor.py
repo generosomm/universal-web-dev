@@ -47,6 +47,40 @@ class DoctorTests(unittest.TestCase):
         (self.package / 'SKILL.md').write_text(self.entry + '[outside](../private.md)', encoding='utf-8')
         self.assertTrue(self.check()['errors'])
 
+    def test_doctor_reports_no_longer_required(self):
+        skills = self.root / 'skills'
+        for name in ['example', 'universal-web-dev', 'caveman']:
+            (skills / name).mkdir(parents=True)
+            (skills / name / 'SKILL.md').write_text('---\nname: ' + name + '\ndescription: Test\n---\n', encoding='utf-8')
+        receipt = {'version': 1, 'identity': {'kind': 'dependency', 'name': 'caveman'}, 'digest': '0' * 64}
+        (skills / 'caveman' / '.universal-web-dev-install.json').write_text(json.dumps(receipt), encoding='utf-8')
+        result = self.check([skills], package_only=False)
+        self.assertEqual(result['dependencies']['caveman'], 'no longer required')
+        self.assertEqual(result['errors'], [])
+
+    def test_missing_new_companion_names_update_step(self):
+        skills = self.root / 'skills'
+        for name in ['universal-web-dev']:
+            (skills / name).mkdir(parents=True)
+            (skills / name / 'SKILL.md').write_text('---\nname: ' + name + '\ndescription: Test\n---\n', encoding='utf-8')
+        self.manifest['packages'][0]['skills'][0]['name'] = 'copywriting'
+        self.save_manifest()
+        result = self.check([skills], package_only=False)
+        self.assertEqual(result['dependencies']['copywriting'], 'missing')
+        text = (Path(__file__).parents[1] / 'SKILL.md').read_text(encoding='utf-8')
+        section = text.split('## Companion skills are required', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('updated from an earlier version', section)
+        self.assertIn('/reload-plugins', section)
+        self.assertIn('scripts/install.py --profile all --sync --dest', section)
+        self.assertIn('reinstall or update that plugin', section)
+
+    def test_lean_profile_accepted_with_notice(self):
+        with patch.object(doctor, 'check', return_value={'errors': [], 'dependencies': {}, 'limits': ''}), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = doctor.main(['--package-only', '--profile', 'lean'])
+        self.assertEqual(code, 0)
+        self.assertIn("Profile 'lean' is no longer needed", out.getvalue())
+
     def test_missing_dependency_cannot_pass(self):
         result = self.check(package_only=False)
         self.assertEqual(result['dependencies']['example'], 'missing')

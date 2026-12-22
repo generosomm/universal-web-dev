@@ -11,12 +11,22 @@ The rules behind SKILL.md's "Always" list. Read once per conversation, before lo
 
 ## Companion skills
 
-- This skill owns scope and routing; companions supply techniques. Read each selected companion's SKILL.md once per conversation, then only its relevant references. Load one primary technique and add a specialist only for a concrete gap. No automatic agent fan-out.
+- This skill owns scope and routing; companions supply techniques. Read each selected companion's SKILL.md once per conversation, then only its relevant references. Load one primary technique and add a specialist only for a concrete gap. Helpers follow [Helpers](#helpers).
 - `using-superpowers` is not a second router: its broad relevance rule does not add rows to the routing table.
-- `brainstorming` supplies interview techniques; [discovery](discovery.md) decides approval and [bootstrap](project-bootstrap.md) decides document size. `writing-plans` supplies sequencing, with no extra execution-choice question after "proceed".
+- This skill's [question format](blueprint.md#questions) and [approval rules](blueprint.md#what-needs-approval) override companions' conversation styles: `brainstorming` supplies interview technique, not its open-question preference or its own spec path. [Bootstrap](project-bootstrap.md) decides document size. `writing-plans` supplies sequencing, with no extra execution-choice question after approval.
 - Companion fixed spec paths, commits, reviewer agents and exact response formats apply only when the task needs them and the developer allows them. Preserve upstream files.
 - Companions are required. If any are missing, stop and give the install route before working; use a [fallback](fallback.md) only after the developer says to continue without them, and never claim the companion ran.
 - When a provider-specific need appears, check [stack packs](stack-packs.md) once and offer a relevant missing pack. Install only with approval. For anything else uncovered, see [more skills](more-skills.md).
+
+## Helpers
+
+Helpers are separate AI workers (Claude Code subagents, or the plugin's `agents/`) that do one large job and report back, which keeps the main conversation small.
+
+- Ask once per project, during the blueprint, as a choice: "Use helpers for big jobs?" A yes covers that project; record it in the blueprint.
+- With a yes, use them only for big jobs: reading or searching many files, researching several sources, browser checks across many pages, or updating many records. At most 3 at once. Say when you start one and what it will do.
+- Never for small tasks, and never to make decisions the developer approves. Check a helper's report before relying on it. The plugin's browser helper works only where Playwright is already set up; otherwise do browser checks in this conversation.
+- Without a yes, or when the host or the developer's own instructions forbid helpers, do the same work yourself.
+- The plugin route ships the helper definitions; a skills-folder install has none, so use the host's own helper tool if it has one.
 
 ## Honesty
 
@@ -33,4 +43,4 @@ The rules behind SKILL.md's "Always" list. Read once per conversation, before lo
 
 ## Replies
 
-Report changes, evidence and unverified outcomes briefly in the developer's language. Use `caveman` only when terse replies were requested. Code, docs and PRs follow project conventions.
+Report changes, evidence and unverified outcomes briefly in the developer's language. Code, docs and PRs follow project conventions.

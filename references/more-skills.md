@@ -4,6 +4,17 @@ Read this only when a task needs something the routing table doesn't cover. Noth
 
 ## Vetted, not installed
 
+Former companions, no longer installed by Universal Web Dev and not pinned. Install from the source with its own instructions, only with the developer's approval:
+
+| Need | Skill | License | Install |
+| --- | --- | --- | --- |
+| Very short replies, when asked | [caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0, with retained MIT notices | From `JuliusBrussee/caveman`, skill `caveman`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
+| A language-specific security review in Python, JavaScript, TypeScript or Go, when explicitly asked | [security-best-practices](https://github.com/openai/skills) | Apache-2.0 for its folder | From `openai/skills`, skill `security-best-practices`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
+| A project skill for one site, such as how a client updates the menu | [writing-skills](https://github.com/obra/superpowers) | MIT | From `obra/superpowers`, skill `writing-skills`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
+
+Other vetted skills:
+
+
 | Need | Skill | License | Before installing |
 | --- | --- | --- | --- |
 | Diagrams for docs or case studies: architecture, flows, data models | [diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | About 6 MB, with a long description every session loads. Its Python scripts run only when asked |

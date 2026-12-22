@@ -75,6 +75,9 @@ def check(package, roots, profiles, package_only=False):
                                for folder in installed[name]):
                         dependencies[name] = 'incomplete (required files missing)'
                         errors.append('Missing required files for ' + name + ': ' + ', '.join(required))
+        for root in roots:
+            for name, _folder in _installer.no_longer_required(Path(root), manifest):
+                dependencies.setdefault(name, 'no longer required')
     return {'errors': errors, 'dependencies': dependencies,
             'scope': 'package only' if package_only else 'package and dependency presence',
             'limits': 'Presence is not runtime, upstream-integrity, website-security or integration verification.'}
@@ -85,11 +88,14 @@ def main(argv=None):
     parser.add_argument('--package-only', action='store_true')
     parser.add_argument('--skills-dir', type=Path, action='append', help='Additional installed skills root (repeatable)')
     parser.add_argument('--host', choices=sorted(_installer.HOSTS), help="Check only this tool's personal skills folder")
-    parser.add_argument('--profile', action='append', choices=['core', 'lean', 'backend', 'postgres', 'all'])
+    parser.add_argument('--profile', action='append', choices=sorted(_installer.PROFILES | _installer.RETIRED_PROFILES | {'all'}))
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args(argv)
+    for retired in sorted(set(args.profile or []) & _installer.RETIRED_PROFILES):
+        print("Profile '{}' is no longer needed: its only skill was removed in 1.1.0.".format(retired))
+    profiles = [p for p in (args.profile or ['all']) if p not in _installer.RETIRED_PROFILES] or ['core']
     roots = (args.skills_dir or []) + ([_installer.default_dest(args.host)] if args.host else [])
-    result = check(Path(__file__).resolve().parents[1], roots or default_roots(), args.profile or ['all'], args.package_only)
+    result = check(Path(__file__).resolve().parents[1], roots or default_roots(), profiles, args.package_only)
     if args.json:
         print(json.dumps(result, indent=2))
     else:

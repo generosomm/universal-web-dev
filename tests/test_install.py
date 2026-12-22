@@ -161,10 +161,49 @@ class InstallerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Refusing destination symlink'):
                 self.mod.main(['--manifest', str(self.manifest), '--dest', str(tool), '--sync'])
 
-    def test_release_lock_keeps_caveman_out_of_core(self):
+    def test_lock_has_35_companions(self):
+        lock = self.mod.load_manifest(SCRIPT.parents[1] / 'dependencies.lock.json')
+        names = [s['name'] for p in lock['packages'] for s in p['skills']]
+        self.assertEqual(len(names), 35)
+        for removed in ('caveman', 'security-best-practices', 'writing-skills'):
+            self.assertNotIn(removed, names)
+        for added in ('accessibility', 'copywriting', 'information-architecture', 'database-schema-designer'):
+            self.assertIn(added, names)
+
+    def test_new_companion_profiles(self):
+        lock = self.mod.load_manifest(SCRIPT.parents[1] / 'dependencies.lock.json')
+        by_skill = {s['name']: p['profiles'] for p in lock['packages'] for s in p['skills']}
+        for name in ('accessibility', 'copywriting', 'information-architecture'):
+            self.assertIn('core', by_skill[name], name)
+        self.assertEqual(by_skill['database-schema-designer'], ['backend'])
+        self.assertFalse(any('lean' in profiles for profiles in by_skill.values()))
+
+    def test_lean_profile_is_accepted_with_notice(self):
+        with patch.object(self.mod, 'SOURCE_ROOT', self.source), \
+                patch.object(self.mod, 'download', side_effect=AssertionError('network')), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = self.mod.main(['--manifest', str(self.manifest), '--dest', str(self.dest), '--profile', 'lean'])
+        self.assertEqual(code, 0)
+        self.assertIn("Profile 'lean' is no longer needed", out.getvalue())
+        self.assertNotIn('example', out.getvalue())
+
+    def test_removed_companion_is_reported_not_deleted(self):
+        old = self.dest / 'caveman'
+        old.mkdir(parents=True)
+        (old / 'SKILL.md').write_text('---\nname: caveman\n---\nedited by the user')
+        receipt = {'version': 1, 'identity': {'kind': 'dependency', 'name': 'caveman'}, 'digest': '0' * 64}
+        (old / self.mod.RECEIPT).write_text(json.dumps(receipt))
+        before = {p.name: p.read_bytes() for p in old.iterdir()}
+        with patch.object(self.mod, 'SOURCE_ROOT', self.source), \
+                patch.object(self.mod, 'download', return_value=self.payload), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.mod.main(['--manifest', str(self.manifest), '--dest', str(self.dest), '--sync', '--apply'])
+        self.assertEqual({p.name: p.read_bytes() for p in old.iterdir()}, before)
+        self.assertIn('no longer required caveman', out.getvalue())
+
+    def test_release_lock_keeps_core_packages_intact(self):
         lock = self.mod.load_manifest(SCRIPT.parents[1] / 'dependencies.lock.json')
         profiles = {p['id']: p['profiles'] for p in lock['packages']}
-        self.assertEqual(profiles['caveman'], ['lean'])
         self.assertIn('core', profiles['superpowers'])
         impeccable = next(p for p in lock['packages'] if p['id'] == 'impeccable')['skills'][0]
         self.assertNotIn('scripts', impeccable.get('exclude', []))
@@ -548,6 +587,19 @@ class InstallerTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
             self.run_install('--sync', '--update')
         self.assertEqual(error.exception.code, 2)
+
+
+class ShippedFilesTests(unittest.TestCase):
+    def test_design_folder_is_not_installed(self):
+        # design/ holds maintainer specs and plans; no install route may ship it.
+        spec = importlib.util.spec_from_file_location('uwd_install_guard', SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertNotIn('design', module.WRAPPER_FILES)
+        for name in ('build-bundle.py', 'build-directory.py'):
+            text = (SCRIPT.parent / name).read_text(encoding='utf-8')
+            self.assertNotIn("'design'", text, name)
+            self.assertNotIn('"design"', text, name)
 
 
 if __name__ == '__main__':

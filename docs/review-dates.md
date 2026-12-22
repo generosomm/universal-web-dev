@@ -7,9 +7,11 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Vetted, not installed | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-10-27 (Hallmark rechecked 2026-10-31) |
 | Additional on-demand capabilities | [more skills](../references/more-skills.md#additional-on-demand-capabilities) | 2026-10-31 |
 | Watch list and not recommended | [more skills](../references/more-skills.md#watch-list) | 2026-10-27 |
-| Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31) |
+| Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31; shadcn and Sentry 2026-12-18) |
 | Web quality baseline and its sources | [web baseline](../references/web-baseline.md) | 2026-10-31 |
 | Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
 | Named tools' skills folders (`--host`) | [installer](../scripts/install.py) | 2026-12-11 (OpenAI Codex skills docs, skills.sh docs/agents.md) |
 | Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#two-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
 | `owasp-security` vetting: MIT, markdown only, no hooks or scripts in the skill folder, 507 stars, pinned `1ae29cb` | [CREDITS](../CREDITS.md) | 2026-12-10 |
+| New companions (accessibility, copywriting, information-architecture, database-schema-designer) | design/companion-review.md in the repository (not installed) | 2026-12-18 |
+| Former companions, now optional | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-12-18 |

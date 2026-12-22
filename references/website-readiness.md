@@ -77,7 +77,8 @@ Use the installed skills instead of improvising, each once at release and only w
 | Critical flow, console errors, screenshots in a real browser | `webapp-testing`, or the host's own browser tool |
 | Worst-case content: long names, empty lists, huge numbers, other scripts | `break-ui` |
 | Real-phone feel: viewport height, input zoom, notch, tap states | `mobile-native` |
-| Security of code that handles login, data, uploads, payments or AI | `owasp-security`, using the [security](security.md) release gate; `security-best-practices` when the developer explicitly asks for a security review |
+| Security of code that handles login, data, uploads, payments or AI | `owasp-security`, using the [security](security.md) release gate |
+| Works for everyone: keyboard, screen readers, contrast, zoom | `accessibility` against WCAG 2.2 AA |
 | Final evidence before calling it done | `verification-before-completion` |
 
 For a human second opinion, free tools such as Chrome's Lighthouse or Plerdy's SEO Analyzer and UX & Usability Testing extensions show SEO issues and predicted attention. Treat their scores and heatmaps as hints, not pass/fail gates, and run AI page-review tools only on pages that hold no private data.

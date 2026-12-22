@@ -9,7 +9,7 @@
   <text x="72" y="276" fill="#b5b5b0" font-size="21">A free skill that helps your AI coding tool</text>
   <rect x="72" y="300" width="70" height="36" rx="18" fill="#1d1d20"/><text x="107.0" y="324" fill="#f3f3f1" font-size="18" font-weight="600" text-anchor="middle">plan</text><rect x="150" y="300" width="78" height="36" rx="18" fill="#1d1d20"/><text x="189.0" y="324" fill="#f3f3f1" font-size="18" font-weight="600" text-anchor="middle">build</text><rect x="236" y="300" width="82" height="36" rx="18" fill="#1d1d20"/><text x="277.0" y="324" fill="#f3f3f1" font-size="18" font-weight="600" text-anchor="middle">check</text><rect x="326" y="300" width="116" height="36" rx="18" fill="#1d1d20"/><text x="384.0" y="324" fill="#f3f3f1" font-size="18" font-weight="600" text-anchor="middle">hand over</text>
   <text x="454" y="324" fill="#b5b5b0" font-size="21">your website.</text>
-  <text x="72" y="382" fill="#8f8f8a" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">Free  ·  MIT  ·  Claude Code  ·  Codex  ·  Gemini CLI  ·  34 skills, one install</text>
+  <text x="72" y="382" fill="#8f8f8a" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">Free  ·  MIT  ·  Claude Code  ·  Codex  ·  Gemini CLI  ·  35 skills, one install</text>
 
   <rect x="800" y="56" width="408" height="308" rx="16" fill="#141416"/>
   <text x="824" y="94" fill="#f3f3f1" font-size="20" font-weight="600">Same request, two checkouts</text>
