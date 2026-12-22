@@ -91,6 +91,8 @@ class BuildDirectoryTests(unittest.TestCase):
             text = path.read_text(encoding='utf-8')
             self.assertNotRegex(text, r'/plugin (marketplace|install)|INSTALL\.md|install\.py|skills CLI|npx skills|skills\.sh|launcher|'
                                       r'sharing\.md|impeccable-runtime|required companion|[Cc]ompanions are required', path)
+            # Words the directory's check refuses in any file.
+            self.assertNotRegex(text, r'(?i)\b(install|npm|npx|pnpm|yarn|pip|composer|sudo|curl|wget)\b|git checkout', path)
 
     def test_scanner_rewordings_apply_and_are_noted(self):
         directory.build(self.out, '1.0.0', install=self.fake_install)
