@@ -10,7 +10,7 @@
 
 **Spec:** `design/2026-12-18-blueprint-first-design.md` (same folder as this plan).
 
-**Repos:** skill = `C:\Users\gener\OneDrive\Desktop\universal-web-dev` (branch `blueprint-first` off `main` at 27b92c9); site = `C:\Users\gener\OneDrive\Desktop\universal-web-dev-site` (branch `blueprint-first` off `main` at 4d73b18). Leave the site's untracked `design-options/hero/` and `launch/` folders alone. Never open `.env.local`.
+**Repos:** skill = `universal-web-dev` (branch `blueprint-first` off `main` at 27b92c9); site = `universal-web-dev-site` (branch `blueprint-first` off `main` at 4d73b18). Leave the site's untracked `design-options/hero/` and `launch/` folders alone. Never open `.env.local`.
 
 ## Global Constraints
 
