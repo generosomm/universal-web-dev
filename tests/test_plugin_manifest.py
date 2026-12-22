@@ -107,7 +107,7 @@ class PluginManifestTests(unittest.TestCase):
         code = (ROOT / 'hooks' / 'frontend-gate.mjs').read_text(encoding='utf-8')
         # It may only read: no network, no other programs, no writing.
         self.assertEqual(sorted(set(re.findall(r"from '([^']+)'", code))), ['node:fs', 'node:path'])
-        self.assertRegex(code, r"import \{ existsSync, readFileSync, readdirSync \} from 'node:fs'")
+        self.assertRegex(code, r"import \{ existsSync, readFileSync, readdirSync, realpathSync \} from 'node:fs'")
         self.assertNotRegex(code, r'\bfetch\b|WebSocket|XMLHttp|\bimport\(|\brequire\(|\beval\b')
 
     def test_generated_files_are_current(self):

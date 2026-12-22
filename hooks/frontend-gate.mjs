@@ -2,16 +2,24 @@
 // Reads this conversation's own transcript and file names; writes nothing and sends nothing.
 // Any problem here lets the work continue. Turn it off with UWD_FRONTEND_CHECK=off, or by telling the
 // assistant "stop universal-web-dev".
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, relative, isAbsolute, resolve } from 'node:path';
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 
 const PAGE = /\.(html?|css|scss|jsx|tsx|vue|svelte|astro|blade\.php)$/i;
-const OPTION = /[\\/](design-options|previews?|options|prototypes?)[\\/]/i;
+const SITE_FILE = /\.(html?|css|scss|jsx|tsx|vue|svelte|astro|php)$/i;
+const TEST = /(^|\/)(__tests__|__mocks__|tests?|specs?|e2e|cypress)\/|\.(test|spec|stories|story|cy)\.\w+$/i;
+// Design previews: a folder at the top of the project, or design-options/ anywhere in it.
+const OPTION = /^(previews?|options|prototypes?)\/|(^|\/)design-options\//i;
 const DIRECTION = ['design-taste-frontend', 'frontend-design'];
-// Files that mark a project somebody already started, in any stack.
-const PROJECT = ['DESIGN.md', 'package.json', 'composer.json', 'manage.py', 'pyproject.toml', 'requirements.txt', 'Gemfile',
-  'mix.exs', 'go.mod', 'Cargo.toml', 'pom.xml', 'build.gradle', 'build.gradle.kts', 'wp-config.php'];
 const TEAM = ['ui-ux-pro-max', 'emil-design-eng', 'impeccable'];
+// Files that mark a project somebody already started, in any stack.
+const PROJECT = ['package.json', 'composer.json', 'manage.py', 'pyproject.toml', 'requirements.txt', 'Gemfile',
+  'mix.exs', 'go.mod', 'Cargo.toml', 'pom.xml', 'build.gradle', 'build.gradle.kts', 'wp-config.php'];
+// Commands that start a new project from a framework. "npm init playwright" and the like only add a tool.
+const SCAFFOLD = new RegExp(['\\b(?:npm|pnpm|yarn|bun)\\s+(?:create|init)\\s+(?!-|playwright|@?eslint|@?stylelint|@?storybook)\\S',
+  '\\b(?:npx|bunx|pnpm dlx|yarn dlx)\\s+(?:-\\S+\\s+)*(?:create-|nuxi\\S*\\s+init|sv\\s+create|@angular/cli\\S*\\s+new)',
+  '\\blaravel new\\b', '\\bcomposer create-project\\b', '\\bstartproject\\b', '\\brails new\\b', '\\bmix phx\\.new\\b',
+  '\\bng new\\b', '\\bnest new\\b'].join('|'));
 
 export function readCalls(text) {
   const calls = [];
@@ -43,70 +51,112 @@ export function readCalls(text) {
   return { calls, active, turn };
 }
 
-// What the person typed: not tool results, loaded skills or this check's own feedback.
+// What the person typed: not tool results, loaded skills, background notices or this check's own feedback.
 function userText(row, content) {
-  if (row.isMeta || row.isSidechain) return '';
-  if (typeof content === 'string') return content.trim();
-  if (!Array.isArray(content) || content.some((part) => part.type === 'tool_result')) return '';
-  const text = content.filter((part) => part.type === 'text').map((part) => part.text).join('\n').trim();
-  return /^(Base directory for this skill|Stop hook feedback)/.test(text) ? '' : text;
+  if (row.isMeta || row.isSidechain || (row.origin?.kind && row.origin.kind !== 'human')) return '';
+  let text = '';
+  if (typeof content === 'string') text = content.trim();
+  else if (Array.isArray(content) && !content.some((part) => part.type === 'tool_result')) {
+    text = content.filter((part) => part.type === 'text').map((part) => part.text).join('\n').trim();
+  }
+  return /^(Base directory for this skill|Stop hook feedback|\[SYSTEM NOTIFICATION|<(task-notification|system-reminder)\b)/.test(text) ? '' : text;
 }
 
-const isPage = (path) => PAGE.test(path ?? '') && !OPTION.test(path);
-const say = (names) => names.map((n) => `\`${n}\``).join(', ');
-
-// Looks from the page's folder up to the folder the session works in, never above it.
-function newSite(file, root) {
-  const dir = dirname(resolve(root, file));
-  const inside = (d) => { const r = relative(root, d); return !r.startsWith('..') && !isAbsolute(r); };
-  for (let d = dir; ; d = dirname(d)) {
-    if (PROJECT.some((name) => existsSync(join(d, name)))) return false;
-    if (!inside(dirname(d)) || dirname(d) === d) break;
+// The real location, also for a file that doesn't exist yet, so a linked folder matches its target.
+function real(path) {
+  const rest = [];
+  for (let p = resolve(path); ; p = dirname(p)) {
+    try { return join(realpathSync(p), ...rest); } catch { /* not created yet: try its folder */ }
+    if (dirname(p) === p) return resolve(path);
+    rest.unshift(basename(p));
   }
-  try { return !readdirSync(dir).some((n) => PAGE.test(n)); } catch { return true; }
+}
+
+// The file's path inside the project with forward slashes, or null when it is outside.
+function inProject(file, root) {
+  const path = relative(real(root), real(resolve(root, file)));
+  return !path || path === '..' || /^\.\.[\\/]/.test(path) || isAbsolute(path) ? null : path.replaceAll('\\', '/');
+}
+
+const isPage = (path) => Boolean(path) && PAGE.test(path) && !TEST.test(path);
+const say = (names) => names.map((n) => `\`${n}\``).join(', ');
+const ranCommand = (pattern, list) => list.some((c) => /^(Bash|PowerShell)$/.test(c.tool) && pattern.test(String(c.input.command ?? '')));
+
+function names(folder, kind) {
+  try {
+    return readdirSync(folder, { withFileTypes: true })
+      .filter((e) => (kind === 'folder' ? e.isDirectory() && !/^(\.|node_modules$|vendor$)/.test(e.name) : e.isFile())).map((e) => e.name);
+  } catch { return []; }
+}
+
+// True when nothing shows that this site, or its design, already exists.
+function newSite(path, root, calls) {
+  const folders = [];
+  for (let d = dirname(join(root, path)); ; d = dirname(d)) {
+    folders.push(d);
+    if (!inProject(d, root)) break;
+  }
+  if (folders.some((d) => existsSync(join(d, 'DESIGN.md')))) return false;
+  if (ranCommand(SCAFFOLD, calls)) return true;
+  if (folders.some((d) => PROJECT.some((name) => existsSync(join(d, name))))) return false;
+  const nearby = names(root, 'folder').filter((name) => !OPTION.test(`${name}/`)).map((name) => join(root, name));
+  return ![...folders, ...nearby].some((d) => names(d, 'file').some((name) => SITE_FILE.test(name)));
 }
 
 export function beforeWrite(file, { calls, active }, root = dirname(file)) {
-  if (!active || !PAGE.test(file)) return null;
+  const path = active ? inProject(file, root) : null;
+  if (!isPage(path)) return null;
   const opened = new Set(calls.map((c) => c.skill).filter(Boolean));
-  const direction = DIRECTION.some((s) => opened.has(s));
-  if (OPTION.test(file)) {
-    return direction ? null : `Open the direction skill first: ${say(DIRECTION)} (public page or app screen), then make the design options.`;
+  if (OPTION.test(path)) {
+    return DIRECTION.some((s) => opened.has(s)) ? null
+      : `Open the direction skill first: ${say(DIRECTION)} (public page or app screen), then make the design options.`;
   }
-  if (newSite(file, root)) {
-    return 'This is a new site with no DESIGN.md. If the developer already picked a design option, write DESIGN.md first (the pick, its tokens and the frontend checklist), then this page. If not, make 3 design options in design-options/, ask them to pick one or mix parts, and stop there. "Just build it" is not a pick.';
+  if (newSite(path, root, calls)) {
+    return 'This is a new site with no DESIGN.md. If the developer already picked a design option, write DESIGN.md first (the pick, its tokens and the frontend checklist), then this page. If not, make 3 design options in design-options/, ask them to pick one or mix parts, and stop there. "Just build it" is not a pick. Only if they said they won\'t be there to reply and the plan is approved, pick your recommended option, record why in DESIGN.md and build it.';
   }
   const missing = TEAM.filter((s) => !opened.has(s));
   if (missing.length) return `Open these with the Skill tool before writing the page: ${say(missing)}. If one can't be opened, try it once, then continue and say so in the report.`;
   return null;
 }
 
-export function beforeStop({ calls, active, turn = 0 }) {
+export function beforeStop({ calls, active, turn = 0 }, root = process.cwd()) {
   if (!active) return null;
-  const last = calls.map((c) => c.tool === 'Write' && isPage(c.input.file_path)).lastIndexOf(true);
-  if (last < turn) return null; // no page was written in this request
-  if (last < 0) return null;
+  const last = calls.map((c) => {
+    const path = c.tool === 'Write' ? inProject(String(c.input.file_path ?? ''), root) : null;
+    return isPage(path) && !OPTION.test(path);
+  }).lastIndexOf(true);
+  if (last < 0 || last < turn) return null; // no page was written in this request
   const after = calls.slice(last + 1);
-  const ran = (pattern, list = after) => list.some((c) => /^(Bash|PowerShell)$/.test(c.tool) && pattern.test(String(c.input.command ?? '')));
+  const opened = (name) => calls.some((c) => c.skill === name);
   const todo = [];
   // Once per conversation is enough: the rules it returns don't change from page to page.
-  if (calls.some((c) => c.skill === 'ui-ux-pro-max') && !ran(/ui-ux-pro-max.*search\.py/, calls)) todo.push("ui-ux-pro-max's scripts/search.py for the main thing on the page, such as its form");
-  if (calls.some((c) => c.skill === 'design-taste-frontend') && !ran(/inspect\.mjs/)) todo.push("Taste's inspect.mjs on each new page, fixing every FAIL");
-  if (calls.some((c) => c.skill === 'impeccable') && !ran(/impeccable(\.cmd)?["']?\s+detect/)) todo.push("impeccable's context, its polish reference, then detect on each new page");
+  if (opened('ui-ux-pro-max') && !ranCommand(/ui-ux-pro-max.*search\.py/, calls)) todo.push("ui-ux-pro-max's scripts/search.py for the main thing on the page, such as its form");
+  if (opened('design-taste-frontend') && !ranCommand(/inspect\.mjs/, after)) todo.push("Taste's inspect.mjs on each new page, fixing every FAIL");
+  if (opened('impeccable') && !ranCommand(/impeccable(\.cmd)?["']?\s+detect/, after)) todo.push("impeccable's context, its polish reference, then detect on each new page");
   if (!todo.length) return null;
-  return `Before you finish, these frontend checks haven't run since the last page was written: ${todo.join('; ')}. Run them, fix what they show inside the picked design, look at phone and desktop screenshots, and fill in the checklist in DESIGN.md. If one is refused or fails, say so in the report.`;
+  return `Before you finish, these frontend checks haven't run since the last page was written: ${todo.join('; ')}. Run them, fix what they show inside the picked design, look at phone and desktop screenshots, and fill in the checklist in DESIGN.md, or in your report when the project has no DESIGN.md. If one is refused or fails, say so in the report.`;
+}
+
+// The folder the session started in. It stays the same after cd; a worktree elsewhere uses its own folder.
+function projectRoot(cwd) {
+  const start = process.env.CLAUDE_PROJECT_DIR;
+  if (!start) return cwd || process.cwd();
+  return !cwd || real(cwd) === real(start) || inProject(cwd, start) ? start : cwd;
 }
 
 if (process.argv[1]?.endsWith('frontend-gate.mjs')) {
   try {
     if (/^(off|0|false)$/i.test(process.env.UWD_FRONTEND_CHECK ?? '')) process.exit(0);
     const input = JSON.parse(readFileSync(0, 'utf8'));
+    // A helper's skill calls are in its own transcript, so only the main conversation is checked.
+    if (input.agent_id) process.exit(0);
     const state = readCalls(readFileSync(input.transcript_path, 'utf8'));
+    const root = projectRoot(input.cwd);
     if (input.hook_event_name === 'PreToolUse') {
-      const reason = beforeWrite(String(input.tool_input?.file_path ?? ''), state, input.cwd || undefined);
+      const reason = beforeWrite(String(input.tool_input?.file_path ?? ''), state, root);
       if (reason) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }));
     } else if (input.hook_event_name === 'Stop' && !input.stop_hook_active) {
-      const reason = beforeStop(state);
+      const reason = beforeStop(state, root);
       if (reason) console.log(JSON.stringify({ decision: 'block', reason }));
     }
   } catch { /* let the work continue */ }

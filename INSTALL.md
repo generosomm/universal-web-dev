@@ -21,10 +21,10 @@ Every route installs every companion: they are required. The [bundle route](#bun
 
 The Claude Code plugin has one automatic script (a hook) of its own, `hooks/frontend-gate.mjs`. Written rules alone didn't make the AI open its frontend skills every time. It acts only in a conversation that uses universal-web-dev:
 
-- **Before a page or stylesheet is created:** on a new site it asks for 3 design options and your pick first. On any site it asks for the frontend skills to be opened.
+- **Before a page or stylesheet is created:** on a new site, including one just started from a framework in the same conversation, it asks for 3 design options and your pick first. On any site it asks for the frontend skills to be opened. Test files and files outside the project are left alone.
 - **Before the AI finishes a request that created a page:** it asks once for the design checks.
 
-It reads that conversation's transcript and looks at file names in your project. It writes nothing, sends nothing and starts no other program. A skill that isn't installed doesn't block the work, and if the script itself fails, the work continues. It needs Node.js; without it, the check doesn't run and Claude Code may show a hook error.
+It reads that conversation's transcript and looks at file names in your project. It writes nothing, sends nothing and starts no other program. Helper agents aren't checked, only the main conversation. A skill that isn't installed doesn't block the work, and if the script itself fails, the work continues. It needs Node.js; without it, the check doesn't run and Claude Code may show a hook error.
 
 To turn it off, set `UWD_FRONTEND_CHECK=off` in your environment, or say "stop universal-web-dev" in the conversation. The installer and bundle routes don't include it.
 

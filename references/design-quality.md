@@ -33,11 +33,11 @@ A second page of the same site skips the options: read DESIGN.md, reuse the shar
 - With a framework, each part is one component file (React, Vue, Svelte, Astro, Blade or whatever the project uses), and pages only put parts together. The header and footer live in one layout.
 - With plain HTML, CSS and JavaScript, use one stylesheet with one class for each part, and one shared script for what pages have in common, such as form checks, money and dates. Each page's own script holds only what is different. Header and footer markup has to be repeated there, so keep it identical, and suggest a framework or static site builder once the site passes about three pages.
 - Make a part shared the second time it is needed, not before. A part used once stays in its page.
-- List the shared parts and their states in DESIGN.md, so the next page and the next developer find them.
+- List the shared parts and their states in DESIGN.md when the project has one, so the next page and the next developer find them.
 
 ### Frontend checklist
 
-DESIGN.md starts with this table, one column for each page. Write the result, not only a tick. "Not run" needs the error or refusal that stopped it.
+DESIGN.md starts with this table, one column for each page. In an existing project without DESIGN.md, put it in the report instead of adding a file nobody asked for. Write the result, not only a tick. "Not run" needs the error or refusal that stopped it.
 
 ```markdown
 | Frontend check | Home | <next page> |
@@ -61,7 +61,7 @@ A new design direction is chosen from at least 3 rendered previews, during the [
 - Every option must be good enough to ship. Before showing it, check it: measured text and control contrast, a working phone layout, real content or clearly labelled placeholders, keyboard focus, and no generic AI-template look (centred hero over a gradient, three identical icon cards). Fix or replace a failing option; never show filler. If you would describe an option as generic, flat or weak, improve it before showing it.
 - With no browser available, write 3 options as tokens plus a short code sketch each, labelled "not yet viewed in a browser", and check what you can without one (contrast ratios from the token values). Render and check the picked one as soon as a browser is available.
 - Ask the developer to pick one or mix parts, as a choice ([questions](blueprint.md#questions)).
-- "The design is yours" tells you who leads the design, not to skip the options. Only when the developer says they can't answer and the plan is approved, pick your recommended option yourself, say which and why, and build it.
+- "The design is yours" tells you who leads the design, not to skip the options. Only when the developer says they won't be there to reply and the plan is approved, pick your recommended option yourself, say which and why, and build it.
 - After building the pick, run the direction skill's own scripts when they can run here (for `design-taste-frontend`: `lint.mjs` and `inspect.mjs`), look at the screenshots at phone and desktop widths, fix what they show, and run them again. Look for empty holes in photo grids, a photo used twice, and sections with more space than content.
 - When a checker dislikes something the developer picked (a colour, a typeface, the layout), keep the pick and mention the warning. Changing it is the developer's choice. Fix real faults, such as unreadable text, in the smallest way that keeps the picked look.
 - Text over a photo: measure its contrast against the brightest part of the photo behind the letters, at phone and desktop widths (4.5:1, or 3:1 for large text). If it falls short, darken the photo evenly, move the text to a calm part, or put it beside the photo. Automated checkers usually skip text over images, so a clean report doesn't prove it is readable.
