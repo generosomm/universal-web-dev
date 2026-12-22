@@ -19,6 +19,5 @@
     "client-projects",
     "launch-readiness",
     "workflow"
-  ],
-  "icon": ".claude-plugin/icon.png"
+  ]
 }
