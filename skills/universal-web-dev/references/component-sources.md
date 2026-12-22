@@ -1,6 +1,6 @@
 # Component sources
 
-Read this only when a task adds icons or a ready-made component. Reusing a maintained component saves code and tokens; these sources are optional and this skill does not install or pin them. Most are React with Tailwind and the shadcn CLI. Before adding one, confirm the project's stack matches, the chosen design direction wants the effect, and the license allows the use.
+Read this when a task adds icons, a ready-made component or a ready-made service, and when writing the blueprint's reuse plan. Reusing a maintained component saves code and tokens; these sources are optional and this skill does not install or pin them. Most are React with Tailwind and the shadcn CLI. Before adding one, confirm the project's stack matches, the chosen design direction wants the effect, and the license allows the use.
 
 ## Make it look like it belongs
 
@@ -42,3 +42,17 @@ Check the exact component/version license before copying. React Bits and Canvas 
 | [Tabler](https://tabler.io/icons), [Phosphor](https://phosphoricons.com) | MIT | Larger sets; Phosphor has several weights |
 
 FeralUI's claw-machine captcha (`playcaptcha`) runs in the browser and is not bot protection: keep server-side rate limits and spam defenses, and offer an accessible way through.
+
+## Ready-made services
+
+Prefer a maintained service to building the same thing from scratch, when it fits the stack, the budget and the data rules:
+
+- Sign-in: the stack's auth library or a provider (Supabase Auth, Clerk, Auth.js, Better Auth) instead of hand-written password storage.
+- Payments: the provider's own hosted checkout (Stripe Checkout, PayPal) instead of handling card numbers.
+- Forms and email: a form or email service (Resend, Postmark, Formspree, the host's form handling) with delivery checked for real.
+- Content the owner edits: a CMS (Sanity, Decap, WordPress) or the host's own editor, chosen by who updates the site.
+- Files and images: the host's or database's storage with upload limits and access rules from [security](security.md#uploads-a01-a05).
+
+## Reuse check
+
+List every reused part in the blueprint's reuse plan. Before adding one, check: the license allows the use; it is maintained (recent releases, open issues answered); it fits the chosen stack; its free tier and costs are stated without promising they stay free; and the install command comes from its own page. Record parts that failed the check and why.

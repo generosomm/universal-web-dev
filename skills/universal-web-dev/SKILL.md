@@ -1,90 +1,94 @@
 ---
 name: universal-web-dev
-description: Plans, builds, reviews and launches websites and web-based business systems (landing pages, portfolios, shops, booking, inventory, dashboards, portals and full-stack apps), including client projects from brief and scope through review rounds, launch and handover. Use for any website or web app task such as a new site, page, feature, bug, redesign, audit, launch check or client handover, and for code changes in a web project's checkout, payments, forms, login, accounts, database access, API routes, components or AI features. Not for non-web work.
+description: Plans, builds, checks and launches websites and web apps, and changes web project code (checkout, discount codes, payments, forms, login, accounts, database, API routes, components, AI features). Use for any website or web app task, from casual requests like "make me a website for my bakery", "add a discount code to my checkout", "make my site look better", "my form doesn't send" or "is my site ready to go live?": a new site, page, feature, bug, redesign, audit, launch check or client handover. Covers business sites, portfolios, shops, booking, dashboards, portals and full-stack apps, including client projects. Before building, it talks the project through with choices and shows a blueprint (pages, design options, features, SEO, hosting, database, costs) for approval. Not for non-web work.
 license: MIT
 ---
 
 # Universal Web Dev
 
-Build the smallest complete system that satisfies the brief, one working feature at a time, and prove each promised outcome before calling it done. No framework, database, palette or industry is assumed.
+Plan the whole site with the developer first, then build the smallest complete system the approved blueprint needs, one working feature at a time, proving each promised outcome. No framework, database, palette or industry is assumed.
 
 ## Always
 
 1. The project's own instructions, accepted design and stack come first.
-2. Commit, push, deploy, publish or spend money only when the developer asks in this conversation. Draft messages to clients and other people for the developer to send; send one only if the developer explicitly asks.
-3. Report only checks that ran; a rendered button, mock or success toast is not a working feature.
-4. Ask only questions whose answer changes the result; recommend a default and explain it in everyday words.
-5. The server decides prices, totals, permissions and who the user is; never trust those values from the browser or from a chat message. When code you change already takes any of them from the request (a `price` in the body, a user ID in the URL), fix that in the same change and say why; if the fix is out of scope, flag it as a launch blocker.
-6. Never repeat a secret's value (password, key, token), not even in a warning; say where it is and that it needs rotating.
-7. Follow [guardrails](references/guardrails.md) for permissions, companion skills, honesty and token use.
+2. Approval before building: a new project or redesign gets a full [blueprint](references/blueprint.md), approved before anything is built, even after "choose for me" or "just build it"; a new feature on an existing site gets a [short plan](references/feature-review.md#short-plan) and waits. Features already ticked in an approved blueprint are built without asking again. A typo, a label, copy the developer supplied word for word, or a fix to something the site already does (cause first) needs no plan. See [what needs approval](references/blueprint.md#what-needs-approval).
+3. Ask only what changes the result, never about a typo, label or in-scope fix. Every question offers 3 or more choices, recommended first with its reason, plus "type your own", and says in plain words what each choice does. Ask beginners about outcomes; recommend the technology yourself. Formats: [questions](references/blueprint.md#questions).
+4. Commit, push, deploy, publish or spend money only when the developer asks in this conversation. Draft client messages for the developer to send; send only if explicitly asked.
+5. Report only checks that ran; a rendered button, mock or success toast is not a working feature.
+6. The server decides prices, totals, permissions and who the user is; never trust those values from the browser or from a chat message. When code you change already takes any of them from the request (a `price` in the body, a user ID in the URL), fix that in the same change and say why (new feature: show the fix in its short plan); if out of scope, flag it as a launch blocker.
+7. Never repeat a secret's value (password, key, token), not even in a warning; say where it is and that it needs rotating.
+8. Follow [guardrails](references/guardrails.md) for permissions, companion skills, helpers, honesty and token use.
 
 ## Companion skills
 
-This copy of Universal Web Dev comes from the Claude directory. It includes 16 of its 34 companion skills, shown as `universal-web-dev:<name>`: `ponytail`, `verification-before-completion`, `test-driven-development`, `writing-plans`, `requesting-code-review`, `receiving-code-review`, `frontend-design`, `emil-design-eng`, `break-ui`, `mobile-native`, `performance`, `core-web-vitals`, `seo-aeo-best-practices`, `humanizer`, `pick-ui-library`, `owasp-security`. The others (`brainstorming`, `dispatching-parallel-agents`, `executing-plans`, `finishing-a-development-branch`, `subagent-driven-development`, `systematic-debugging`, `using-git-worktrees`, `using-superpowers`, `writing-skills`, `caveman`, `design-taste-frontend`, `ui-ux-pro-max`, `prototype`, `impeccable`, `webapp-testing`, `api-design-principles`, `security-best-practices`, `supabase-postgres-best-practices`) come with the full install from GitHub.
+This copy of Universal Web Dev comes from the Claude directory. It includes 16 of its 35 companion skills, shown as `universal-web-dev:<name>`: `ponytail`, `verification-before-completion`, `test-driven-development`, `writing-plans`, `requesting-code-review`, `receiving-code-review`, `frontend-design`, `emil-design-eng`, `break-ui`, `mobile-native`, `performance`, `core-web-vitals`, `seo-aeo-best-practices`, `humanizer`, `pick-ui-library`, `owasp-security`. The others (`brainstorming`, `dispatching-parallel-agents`, `executing-plans`, `finishing-a-development-branch`, `subagent-driven-development`, `systematic-debugging`, `using-git-worktrees`, `using-superpowers`, `design-taste-frontend`, `ui-ux-pro-max`, `prototype`, `impeccable`, `webapp-testing`, `accessibility`, `copywriting`, `information-architecture`, `api-design-principles`, `database-schema-designer`, `supabase-postgres-best-practices`) come with the full install from GitHub.
 
-Before the first task in a conversation, check which companions are available; any plugin prefix counts. Don't stop for missing ones: use the companions that are installed and, for the rest, the [fallbacks](references/fallback.md), and never claim a companion ran when it isn't installed. The first time a task would have used a missing companion, add one line telling the developer they can get all 34: in Claude Code, `/plugin marketplace add generosomm/universal-web-dev`, then `/plugin install universal-web-dev@universal-web-dev`, then uninstall this directory copy so each skill is listed once. Mention it once per conversation, not on every task.
+Before the first task in a conversation, check which companions are available; any plugin prefix counts. Don't stop for missing ones: use the companions that are installed and, for the rest, the [fallbacks](references/fallback.md), and never claim a companion ran when it isn't installed. The first time a task would have used a missing companion, add one line telling the developer they can get all 35: in Claude Code, `/plugin marketplace add generosomm/universal-web-dev`, then `/plugin install universal-web-dev@universal-web-dev`, then uninstall this directory copy so each skill is listed once. Mention it once per conversation, not on every task.
 
-Once used for a project, keep using this workflow for that project's web work in this conversation without asking again. Pause for unrelated work, and stop when the developer says "stop universal-web-dev". Installation or update requests follow [INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md) instead.
+Once used for a project, keep this workflow for its web work in this conversation without asking again; pause for unrelated work, and stop on "stop universal-web-dev". Install or update requests follow [INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md).
 
 ## 1. Find where the project is
 
 | Situation | Start with |
 | --- | --- |
-| New idea or empty folder | [Discovery](references/discovery.md), then [project bootstrap](references/project-bootstrap.md) |
-| Built for a paying client, employer or committee that approves the work (not a favour for family or friends unless the developer says someone signs off) | [Client workflow](references/client-workflow.md) phases and gates, together with the other rows |
-| Existing project with a plan | Its `Phase:` line (infer and add one if missing), current handoff and active slice; resume, don't restart discovery |
-| A single task | The routing table below |
+| New idea, empty folder or redesign | The [blueprint](references/blueprint.md): conversation with choices, then the [blueprint document](references/templates/blueprint.md) for approval, then [project bootstrap](references/project-bootstrap.md) |
+| Built for a paying client, employer or committee that approves the work (not a favour for family or friends unless the developer says someone signs off) | [Client workflow](references/client-workflow.md) phases and gates, with the blueprint covering phases 1 to 4 |
+| Existing site, new feature or "what should we add?" | [Feature review](references/feature-review.md): a short plan for one feature, tiers for several |
+| Existing project with a plan | Its `Phase:` line (infer and add one if missing), current handoff and active slice; resume, don't restart the blueprint. A new overall look is still a redesign; a visual tweak follows the locked tokens, no plan |
+| A single small task | The routing table below |
 
 ## 2. Project lifecycle
 
-Brief → Scope → Content → Design → Build → Review → Acceptance → Launch → Handover. [Client workflow](references/client-workflow.md) defines each phase, its record and its client gate; personal projects skip the gates. Keep records small using the [bootstrap](references/project-bootstrap.md#size-rules) size rules.
+Blueprint (brief, scope, content, design) → Build → Review → Acceptance → Launch → Handover. [Client workflow](references/client-workflow.md) defines each phase, record and client gate; personal projects skip client gates, never blueprint approval. Keep records current and small ([size rules](references/project-bootstrap.md#size-rules)).
 
 ## 3. Route each task to the fewest skills
 
-Rows compose for mixed requests: a marketing site with orders or email also needs the backend contracts and acceptance checks. "Do not load backend" applies only to purely presentational work.
+Rows compose for mixed requests; match the developer's everyday words, not skill names.
 
-| Task | Load | Do not load |
-| --- | --- | --- |
-| Typo, label or config fix, or copy the user supplied word for word | nothing extra | design or backend guidance |
-| Rewrite AI-sounding copy | `humanizer`, preserving supplied facts | design skills |
-| Bug or failing test | `systematic-debugging`; `webapp-testing` to reproduce a UI bug in a browser | design skills |
-| New feature in an existing project | `ponytail`; `test-driven-development` when behavior changes | a new design direction; reuse the accepted one |
-| New marketing page, landing page, portfolio with no accepted design yet | `design-taste-frontend` full run, then `impeccable` polish | `frontend-design`, backend references |
-| Change to an existing page, or a new page in a project with an accepted design | the project's accepted design; Taste house rules only if Taste set its direction | a new direction |
-| App screens, dashboard, admin, portal | `frontend-design` for direction; `ui-ux-pro-max` for focused lookups | `design-taste-frontend` |
-| Component states, gestures, motion | `emil-design-eng` | a full redesign |
-| Backend, database, auth, integrations | [full-stack contracts](references/full-stack.md) sections and [backend routing](references/backend-skills.md) | design skills |
-| Empty project | [discovery](references/discovery.md), then [bootstrap](references/project-bootstrap.md); `brainstorming` for deeper unresolved product choices; `writing-plans` for complex execution | another interview after an accepted plan; full sprint paperwork for a simple page |
-| Client brief, scope, feedback round, change request or handover | [client workflow](references/client-workflow.md) and its templates | a new design direction; code for requests not yet approved |
-| Execute/review/integrate a plan | `executing-plans`; `requesting-code-review` before merging and `receiving-code-review` for feedback; `using-git-worktrees` and `finishing-a-development-branch` only for those tasks; `dispatching-parallel-agents` and `subagent-driven-development` only when the developer authorizes agents | a new direction or automatic agent workflow |
-| Kickoff planning, or a release when the site is about to go live | [website readiness](references/website-readiness.md), `verification-before-completion`; for UI releases `break-ui` on the main screens and `mobile-native` | checks outside the release scope; release checks on a first draft |
-| Explicit whole-site check, audit, score, handoff or score comparison | [Launch Readiness Score](references/readiness-score.md); browser checks | code changes unless requested; unmeasured scores; scoring a single component/design comparison |
-| Slow pages, Core Web Vitals, page weight | `performance`, and `core-web-vitals` for LCP, INP or CLS | guesses without a measurement |
-| Search or AI-answer visibility: metadata, structured data, sitemaps | `seo-aeo-best-practices` | design skills |
-| Security review, auth, sessions, uploads, payments, secrets, AI features, or "is this safe to ship" | [security](references/security.md) sections for the site's risk level; `owasp-security` to review the code; add `security-best-practices` only when the developer explicitly asks for a security review or secure-by-default guidance in Python, JavaScript, TypeScript or Go | design skills |
-| A project skill or agent instructions for this site (for example, how the client updates content) | `writing-skills` | web build guidance |
-| Clicking through a flow, screenshots, console errors in a real browser | `webapp-testing` | the readiness score unless asked |
+| Everyday phrases | Task | Load | Do not load |
+| --- | --- | --- | --- |
+| "fix the typo" | Typo, label, config or supplied-copy fix | nothing extra | design or backend guidance |
+| "this sounds like AI" | Rewrite supplied copy | `humanizer`, preserving supplied facts | design skills |
+| "write my homepage text" | Page copy from scratch | `copywriting`, from the blueprint's content section | invented testimonials or numbers |
+| "my form doesn't send" | Bug or failing test | `systematic-debugging`; `webapp-testing` to reproduce a UI bug in a browser | design skills |
+| "add bookings" | New feature in an existing project | [short plan](references/feature-review.md#short-plan) first; then `ponytail`, and `test-driven-development` when behavior changes | a new design direction; reuse the accepted one |
+| "what pages do I need?" | Pages, navigation, page flow, URLs | `information-architecture`, written into the blueprint | a separate `.design/` record |
+| "make my site look better" (new overall look) | New marketing page, landing page or portfolio with no accepted design yet | [design previews](references/design-quality.md): `design-taste-frontend` full run, then `impeccable` polish; suggest `prototype` for a side-by-side picker (only the developer can start it) | `frontend-design`, backend references |
+| "add a page like the others", a small visual tweak | Change to an existing page, or a new page in a project with an accepted design | the project's accepted design and its locked tokens; Taste house rules only if Taste set its direction | a new direction |
+| "an admin dashboard" | App screens | `frontend-design` for direction; `ui-ux-pro-max` for focused lookups | `design-taste-frontend` |
+| "make it feel smooth" | Component states, gestures, motion | `emil-design-eng` | a full redesign |
+| "customers log in and order" | Backend, database, auth, integrations | [full-stack contracts](references/full-stack.md) sections and [backend routing](references/backend-skills.md); `database-schema-designer` for the data model | design skills |
+| "use a ready-made one" | Reusing components or services | [component sources](references/component-sources.md); suggest `pick-ui-library` for complex widgets (only the developer can start it) | an unvetted package |
+| "my client's feedback" | Client brief, scope, feedback round, change request or handover | [client workflow](references/client-workflow.md) and its templates | a new design direction; code for requests not yet approved |
+| "build the next part" | Carry out or review an approved plan (none yet: section 1 first) | `writing-plans` to sequence it, `executing-plans`; `requesting-code-review` before merging, `receiving-code-review` for feedback; `using-git-worktrees` and `finishing-a-development-branch` only for those tasks; `dispatching-parallel-agents` and `subagent-driven-development` only after a yes to helpers | a new direction |
+| "is it ready to go live?" (just before launch) | A release when the site is about to go live | [website readiness](references/website-readiness.md), `verification-before-completion`; for UI releases `break-ui` on the main screens and `mobile-native` | checks outside the release scope; release checks on a first draft |
+| "check my site" (full audit or score) | Explicit whole-site check, audit, score, handoff or score comparison | [Launch Readiness Score](references/readiness-score.md); browser checks | code changes unless requested; unmeasured scores |
+| "the site is slow" | Slow pages, Core Web Vitals, page weight | `performance`, and `core-web-vitals` for LCP, INP or CLS | guesses without a measurement |
+| "can everyone use it?" | Accessibility | `accessibility` against WCAG 2.2 AA | a contrast guess without a measurement |
+| "show up on Google" | Search or AI-answer visibility: metadata, structured data, sitemaps | `seo-aeo-best-practices` | design skills |
+| "is it safe?" | Security review, auth, sessions, uploads, payments, secrets, AI features | [security](references/security.md) sections for the site's risk level; `owasp-security` to review the code | design skills |
+| "click through it" | A flow, screenshots, console errors in a real browser | `webapp-testing` | the readiness score unless asked |
 
-When a provider-specific need appears, check [stack packs](references/stack-packs.md) once; for anything else uncovered, see [more skills](references/more-skills.md). Missing dependencies and sharing questions use [sharing](references/sharing.md).
+`brainstorming` lends interview technique only for unresolved product choices; the blueprint's question rules still apply. When a provider-specific need appears, check [stack packs](references/stack-packs.md) once; for anything else uncovered, see [more skills](references/more-skills.md). Missing dependencies and sharing questions use [sharing](references/sharing.md).
 
-**Design work.** One direction skill settles visual disagreements; new directions use [design quality](references/design-quality.md). Run `impeccable`'s launcher context once per project session before UI planning or editing, following [Impeccable runtime](references/impeccable-runtime.md), and after substantial visual work run it once: `polish`, or `audit` for a measured report; `critique` only when asked. A fallback does not count as a launcher run. Query `ui-ux-pro-max` narrowly from its installed folder. Suggest explicit-only `prototype` for requested alternatives and `pick-ui-library` for complex widgets. Consult [component sources](references/component-sources.md) before adding UI libraries.
+**Design work.** One direction skill settles visual disagreements; new directions follow [design quality](references/design-quality.md). Run `impeccable`'s launcher context once per project session before UI work, following [Impeccable runtime](references/impeccable-runtime.md), and after substantial visual work run `polish`, or `audit` for a measured report; `critique` only when asked. A fallback is not a launcher run.
 
 ## 4. Build loop
 
-Business systems need role, access and data contracts in the plan before their first slice. For each slice:
+Business systems need role, access and data contracts in the blueprint before their first slice. For each slice:
 
-1. Mark it active in the ledger and list its acceptance checks, including denied, invalid and failure cases and the [security](references/security.md) defaults for the project's risk level.
-2. Build it through every layer it needs (UI, API, data), reusing existing patterns. Static sites get no invented backend; business systems get server-side validation and authorization.
+1. Mark it active in the ledger and list its acceptance checks: denied, invalid and failure cases and the [security](references/security.md) defaults for its risk level.
+2. Build it through every layer it needs (UI, API, data), reusing existing patterns and the reuse plan. Static sites get no invented backend; business systems get server-side validation, authorization and the planned logging.
 3. Add a service, abstraction or dependency only for a concrete need.
-4. Test it, run the real user flow in a browser where possible, and rerun existing layout and regression checks after adding or moving UI.
-5. Record evidence with [feature completion](references/feature-completion.md), then replace the current handoff with the next action.
+4. Test it, run the real user flow in a browser where possible, and rerun layout and regression checks after moving UI.
+5. Record evidence with [feature completion](references/feature-completion.md), update the status records, then replace the current handoff with the next action.
 
 ## 5. Work with the developer
 
-- Apply requested global rules consistently. Keep a requested local exception local; for a demonstrated shared defect, fix affected instances within scope and explain material exceptions.
-- Explain a material usability tradeoff and recommend a better option. Respect an explicit choice or delegated judgment; don't ask for approval of reversible decisions.
-- When the developer wants visual alternatives, show two or three rendered options before implementing the pick. When they delegate design, select and explain one direction, then proceed.
+- Apply requested global rules consistently; keep a requested local exception local.
+- During building, don't re-ask about choices already approved in the blueprint. Explain a material usability tradeoff that appears later and offer choices.
+- A delegated choice is your recommendation, still shown in the blueprint for approval.
 
 ## 6. Verify and report
 
-Use [current web baseline](references/web-baseline.md) for new builds and releases, only its affected sections for edits. A release also passes the [security release gate](references/security.md#release-gate). Viewport emulation is not device testing; before calling a phone layout done, run the [phone checks](references/website-readiness.md#phones). Report what changed, the evidence, and what is still unverified, briefly and in the developer's language.
+Use the [web baseline](references/web-baseline.md) for new builds and releases, its affected sections for edits. A release also passes the [security release gate](references/security.md#release-gate). Viewport emulation is not device testing; run the [phone checks](references/website-readiness.md#phones) before calling a phone layout done. Report what changed, the evidence and what is unverified, briefly, in the developer's language.
