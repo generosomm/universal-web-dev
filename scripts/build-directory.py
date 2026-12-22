@@ -4,7 +4,7 @@
 The Claude directory accepts plugins from unverified organizations only when they hold
 Markdown, text, JSON and images, about 500 KiB of non-image files in all. So this version
 carries the skill's Markdown and the script-free companions that fit; the skill uses its
-fallbacks for the rest instead of stopping, and points to the full GitHub install once.
+fallbacks for the rest instead of stopping, and links to the website for the full version once.
 
 Companions are installed by install.py (same pins, licenses and notices as every other
 route). Downloads pinned sources; never runs upstream code.
@@ -27,6 +27,8 @@ _spec.loader.exec_module(installer)
 NAME = 'universal-web-dev'
 REPO = 'https://github.com/generosomm/universal-web-dev'
 BLOB = REPO + '/blob/main/'
+SITE = 'https://uwd.generosomm.dev'
+SKILLS_CLI = ', with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3)'
 # Script-free companions, in routing priority. Companions that ship scripts (brainstorming,
 # executing-plans, systematic-debugging, webapp-testing...) or are too large for the limit
 # (impeccable, design-taste-frontend, ui-ux-pro-max, security-best-practices) are left out, and so is the
@@ -38,24 +40,55 @@ INCLUDED = [
     'humanizer', 'pick-ui-library', 'owasp-security',
 ]
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
+# Pages about installing things this copy doesn't have.
+OWN_DROPPED = {'references/sharing.md', 'references/impeccable-runtime.md'}
 DROPPED = {'agents/openai.yaml'}  # Codex display metadata; not used by Claude
 IMAGES = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
-# Wording the directory's scanner misreads, changed only in this build. Each change must apply,
+# Wording the directory's checks refuse or misread, changed only in this build. Each change must apply,
 # so an upstream edit fails the build instead of slipping through. Companion changes are noted
 # in that companion's UPSTREAM-NOTICE.txt.
 PATCHES = {
-    # Directory policy 2F: a plugin must not send Claude to outside instructions. Installing is the developer's step.
+    # The directory refuses a plugin that has Claude or the user install another plugin, skill or program, or fetch
+    # instructions (policy 2F, "needs a person's approval"). This copy names and links things; it never installs them.
     ('universal-web-dev', 'SKILL.md'): [
         ("Install or update requests follow [INSTALL.md](" + BLOB + "INSTALL.md).",
-         "For install or update requests, give the developer the link to the [install guide](" + BLOB + "INSTALL.md)."),
+         "Questions about the full version: give the developer the link " + SITE + "."),
+        (" Missing dependencies and sharing questions use [sharing](" + BLOB + "references/sharing.md).", ""),
+        ("Run `impeccable`'s launcher context once per project session before UI work, following [Impeccable runtime]("
+         + BLOB + "references/impeccable-runtime.md), and after substantial visual work run `polish`",
+         "If the developer already has `impeccable`, use it before UI work as its own SKILL.md describes, and after "
+         "substantial visual work run `polish`"),
+        ("A fallback is not a launcher run.", "A fallback is not an `impeccable` run."),
     ],
     ('universal-web-dev', 'references/guardrails.md'): [
         ("Install or update skills only through [INSTALL.md](" + BLOB + "INSTALL.md) or with the developer's approval.",
-         "Install or update skills only with the developer's approval."),
+         "Never install or update skills or plugins; that is the developer's own step."),
+        ("- Companions are required. If any are missing, stop and give the install route before working; use a "
+         "[fallback](fallback.md) only after the developer says to continue without them, and never claim the companion ran.",
+         "- When a companion isn't available, use its [fallback](fallback.md) and never claim the companion ran."),
+        ("offer a relevant missing pack. Install only with approval.",
+         "name a relevant pack with its link. Adding it is the developer's own step."),
+        ("- The plugin route ships the helper definitions; a skills-folder install has none, so use the host's own helper tool if it has one.",
+         "- This copy has no helper definitions, so use the host's own helper tool if it has one."),
     ],
-    ('universal-web-dev', 'references/sharing.md'): [
-        ("For an AI given the repository link, start with [INSTALL.md](" + BLOB + "INSTALL.md).",
-         "The developer's install guide is [INSTALL.md](" + BLOB + "INSTALL.md)."),
+    ('universal-web-dev', 'references/fallback.md'): [
+        ("The companion skills are required ([INSTALL.md](" + BLOB + "INSTALL.md)). Use these sections only after the "
+         "developer has seen which companions are missing and said to continue without them.",
+         "Use these sections for companions that aren't available."),
+        (" Once the developer has chosen to continue without companions, don't raise their absence again for each task.",
+         " Don't raise missing companions again for each task."),
+    ],
+    ('universal-web-dev', 'references/backend-skills.md'): [
+        ("`api-design-principles`, installed from wshobson/agents.", "`api-design-principles` (from wshobson/agents), when available."),
+        (", installed only with approval. |", "; adding it is the developer's own step. |"),
+        (" (a required companion)", " (in the full version)"),
+        ("## Sources and installation provenance", "## Sources"),
+        (" Installation downloads source only, without executing upstream scripts.", ""),
+    ],
+    ('universal-web-dev', 'references/website-readiness.md'): [
+        ("Require launcher setup per [runtime setup](" + BLOB + "references/impeccable-runtime.md); if unavailable, report "
+         "incomplete runtime coverage and distinguish manual checks",
+         "If it isn't available, say so and label the checks done by hand"),
     ],
     # A shell command that names SKILL.md makes the scanner treat every skill's SKILL.md as a program.
     # The word-count script it runs is not in this build anyway.
@@ -63,15 +96,27 @@ PATCHES = {
         ("- Run `python <folder containing this skill's SKILL.md>/scripts/check-docs.py <project-dir>` before a handoff "
          "(the skill folder, or the plugin folder for a plugin install) to list records over their limit. "
          "It only reads Markdown and counts words.",
-         "- Before a handoff, check each record against the size rules above. (The full install from GitHub adds a "
+         "- Before a handoff, check each record against the size rules above. (The full version adds a "
          "script that lists records over their limit.)"),
     ],
-    ('universal-web-dev', 'references/stack-packs.md'): [  # install commands read as download-and-run
-        ("The general skills CLI is `npx skills add <owner/repo> --skill <name>`; show the exact command first",
-         "Use the install command from the vendor's README or https://skills.sh; show the exact command first"),
-        # The directory refuses text that leads to a tool server (MCP) this plugin doesn't declare.
+    ('universal-web-dev', 'references/stack-packs.md'): [
+        ("does not pin or install them; it recognizes the stack and offers the right pack, so the expert loads only in "
+         "projects that use it. Re-check the source before installing.",
+         "does not install them; it recognizes the stack and names the right pack. Adding one is the developer's own step."),
+        ("## How to offer a pack", "## How to suggest a pack"),
+        ("Skip a pack that is already installed.", "Skip a pack the developer already has."),
+        ("3. Install only after approval, into their skills folder, using the vendor's README. The general skills CLI is "
+         "`npx skills add <owner/repo> --skill <name>`; show the exact command first and leave out `-y`, which installs "
+         "globally without confirmation.",
+         "3. Give the developer the link and carry on without the pack. Never add it or run a command for it."),
+        ("4. Route that stack's work to the pack from then on.", "4. If the developer adds it, route that stack's work to it from then on."),
+        ("18 sibling skills; install the set together |", "18 sibling skills; they work as a set |"),
         ("Ships with Laravel Boost, a Composer dev package that also adds an MCP server |",
-         "Read the skill in the source; the package it ships with adds more than this skill needs |"),
+         "The package it ships with adds more than this skill needs |"),
+        ("is already installed |", "is included in this copy |"),
+        ("Already available as this skill's `postgres` profile |", "Included in the full version |"),
+        ("Use with the `postgres` profile's Supabase Postgres guidance for SQL itself |", "Use with Supabase's Postgres guidance for SQL itself |"),
+        ("Link only: read in the source, don't copy or redistribute |", "Link only: don't copy or redistribute |"),
     ],
     ('performance', 'SKILL.md'): [
         ("With Chrome DevTools MCP, use `performance_start_trace`",
@@ -91,15 +136,39 @@ PATCHES = {
     ],
     ('universal-web-dev', 'references/component-sources.md'): [
         ("`npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds", "added with the shadcn CLI, as its site shows; adds"),
+        ("- Use the install command from the component's own page or README, copied exactly;",
+         "- Add a component only with the developer's approval, using the command on its own page, copied exactly;"),
+        ("Playful physics. npm: `pullcord`, `playcaptcha`, `feral-blob`, `feral-fur` (not `fur`, another author's package). "
+         "Copy `src`: `stamp`, `liquid-glass-tip`.",
+         "Playful physics pieces, such as `pullcord`, `feral-blob` and `stamp`."),
     ],
     ('universal-web-dev', 'references/more-skills.md'): [
-        ("runs an npm package through `npx`.", "runs an npm package."),
+        ("Recommend an entry with its license and what it runs; install it only with the developer's approval, using the "
+         "source's own instructions, into their skills folder. Re-check the source before installing.",
+         "Name an entry with its license, link and what it runs, then carry on without it. Adding one is the developer's "
+         "own step: never add it or run a command for it."),
+        ("and not pinned. Install from the source with its own instructions, only with the developer's approval:", "and not pinned:"),
+        ("| Need | Skill | License | Install |", "| Need | Skill | License | Name |"),
+        ("From `JuliusBrussee/caveman`, skill `caveman`" + SKILLS_CLI, "`caveman`"),
+        ("From `openai/skills`, skill `security-best-practices`" + SKILLS_CLI, "`security-best-practices`"),
+        ("From `obra/superpowers`, skill `writing-skills`" + SKILLS_CLI, "`writing-skills`"),
+        ("| Need | Skill | License | Before installing |", "| Need | Skill | License | Good to know |"),
+        ("| Finding another skill | [find-skills](https://github.com/vercel-labs/skills) | MIT | Its commands install "
+         "globally with `-y` (no confirmation): show the command and get approval first |\n", ""),
+        ("Review current source/license and runtime before installing or executing; browsing a reference needs no installation. ", ""),
         ("| A separate design workspace with CLI/MCP integration |", "| A separate design workspace |"),
-        ("[MCP Market](https://mcpmarket.com), ", ""),
+        ("Separate runtime/configuration and an installer that executes downloaded shell code; explicit setup choice, "
+         "never a silent dependency |", "It has its own separate setup |"),
+        ("Read its measurement skill; browser", "Browser"),
+        (" Impeccable includes its full pinned launcher; follow [runtime setup](" + BLOB + "references/impeccable-runtime.md) "
+         "for UI work. Installing the launcher does not prove hooks, live edits, catalog access or agent integrations ran.", ""),
+        ("runs an npm package through `npx`.", "runs an npm package."),
+        ("\n\nBrowsing directories, not vetted: [skills.sh](https://www.skills.sh), [MCP Market](https://mcpmarket.com), "
+         "[Hermes Atlas](https://hermesatlas.com/lists/top-skills).", ""),
     ],
 }
 # 500 KiB together is the limit we worked to in December 2026; the directory's public docs don't state it,
-# so the portal's own validation is the real test. Version 1.1.0 is 493 KiB.
+# so the portal's own validation is the real test. Version 1.1.0 is 491 KiB.
 MAX_TEXT_TOTAL = 495 * 1024
 MAX_FILE = 256 * 1024
 MAX_FILES = 512
@@ -115,11 +184,11 @@ def gate(included, missing, total):
     absent = ', '.join('`{}`'.format(n) for n in missing)
     return '''## Companion skills
 
-This copy of Universal Web Dev comes from the Claude directory. It includes {count} of its {total} companion skills, shown as `universal-web-dev:<name>`: {listed}. The others ({absent}) come with the full install from GitHub.
+This copy of Universal Web Dev comes from the Claude directory. It includes {count} of its {total} companion skills, shown as `universal-web-dev:<name>`: {listed}. The others ({absent}) come with the full version.
 
-Before the first task in a conversation, check which companions are available; any plugin prefix counts. Don't stop for missing ones: use the companions that are installed and, for the rest, the [fallbacks](references/fallback.md), and never claim a companion ran when it isn't installed. The first time a task would have used a missing companion, add one line telling the developer they can get all {total}: in Claude Code, `/plugin marketplace add generosomm/universal-web-dev`, then `/plugin install universal-web-dev@universal-web-dev`, then uninstall this directory copy so each skill is listed once. Mention it once per conversation, not on every task.
+Before the first task in a conversation, check which companions are available; any plugin prefix counts. Don't stop for missing ones: use the companions that are installed and, for the rest, the [fallbacks](references/fallback.md), and never claim a companion ran when it isn't installed. The first time a task would have used a missing companion, add one line telling the developer that the full version has all {total} and is described at {site}. Mention it once per conversation, not on every task.
 
-'''.format(count=len(included), total=total, listed=listed, absent=absent)
+'''.format(count=len(included), total=total, listed=listed, absent=absent, site=SITE)
 
 
 def directory_skill_md(text, included, missing, total):
@@ -155,12 +224,7 @@ def readme(version, included, total):
 
 Universal Web Dev is a free skill for building websites and web apps with Claude: it plans first, builds one tested feature at a time, keeps prices and permissions on the server, and ends with a Launch Readiness Score that shows its evidence.
 
-This version includes {count} of the skill's {total} companion skills: {names}. For the rest, the skill uses built-in fallbacks and tells you once how to get the full kit:
-
-```
-/plugin marketplace add generosomm/universal-web-dev
-/plugin install universal-web-dev@universal-web-dev
-```
+This version includes {count} of the skill's {total} companion skills: {names}. For the rest, the skill uses built-in fallbacks. The full version is described at https://uwd.generosomm.dev.
 
 ## Try it
 
@@ -175,7 +239,7 @@ Only Markdown skill files and license texts. It runs no scripts, starts no serve
 ## Learn more
 
 - Website, demos and published test results: https://uwd.generosomm.dev
-- Source and full install: {repo}
+- Source: {repo}
 - Companion skills keep their own licenses and authors: see `UPSTREAM-NOTICE.txt` and `upstream-licenses/` in each skill folder, and {repo}/blob/main/CREDITS.md
 
 Universal Web Dev is MIT licensed ([LICENSE](LICENSE)).
@@ -257,7 +321,8 @@ def build(out, version, install=None):
                 shutil.copyfile(f, skills / name / rel)
 
     own = skills / NAME
-    sources = [ROOT / 'SKILL.md'] + sorted((ROOT / 'references').rglob('*.md'))
+    sources = [ROOT / 'SKILL.md'] + sorted(p for p in (ROOT / 'references').rglob('*.md')
+                                           if p.relative_to(ROOT).as_posix() not in OWN_DROPPED)
     for src in sources:
         target = own / src.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -276,8 +341,7 @@ def build(out, version, install=None):
         'displayName': claude['displayName'],
         'version': version,
         'description': ('Plans, builds, reviews and launches websites and web apps, including client projects '
-                        'from brief to handover. Includes {} of its {} companion skills; the full kit installs '
-                        'from GitHub.').format(len(INCLUDED), len(names)),
+                        'from brief to handover. Includes {} of its {} companion skills.').format(len(INCLUDED), len(names)),
         'author': claude['author'],
         'homepage': claude['homepage'],
         'repository': claude['repository'],
