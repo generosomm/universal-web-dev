@@ -4,8 +4,8 @@
 Usage: python scripts/check-consistency.py
 
 Fails (exit 1) with one "OUT OF SYNC:" line per problem when:
-- a companion count in README.md, INSTALL.md, the plugin manifests or the bundle and marketplace
-  scripts differs from the lock;
+- a companion count in README.md, its banners, INSTALL.md, the plugin manifests or the bundle and
+  marketplace scripts differs from the lock;
 - README's numbered skill tables don't list exactly the lock's skills;
 - CREDITS.md's package table doesn't list exactly the lock's packages.
 Former companions may still be named in references/more-skills.md and release notes.
@@ -17,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTED = ['README.md', 'INSTALL.md', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json',
-           'scripts/build-bundle.py', 'scripts/build-marketplace.py']
+           'scripts/build-bundle.py', 'scripts/build-marketplace.py',
+           '.github/assets/banner-dark.svg', '.github/assets/banner-light.svg']
 # A companion count: a two-digit number before "pinned", "companion(s)" or "skills", with at most one word between
 # ("34 web skills"). "skill descriptions" is not a companion count, so docs say that count in words.
 COUNT = re.compile(r'\b([2-9]\d)(?: |%20|-)(?:[a-z]+ )?(?:pinned|required companion|companion|skills\b)')

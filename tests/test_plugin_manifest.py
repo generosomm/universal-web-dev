@@ -1,7 +1,9 @@
+import importlib.util
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -58,10 +60,32 @@ class PluginManifestTests(unittest.TestCase):
         self.assertEqual(sorted(found), sorted(expected))
         self.assertEqual(self.own['dependencies'], [e['name'] for e in self.companions])
 
-    def test_dependencies_stay_off_plugin_json(self):
-        # Declared on the marketplace entry, so loading the folder directly
-        # (--plugin-dir, plugin eval) works without the companions installed.
-        self.assertNotIn('dependencies', self.plugin)
+    def test_plugin_json_lists_every_dependency(self):
+        # `claude plugin update` installs newly added companions only from plugin.json.
+        self.assertEqual(self.plugin['dependencies'], self.own['dependencies'])
+
+    def test_removed_companions_are_retired_in_the_marketplace(self):
+        # Without this, people who had them see "not found in marketplace" after updating.
+        listed = {p['name'] for p in self.market['plugins']}
+        for name in ('caveman', 'security-best-practices', 'writing-skills'):
+            self.assertIn(name, self.market['renames'])
+            self.assertIsNone(self.market['renames'][name])
+            self.assertNotIn(name, listed)
+
+    def test_evals_run_on_a_copy_without_dependencies(self):
+        spec = importlib.util.spec_from_file_location('run_evals', ROOT / 'scripts' / 'run-evals.py')
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = runner.copy_without_dependencies(Path(tmp) / 'copy')
+            plugin = json.loads((copy / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
+            expected = {k: v for k, v in self.plugin.items() if k != 'dependencies'}
+            self.assertEqual(plugin, expected)
+            self.assertEqual((copy / 'SKILL.md').read_bytes(), (ROOT / 'SKILL.md').read_bytes())
+            self.assertTrue((copy / 'evals' / 'blueprint-waits' / 'prompt.md').is_file())
+            self.assertFalse((copy / 'evals' / 'results').exists())
+        self.assertEqual(runner.command('claude', 'x', ['--output-dir', 'y']), ['claude', 'plugin', 'eval', 'x', '--output-dir', 'y'])
+        self.assertIn('--output-dir', runner.command('claude', 'x', ['--runs', '1']))
 
     def test_no_hooks_or_servers_anywhere(self):
         for entry in [self.plugin] + self.market['plugins']:

@@ -44,7 +44,7 @@ A new feature on an existing site gets a short plan before any code. Put open qu
 - What it needs behind the scenes (data, email, login, payment, admin, services, cost).
 - Which pages and files it touches, and what stays the same.
 - Any security problem found in the existing code it touches, with its fix. When the developer supplied code or asked to see the change, show the proposed change itself, including the corrected security-critical part (for example, the server looking up the real price instead of trusting the browser's), so the problem is visible before approval.
-- For AI features, payments and anything that costs money per use: the limits (per-user rate, spend or token cap, data scope).
+- For AI features, payments and anything that costs money per use: where the provider's API key lives (on the server only, never in browser code) and the limits (per-user rate, spend or token cap, data scope).
 - How it will be tested, including the denied, invalid and failure cases.
 
 Then ask the approval question with choices ([questions](blueprint.md#questions)). A feature that turns out to need new data, payments, logins or a new role is planned the same way, never folded quietly into a small task.

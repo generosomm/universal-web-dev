@@ -264,7 +264,7 @@ A few more things you might say, and what they lead to:
 
 For a new project, it writes a blueprint with you and waits for your approval before code, then builds one working feature at a time. A sprint is one small, finished piece of a larger site, such as "visitors can book a room".
 
-For a small site this means one compact plan, not a folder of sprint paperwork. For larger systems it uses the expanded records below. If you ask to brainstorm first, it reviews the plan with you before coding. If you say "choose sensible defaults and proceed", it records its choices and continues without asking you to approve them again.
+For a small site this means one compact plan, not a folder of sprint paperwork. For larger systems it uses the expanded records below. If you say "choose sensible defaults and proceed", it fills in its recommendations, shows you the whole plan and waits for your approval before coding. Once you approve, it doesn't ask again about choices the plan settled.
 
 Some habits it follows while working with you:
 
@@ -296,7 +296,7 @@ tests/
 
 Existing projects keep their own structure. See [project bootstrap](references/project-bootstrap.md).
 
-Planning files have size limits so they stay readable: 400 words for each brief and sprint record, and 150 for the current handoff, which is rewritten rather than added to. To list the files over their limit, run this from your project folder:
+Planning files have size limits so they stay readable: 1,000 words for a `PLAN.md` that holds the whole blueprint, 400 for each other brief and sprint record, and 150 for the current handoff, which is rewritten rather than added to. To list the files over their limit, run this from your project folder:
 
 ```sh
 python <universal-web-dev folder>/scripts/check-docs.py .
@@ -315,7 +315,7 @@ When someone else approves the work, tell your assistant so ("this is for a clie
 | 1. Brief | A filled [client brief](references/templates/client-brief.md), with unknowns marked and questions for you to send | |
 | 2. Scope | What's in the first launch, what waits, and the accounts and running costs | Approve the scope |
 | 3. Content | Who sends which text, photos and logins, and by when | |
-| 4. Design | One finished screen on phone and desktop, or two or three options to pick from | Approve the direction |
+| 4. Design | At least three design options to pick from, on phone and desktop | Approve the direction |
 | 5. Build | One working feature at a time, on a preview link | |
 | 6. Review rounds | Client feedback sorted into bugs, small adjustments and new requests | Approve each [change request](references/templates/change-request.md) |
 | 7. Acceptance | A Launch Readiness check, and the client tries the main flows | Sign off |
@@ -422,7 +422,7 @@ Profile: `core`.
 
 Also recommended, but not installed or pinned: components and icons from FeralUI, Motion Primitives, Magic UI, Cult UI, Animata, React Bits, Animate UI, Sonner, Lucide, lucide-animated, itshover, Tabler and Phosphor. Your AI adds them only when a project wants them, restyled to match the site's design. See [component sources](references/component-sources.md) for the rules and [credits](CREDITS.md#referenced-not-installed) for authors and licenses.
 
-Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0; with the installer (skills-folder) route, copies you already have stay installed and are reported as "no longer required"; with the Claude Code plugin, check `/plugin` after updating to see what it kept. Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
+Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0; with the installer (skills-folder) route, copies you already have stay installed and are reported as "no longer required"; with the Claude Code plugin, updating switches them off, and [INSTALL.md](INSTALL.md) has the commands to remove them. Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
 
 <br>
 
@@ -573,7 +573,7 @@ This is a community preview. The installer, the checker and a static reference s
 Behaviour tests live in [evals/](https://github.com/generosomm/universal-web-dev/tree/main/evals): 18 cases, from client feedback and a typo fix to security traps such as a checkout that trusts the browser's price, each run with and without the skill. The latest run, for version 1.1.0 (Haiku, 3 runs each, 22 December 2026), scored 84% with the skill and 53% without: better on 9 of the 16 website jobs, the same on 5 and worse on 2. Four of the nine check the skill's own rules, such as waiting for approval, which plain Claude can't know. The clearest gain: on a discount-code change, the skill moved the price check to the server in 3 of 3 runs, plain Claude in none. It did worse on an AI order assistant and on building a feature that was already approved (1 of 3 each, plain Claude 3 of 3). Asked for a website without naming the skill, it loaded by itself in 5 of 6 runs on Haiku and 6 of 6 on Sonnet; asked for a discount code, in 0 of 6 on Haiku and 6 of 6 on Sonnet, so mention it by name with smaller models. Full results are in the [release checklist](docs/release-checklist.md). Run them with Claude Code signed in; they use your plan's usage or API credit:
 
 ```sh
-claude plugin eval . --model haiku --runs 1 --max-cost-usd 5
+python scripts/run-evals.py --model haiku --runs 1 --max-cost-usd 5
 ```
 
 The runs use your own Claude Code setup. If you also have the skill installed in your skills folder, check one baseline (W/OUT) trace in the report: if it lists `universal-web-dev`, the comparison is against that installed copy, not against no skill.

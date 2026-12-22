@@ -94,7 +94,8 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 
 | Record | Limit |
 | --- | --- |
-| Each root brief (PROJECT, PRODUCT, DESIGN, or the single PLAN.md) | 400 words |
+| A single PLAN.md that holds the whole blueprint | 1,000 words |
+| Each other root brief (PROJECT, PRODUCT, DESIGN) | 400 words |
 | Each sprint record | 400 words |
 | Ledger "Current handoff" section | 150 words, rewritten at each handoff, never appended |
 | docs/testing.md | 400 words; move long result tables to the sprint records that own them |

@@ -9,11 +9,12 @@ import json
 import re
 from pathlib import Path
 
+PLAN_LIMIT = 1000  # one file for the whole blueprint; the empty template is already about 300 words
 BRIEF_LIMIT = 400
 SPRINT_LIMIT = 400
 TESTING_LIMIT = 400
 HANDOFF_LIMIT = 150
-BRIEFS = ('PLAN.md', 'PROJECT.md', 'PRODUCT.md', 'DESIGN.md')
+BRIEFS = ('PROJECT.md', 'PRODUCT.md', 'DESIGN.md')
 LEDGERS = ('docs/sprint-plan.md', 'PLAN.md')
 TABLE_RULE = re.compile(r'^\s*\|?[\s:|-]+\|?\s*$')
 HEADING = re.compile(r'^(#{1,6})\s+(.*)$')
@@ -51,7 +52,7 @@ def read(path):
 
 def check(project):
     project = Path(project)
-    targets = [(name, BRIEF_LIMIT) for name in BRIEFS]
+    targets = [('PLAN.md', PLAN_LIMIT)] + [(name, BRIEF_LIMIT) for name in BRIEFS]
     targets.append(('docs/testing.md', TESTING_LIMIT))
     sprints = project / 'docs' / 'sprints'
     if sprints.is_dir():

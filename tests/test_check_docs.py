@@ -34,6 +34,11 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(results['PROJECT.md']['status'], 'over')
         self.assertEqual(results['PRODUCT.md']['status'], 'ok')
 
+    def test_plan_with_the_whole_blueprint_has_its_own_limit(self):
+        template = (Path(__file__).parents[1] / 'references' / 'templates' / 'blueprint.md').read_text(encoding='utf-8')
+        self.write('PLAN.md', template + ' answer' * 600)
+        self.assertEqual(self.by_record()['PLAN.md']['status'], 'ok')
+
     def test_handoff_section_measured_until_next_same_level_heading(self):
         self.write('docs/sprint-plan.md', '# Plan\n## Current handoff\n' + 'now ' * 151
                    + '\n### Detail\nstill handoff\n## Later\n' + 'other ' * 500)
@@ -48,7 +53,7 @@ class CheckDocsTests(unittest.TestCase):
         self.assertNotIn('DESIGN.md', results)
 
     def test_exit_code_and_output_never_include_contents(self):
-        self.write('PLAN.md', 'secret-value ' * 500)
+        self.write('PLAN.md', 'secret-value ' * 1001)
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             code = check_docs.main([str(self.project)])

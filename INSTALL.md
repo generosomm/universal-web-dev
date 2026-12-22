@@ -38,7 +38,7 @@ follow INSTALL.md, preserve my customized skills, and report what changed.
 
 A bare URL is not guaranteed to trigger installation in every assistant. Do not claim universal AI-platform support.
 
-`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, Claude Code decides what happens to a dropped dependency: check `/plugin` after updating.
+`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev` and `claude plugin uninstall writing-skills@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
 
 ## Autonomous setup flow
 

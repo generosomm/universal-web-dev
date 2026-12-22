@@ -503,5 +503,10 @@
       "license": "MIT",
       "category": "development"
     }
-  ]
+  ],
+  "renames": {
+    "caveman": null,
+    "security-best-practices": null,
+    "writing-skills": null
+  }
 }

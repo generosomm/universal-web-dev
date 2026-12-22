@@ -18,7 +18,7 @@ Copied components must match the same tokens, accessibility and performance requ
 
 A new design direction is chosen from at least 3 rendered previews, during the [blueprint](blueprint.md) and before approval.
 
-- Make each preview a throwaway static page in a `design-options/` folder: the home page for a website, the main screen for an app or dashboard, at phone and desktop widths. No package installs, scaffolding or app code before approval. `prototype` can render them side by side.
+- Make each preview a throwaway static page in a new `design-options/` folder (pick another name if the project already has one): the home page for a website, the main screen for an app or dashboard, at phone and desktop widths. No package installs, scaffolding or app code before approval. In Claude Code only the developer can start `prototype` for a side-by-side picker: suggest it, and make plain pages yourself otherwise.
 - Make the options clearly different directions that all suit this site type and audience, not one style in three colours.
 - Every option must be good enough to ship. Before showing it, check it: measured text and control contrast, a working phone layout, real content or clearly labelled placeholders, keyboard focus, and no generic AI-template look (centred hero over a gradient, three identical icon cards). Fix or replace a failing option; never show filler.
 - With no browser available, write 3 options as tokens plus a short code sketch each, labelled "not yet viewed in a browser", and check what you can without one (contrast ratios from the token values). Render and check the picked one as soon as a browser is available.
@@ -26,4 +26,4 @@ A new design direction is chosen from at least 3 rendered previews, during the [
 
 ## Locked tokens and consistency
 
-Record the picked direction in DESIGN.md: colours, type scale, spacing, radius, shadows, component styles and their states. These tokens are locked: every later page and component uses them, and after building a page, compare it with DESIGN.md (screenshot against the picked preview) before calling it done. A change to the locked tokens is a design decision that goes back to the developer as a choice. Delete `design-options/` once the pick is recorded, unless the developer wants to keep it.
+Record the picked direction in DESIGN.md: colours, type scale, spacing, radius, shadows, component styles and their states. These tokens are locked: every later page and component uses them, and after building a page, compare it with DESIGN.md (screenshot against the picked preview) before calling it done. A change to the locked tokens is a design decision that goes back to the developer as a choice. Once the pick is recorded, offer to delete the preview files you made, and only those; never remove a folder or file that was there before.

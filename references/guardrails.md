@@ -24,7 +24,7 @@ Helpers are separate AI workers (Claude Code subagents, or the plugin's `agents/
 
 - Ask once per project, during the blueprint, as a choice: "Use helpers for big jobs?" A yes covers that project; record it in the blueprint.
 - With a yes, use them only for big jobs: reading or searching many files, researching several sources, browser checks across many pages, or updating many records. At most 3 at once. Say when you start one and what it will do.
-- Never for small tasks, and never to make decisions the developer approves. Check a helper's report before relying on it.
+- Never for small tasks, and never to make decisions the developer approves. Check a helper's report before relying on it. The plugin's browser helper works only where Playwright is already set up; otherwise do browser checks in this conversation.
 - Without a yes, or when the host or the developer's own instructions forbid helpers, do the same work yourself.
 - The plugin route ships the helper definitions; a skills-folder install has none, so use the host's own helper tool if it has one.
 
