@@ -87,13 +87,28 @@ class PluginManifestTests(unittest.TestCase):
         self.assertEqual(runner.command('claude', 'x', ['--output-dir', 'y']), ['claude', 'plugin', 'eval', 'x', '--output-dir', 'y'])
         self.assertIn('--output-dir', runner.command('claude', 'x', ['--runs', '1']))
 
-    def test_no_hooks_or_servers_anywhere(self):
+    def test_no_upstream_hooks_or_servers_anywhere(self):
         for entry in [self.plugin] + self.market['plugins']:
             for key in ('hooks', 'mcpServers', 'lspServers', 'skills', 'commands'):
                 self.assertNotIn(key, entry)
-        for folder in ('hooks', 'skills', 'commands'):
+        for folder in ('skills', 'commands'):
             self.assertFalse((ROOT / folder).exists(), folder)
         self.assertFalse((ROOT / '.mcp.json').exists())
+
+    def test_the_only_hook_is_the_frontend_check(self):
+        self.assertEqual(sorted(p.name for p in (ROOT / 'hooks').iterdir()), ['frontend-gate.mjs', 'hooks.json'])
+        hooks = json.loads((ROOT / 'hooks' / 'hooks.json').read_text(encoding='utf-8'))['hooks']
+        self.assertEqual(sorted(hooks), ['PreToolUse', 'Stop'])
+        self.assertEqual([group['matcher'] for group in hooks['PreToolUse']], ['Write'])
+        for groups in hooks.values():
+            for group in groups:
+                for hook in group['hooks']:
+                    self.assertEqual(hook['command'], 'node "${CLAUDE_PLUGIN_ROOT}/hooks/frontend-gate.mjs"')
+        code = (ROOT / 'hooks' / 'frontend-gate.mjs').read_text(encoding='utf-8')
+        # It may only read: no network, no other programs, no writing.
+        self.assertEqual(sorted(set(re.findall(r"from '([^']+)'", code))), ['node:fs', 'node:path'])
+        self.assertRegex(code, r"import \{ existsSync, readFileSync, readdirSync, realpathSync \} from 'node:fs'")
+        self.assertNotRegex(code, r'\bfetch\b|WebSocket|XMLHttp|\bimport\(|\brequire\(|\beval\b')
 
     def test_generated_files_are_current(self):
         result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build-marketplace.py'), '--check'],

@@ -14,16 +14,60 @@ For a specific missing reference or token-tooling need, [more skills](more-skill
 
 Copied components must match the same tokens, accessibility and performance requirements. Consult [component sources](component-sources.md) only for an actual component need. One suitable specialist beats combining competing design engines.
 
+## The frontend team
+
+Open each one for its own job, so they add to one look instead of competing. When two disagree about looks, the picked design wins, then the direction skill. Readability, keyboard use and accessibility win over any style.
+
+| Job | Skill | When | Not for |
+| --- | --- | --- | --- |
+| The look: idea, layout, type, colour | `design-taste-frontend` (public pages) or `frontend-design` (app screens) | Before the 3 options | Pages after the pick, unless a new look is approved |
+| Usability rules for what you are building: forms, menus, tables, touch, empty and error states | `ui-ux-pro-max`: one or two narrow searches, `python <its folder>/scripts/search.py "form error summary" --domain ux` | Before building each kind of screen | Picking a new palette, font or style |
+| Hover, focus, pressed, loading and motion | `emil-design-eng` | While building controls and movement | A redesign, or motion for its own sake |
+| Final polish | `impeccable`: `context`, the `polish` and `craft-floor` references, one `detect` | After the page works | Replacing the picked look |
+
+A second page of the same site skips the options: read DESIGN.md, reuse the shared styles and components, use the usability, states and polish rows, then put its screenshot beside an existing page. Header, footer, buttons, forms, headings and spacing must match. A one-word or one-value fix needs none of this.
+
+### Build once, reuse everywhere
+
+- Before a new page, list the parts the site already has (header, footer, button, field with its error, card, price row, notice) and use them. Extend a part when it nearly fits; copy it never.
+- With a framework, each part is one component file (React, Vue, Svelte, Astro, Blade or whatever the project uses), and pages only put parts together. The header and footer live in one layout.
+- With plain HTML, CSS and JavaScript, use one stylesheet with one class for each part, and one shared script for what pages have in common, such as form checks, money and dates. Each page's own script holds only what is different. Header and footer markup has to be repeated there, so keep it identical, and suggest a framework or static site builder once the site passes about three pages.
+- Make a part shared the second time it is needed, not before. A part used once stays in its page.
+- List the shared parts and their states in DESIGN.md when the project has one, so the next page and the next developer find them.
+
+### Frontend checklist
+
+DESIGN.md starts with this table, one column for each page. In an existing project without DESIGN.md, put it in the report instead of adding a file nobody asked for. Write the result, not only a tick. "Not run" needs the error or refusal that stopped it.
+
+```markdown
+| Frontend check | Home | <next page> |
+| --- | --- | --- |
+| Look: direction skill opened, or DESIGN.md followed | | |
+| Usability: ui-ux-pro-max opened, what was searched | | |
+| States and motion: emil-design-eng opened, what changed | | |
+| Design check scripts: FAIL count at the end | | |
+| Polish: impeccable context, polish and detect, what was fixed | | |
+| Phone and desktop screenshots looked at after the last change | | |
+| Shared parts reused, new ones added, nothing copied | | |
+| Matches the other pages: header, footer, buttons, forms, headings, spacing | n/a | |
+```
+
 ## Previews
 
 A new design direction is chosen from at least 3 rendered previews, during the [blueprint](blueprint.md) and before approval.
 
 - Make each preview a throwaway static page in a new `design-options/` folder (pick another name if the project already has one): the home page for a website, the main screen for an app or dashboard, at phone and desktop widths. No package installs, scaffolding or app code before approval. In Claude Code only the developer can start `prototype` for a side-by-side picker: suggest it, and make plain pages yourself otherwise.
 - Make the options clearly different directions that all suit this site type and audience, not one style in three colours.
-- Every option must be good enough to ship. Before showing it, check it: measured text and control contrast, a working phone layout, real content or clearly labelled placeholders, keyboard focus, and no generic AI-template look (centred hero over a gradient, three identical icon cards). Fix or replace a failing option; never show filler.
+- Every option must be good enough to ship. Before showing it, check it: measured text and control contrast, a working phone layout, real content or clearly labelled placeholders, keyboard focus, and no generic AI-template look (centred hero over a gradient, three identical icon cards). Fix or replace a failing option; never show filler. If you would describe an option as generic, flat or weak, improve it before showing it.
 - With no browser available, write 3 options as tokens plus a short code sketch each, labelled "not yet viewed in a browser", and check what you can without one (contrast ratios from the token values). Render and check the picked one as soon as a browser is available.
 - Ask the developer to pick one or mix parts, as a choice ([questions](blueprint.md#questions)).
+- "The design is yours" tells you who leads the design, not to skip the options. Only when the developer says they won't be there to reply and the plan is approved, pick your recommended option yourself, say which and why, and build it.
+- After building the pick, run the direction skill's own scripts when they can run here (for `design-taste-frontend`: `lint.mjs` and `inspect.mjs`), look at the screenshots at phone and desktop widths, fix what they show, and run them again. Look for empty holes in photo grids, a photo used twice, and sections with more space than content.
+- When a checker dislikes something the developer picked (a colour, a typeface, the layout), keep the pick and mention the warning. Changing it is the developer's choice. Fix real faults, such as unreadable text, in the smallest way that keeps the picked look.
+- Text over a photo: measure its contrast against the brightest part of the photo behind the letters, at phone and desktop widths (4.5:1, or 3:1 for large text). If it falls short, darken the photo evenly, move the text to a calm part, or put it beside the photo. Automated checkers usually skip text over images, so a clean report doesn't prove it is readable.
+- Then polish with `impeccable`, inside the picked look. Its missing PRODUCT.md notice doesn't block a polish.
+- In the report, name the design skills you opened and the checks you ran. If you opened none, the design step hasn't been done.
 
 ## Locked tokens and consistency
 
-Record the picked direction in DESIGN.md: colours, type scale, spacing, radius, shadows, component styles and their states. These tokens are locked: every later page and component uses them, and after building a page, compare it with DESIGN.md (screenshot against the picked preview) before calling it done. A change to the locked tokens is a design decision that goes back to the developer as a choice. Once the pick is recorded, offer to delete the preview files you made, and only those; never remove a folder or file that was there before.
+Record the picked direction in DESIGN.md before building, even for a one-page site: colours, type scale, spacing, radius, shadows, component styles and their states. These tokens are locked: every later page and component uses them, and after building a page, compare it with DESIGN.md (screenshot against the picked preview) before calling it done. A change to the locked tokens is a design decision that goes back to the developer as a choice. Once the pick is recorded, offer to delete the preview files you made, and only those; never remove a folder or file that was there before.

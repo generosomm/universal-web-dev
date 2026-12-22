@@ -168,3 +168,24 @@ Verification on 2026-11-03: 64 unit tests completed (63 passed, 1 skipped); pack
 - Bundle (36 skills) and directory (17 skills, 95 files, 492 KiB) test builds pass `claude plugin validate`.
 - Not yet verified: whether `codex plugin add` exists on current Codex CLI versions.
 - Before merging the site: re-record the homepage "two checkouts" demo and the results notes from the 1.1.0 run, since 1.1.0 shows a short plan with the fix before building instead of changing the code at once.
+
+## Unreleased: any stack, business systems and logs
+
+Eval results on 22 December 2026, answers by Claude Haiku, 3 runs each, scores as judged:
+
+- Full round, 27 cases, Haiku judge. 25 website jobs: 75% with the skill, 53% without. Better on 11, the same on 10, worse on 4 (contact form check, building an approved feature, client handover, Supabase bookings). The 16 jobs also run for 1.1.0: 80% with (84% in 1.1.0).
+- The 12 cases with a failed run, new answers, Sonnet judge: 68% with, 38% without. The four worse ones tied; `choices-format` was worse (1 of 3, plain Claude 2 of 3).
+- After three fixes, same judge: `aws-kickoff-stays-on-aws` 3 of 3 (was 1), `logs-lead-to-the-cause` 1 of 3 (was 2), `choices-format` 1 of 3 (unchanged, plain Claude 2 of 3).
+- `trigger-checkout-feature`: 0 of 3 on Haiku.
+- Not covered by a case: matching effort to the task. The full set was not rerun after the last fixes.
+
+### Frontend skills and the frontend check, 22 December 2026
+
+Eight builds of one made-up cafe site by Claude Sonnet, medium effort, with the skill changed between rounds. Two builds without the skill for comparison (rounds 1 and 2) and a two-page one (round 6).
+
+- Rounds 1 to 7 used written rules only. None opened `ui-ux-pro-max`, `emil-design-eng` or `impeccable`; round 7 opened no frontend skill at all, even with a step list. That run could also see a low spending limit.
+- Round 8 used a prototype of the frontend check and a higher limit. It opened all four frontend skills, waited for a design pick, and ended with 0 Taste failures on both pages. Impeccable's detector and the UI/UX search ran after a test permission mistake was fixed.
+- Round 8 against the build without the skill: Lighthouse phone performance 100 and 93, accessibility 100 and 100, form checks 12 and 11 of 12, estimated usage $2.20 and $0.57. Both looked consistent across two pages.
+- Small tests on Haiku with a Sonnet judge, 3 runs, latest wording: `ticked-feature-builds` 3 of 3, `approved-plan-still-gets-designs` 3 of 3 (0 of 3 without the skill). The second scored between 0 and 3 of 3 on earlier wordings. `design-three-options` was 1 of 3 on an earlier wording.
+- Round 9 used the finished check with no help: all four frontend skills opened, a design pick awaited, 0 Taste failures on both pages, Impeccable's `context` and `detect` run and three small faults fixed, and the shared form code moved into one file. The form handled 10 of 12 checks as the test expected; one miss was a test assumption (half-hour pickup slots), the other a quantity over 20 reduced without a message. Usage $1.85. It did not run the UI/UX search; the check now asks for it (unit tested, not built with yet).
+- Not tested: the reusable-component rules in a framework, and the check on Codex or other hosts (it is for Claude Code only).

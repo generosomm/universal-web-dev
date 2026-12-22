@@ -84,6 +84,11 @@ PATCHES = {
         ("## Sources and installation provenance", "## Sources"),
         (" Installation downloads source only, without executing upstream scripts.", ""),
     ],
+    ('universal-web-dev', 'references/laravel.md'): [
+        ("Read the version in `composer.lock` first", "Read the framework version in the lockfile first"),
+        ("Install any of these only with approval.", "Add any of these only with approval."),
+        ("2. Install from the lockfile without", "2. Set up packages from the lockfile without"),
+    ],
     ('universal-web-dev', 'references/website-readiness.md'): [
         ("Require launcher setup per [runtime setup](" + BLOB + "references/impeccable-runtime.md); if unavailable, report "
          "incomplete runtime coverage and distinguish manual checks",

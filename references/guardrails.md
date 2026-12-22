@@ -41,6 +41,19 @@ Helpers are separate AI workers (Claude Code subagents, or the plugin's `agents/
 - Investigate a failure before changing code. After two failed attempts, stop and reassess.
 - Cut speculative work, never necessary tests, validation or error handling.
 
+## Matching effort to the task
+
+Many AI tools let the user choose how hard the AI thinks (effort) and which model it uses. More effort uses more of the user's plan.
+
+| Level | Use for |
+| --- | --- |
+| Low or medium | Text changes, small fixes, questions, running tests, reading results, building a slice that is already planned |
+| High | The blueprint, database design, login, payments and security, a bug that survived two fixes, the last review before launch |
+
+- Offer it once per project: "Want me to match the effort to each task?" After a yes, and only when the tool gives you a way to change it for this conversation, switch it yourself, say so in one line, and go back down when the hard part is done.
+- Without a way to switch, say when a change is worth it and let the user do it. Never claim to have switched, and never edit settings files for this.
+- Changing the model, or going above high, is always the user's choice.
+
 ## Replies
 
 Report changes, evidence and unverified outcomes briefly in the developer's language. Code, docs and PRs follow project conventions.

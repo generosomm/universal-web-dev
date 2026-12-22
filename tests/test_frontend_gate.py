@@ -1,0 +1,194 @@
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GATE = ROOT / 'hooks' / 'frontend-gate.mjs'
+TEAM = ['ui-ux-pro-max', 'emil-design-eng', 'impeccable']
+
+
+def said(text, **extra):
+    return {'type': 'user', 'message': {'role': 'user', 'content': text}, **extra}
+
+
+def used(tool, **tool_input):
+    return {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': tool, 'input': tool_input}]}}
+
+
+def opened(*names):
+    return [used('Skill', skill=name) for name in names]
+
+
+@unittest.skipUnless(GATE.is_file() and shutil.which('node'), 'needs the plugin package and Node')
+class FrontendGateTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.site = Path(self.tmp.name) / 'work' / 'site'
+        self.site.mkdir(parents=True)
+        self.start = [said('Make a site'), *opened('universal-web-dev:universal-web-dev')]
+
+    def run_gate(self, rows, event, env=None, **extra):
+        transcript = Path(self.tmp.name) / 'transcript.jsonl'
+        transcript.write_text('\n'.join(json.dumps(row) for row in rows) + '\nnot json\n', encoding='utf-8')
+        payload = {'hook_event_name': event, 'transcript_path': str(transcript), 'cwd': str(self.site), **extra}
+        result = subprocess.run(['node', str(GATE)], input=json.dumps(payload), capture_output=True, text=True,
+                                encoding='utf-8', env={**os.environ, 'CLAUDE_PROJECT_DIR': '', **(env or {})})
+        self.assertEqual((result.returncode, result.stderr), (0, ''))
+        return json.loads(result.stdout) if result.stdout.strip() else None
+
+    def write(self, rows, name='index.html', **extra):
+        answer = self.run_gate(rows, 'PreToolUse', tool_name='Write', tool_input={'file_path': str(self.site / name)}, **extra)
+        if answer is None:
+            return None
+        self.assertEqual(answer['hookSpecificOutput']['permissionDecision'], 'deny')
+        return answer['hookSpecificOutput']['permissionDecisionReason']
+
+    def stop(self, rows, **extra):
+        answer = self.run_gate(rows, 'Stop', **extra)
+        return answer and answer['reason']
+
+    def picked(self):
+        (self.site / 'DESIGN.md').write_text('# Design\n', encoding='utf-8')
+
+    def test_other_work_is_never_touched(self):
+        self.assertIsNone(self.write([said('Make a page')]))
+        self.assertIsNone(self.write(self.start, 'app.py'))
+        self.assertIsNone(self.stop([said('hi'), used('Write', file_path=str(self.site / 'index.html'))]))
+
+    def test_new_site_needs_a_picked_design(self):
+        self.assertIn('3 design options', self.write(self.start + opened(*TEAM, 'design-taste-frontend')))
+        self.assertIn('direction skill', self.write(self.start, 'design-options/a.html'))
+        self.assertIsNone(self.write(self.start + opened('x:design-taste-frontend'), 'design-options/a.html'))
+
+    def test_files_above_the_project_do_not_count(self):
+        (self.site.parent / 'package.json').write_text('{}', encoding='utf-8')
+        self.assertIn('3 design options', self.write(self.start + opened(*TEAM)))
+
+    def test_existing_projects_skip_the_design_options(self):
+        for marker in ('manage.py', 'composer.json', 'mix.exs', 'Gemfile'):
+            with self.subTest(marker):
+                (self.site / marker).write_text('', encoding='utf-8')
+                self.assertIsNone(self.write(self.start + opened(*TEAM), 'templates/orders/list.html'))
+                (self.site / marker).unlink()
+
+    def test_every_frontend_skill_is_opened_first(self):
+        self.picked()
+        reason = self.write(self.start + opened('impeccable:impeccable'))
+        self.assertIn('ui-ux-pro-max', reason)
+        self.assertNotIn('`impeccable`', reason)
+        self.assertIsNone(self.write(self.start + opened(*TEAM)))
+
+    def test_finishing_checks_are_asked_for_once(self):
+        page = used('Write', file_path=str(self.site / 'index.html'))
+        rows = self.start + opened('design-taste-frontend', *TEAM) + [page]
+        self.assertIn('inspect.mjs', self.stop(rows))
+        self.assertIn('impeccable', self.stop(rows))
+        self.assertIsNone(self.stop(rows, stop_hook_active=True))
+        self.assertIsNone(self.stop(rows + [said('Thanks, what does it cost?')]))
+        self.assertIsNotNone(self.stop(rows + [said('Stop hook feedback:\nBefore you finish', isMeta=True)]))
+        self.assertIn('search.py', self.stop(rows))
+        done = [used('Bash', command='node "a b/inspect.mjs" index.html'), used('Bash', command='sh "x/scripts/impeccable" detect index.html')]
+        self.assertIn('search.py', self.stop(rows + done))
+        search = used('Bash', command='python "x/ui-ux-pro-max/scripts/search.py" "form errors" --domain ux')
+        self.assertIsNone(self.stop(self.start + [search] + rows[len(self.start):] + done))
+
+    def test_the_developer_can_turn_it_off(self):
+        self.assertIsNone(self.write(self.start + [said('stop universal-web-dev')]))
+        self.assertIsNone(self.write(self.start, env={'UWD_FRONTEND_CHECK': 'off'}))
+        loaded = said('Base directory for this skill: x\n... stop on "stop universal-web-dev"', isMeta=True)
+        self.assertIsNotNone(self.write(self.start + [loaded]))
+
+    def test_pages_anywhere_in_a_plain_site_count(self):
+        for existing in ('index.html', 'index.php', 'public/index.html'):
+            with self.subTest(existing):
+                page = self.site / existing
+                page.parent.mkdir(exist_ok=True)
+                page.write_text('', encoding='utf-8')
+                self.assertIsNone(self.write(self.start + opened(*TEAM), 'blog/first-post.html'))
+                page.unlink()
+        preview = self.site / 'previews' / 'a.html'
+        preview.parent.mkdir()
+        preview.write_text('', encoding='utf-8')
+        self.assertIn('3 design options', self.write(self.start + opened(*TEAM)))
+
+    def test_changing_folder_keeps_the_project(self):
+        (self.site / 'composer.json').write_text('{}', encoding='utf-8')
+        inner = self.site / 'resources'
+        inner.mkdir()
+        rows, name = self.start + opened(*TEAM), 'resources/views/show.blade.php'
+        self.assertIsNone(self.write(rows, name, cwd=str(inner), env={'CLAUDE_PROJECT_DIR': str(self.site)}))
+        other = Path(self.tmp.name) / 'elsewhere'
+        other.mkdir()
+        self.assertIsNone(self.write(rows, name, env={'CLAUDE_PROJECT_DIR': str(other)}))
+
+    def test_files_outside_the_project_are_left_alone(self):
+        self.assertIsNone(self.write(self.start, '../report.html'))
+        page = used('Write', file_path=str(self.site.parent / 'report.html'))
+        self.assertIsNone(self.stop(self.start + opened('impeccable') + [page]))
+
+    def test_helpers_are_not_checked(self):
+        self.picked()
+        self.assertIsNotNone(self.write(self.start))
+        self.assertIsNone(self.write(self.start, agent_id='a1'))
+
+    def test_folder_names_above_the_project_are_ignored(self):
+        self.site = Path(self.tmp.name) / 'prototype' / 'options' / 'shop'
+        self.site.mkdir(parents=True)
+        self.assertIn('3 design options', self.write(self.start + opened('design-taste-frontend')))
+        self.picked()
+        self.assertIn('ui-ux-pro-max', self.write(self.start + opened('design-taste-frontend'), 'src/components/options/Menu.tsx'))
+
+    def test_a_site_scaffolded_in_this_conversation_is_new(self):
+        (self.site / 'package.json').write_text('{}', encoding='utf-8')
+        rows = self.start + opened(*TEAM)
+        page = 'src/pages/index.astro'
+        for command in ('npm create astro@latest .', 'npx --yes create-next-app@latest shop', 'laravel new shop',
+                        'python manage.py x; django-admin startproject shop'):
+            with self.subTest(command):
+                self.assertIn('3 design options', self.write(rows + [used('Bash', command=command)], page))
+        for command in ('npm install', 'npm init -y', 'npm init playwright@latest', 'npx playwright test'):
+            with self.subTest(command):
+                self.assertIsNone(self.write(rows + [used('Bash', command=command)], page))
+        self.picked()
+        self.assertIsNone(self.write(rows + [used('Bash', command='npm create astro@latest .')], page))
+
+    def test_test_files_need_no_design_skills(self):
+        self.picked()
+        for name in ('src/cart.test.tsx', 'src/Cart.stories.jsx', 'src/__tests__/cart.tsx', 'tests/fixtures/page.html'):
+            with self.subTest(name):
+                self.assertIsNone(self.write(self.start, name))
+                page = used('Write', file_path=str(self.site / name))
+                self.assertIsNone(self.stop(self.start + opened('impeccable') + [page]))
+
+    def test_a_linked_folder_is_the_same_project(self):
+        (self.site / 'package.json').write_text('{}', encoding='utf-8')
+        link = Path(self.tmp.name) / 'link'
+        try:
+            link.symlink_to(self.site, target_is_directory=True)
+        except OSError:
+            self.skipTest('links are not allowed here')
+        rows = self.start + opened('ui-ux-pro-max')
+        answer = self.run_gate(rows, 'PreToolUse', tool_input={'file_path': str(link / 'src' / 'about.astro')})
+        self.assertIn('Open these', answer['hookSpecificOutput']['permissionDecisionReason'])
+
+    def test_background_notices_do_not_end_the_request(self):
+        rows = self.start + opened('impeccable') + [used('Write', file_path=str(self.site / 'index.html'))]
+        for notice in (said('<task-notification>done</task-notification>'), said('[SYSTEM NOTIFICATION - NOT USER INPUT]\nx'),
+                       said('Tool loaded.', origin={'kind': 'system'})):
+            with self.subTest(notice):
+                self.assertIsNotNone(self.stop(rows + [notice]))
+        self.assertIsNone(self.stop(rows + [said('Thanks', origin={'kind': 'human'})]))
+
+    def test_a_missing_transcript_lets_work_continue(self):
+        result = subprocess.run(['node', str(GATE)], input='{"hook_event_name":"PreToolUse","transcript_path":"nope"}',
+                                capture_output=True, text=True)
+        self.assertEqual((result.returncode, result.stdout), (0, ''))
+
+
+if __name__ == '__main__':
+    unittest.main()
