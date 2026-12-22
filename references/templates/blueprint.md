@@ -31,13 +31,16 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 - Titles and descriptions, URL plan, sitemap, structured data:
 
 ## Stack and hosting
-- Framework and why:
+- Framework and why (or "already chosen by <who>"):
+- How the stack covers each job (data, files, login, email, payments, secrets, logs, backups, undo):
+- Checked against current official docs, or "unchecked":
 - Hosting, domain, email, staging site:
 
 ## Data, accounts and security
 - Database and data model:
 - Accounts, roles and who can see or change what:
 - Risk level and its defaults:
+- Expected size: records now and in two years, users at the busiest hour:
 - Backups and restore test; where secrets are kept (`.env.example`, no real values):
 
 ## Reuse
@@ -45,8 +48,9 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 | --- | --- | --- | --- |
 
 ## Logging and errors
-- What users see when something fails:
+- What users see when something fails (with a reference code to search by):
 - Server logs (no secrets) and error tracker:
+- Audit trail (who changed what), if records matter:
 - Who gets alerted:
 - How long logs are kept, and who can read them:
 
@@ -59,6 +63,10 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 
 ## Costs and accounts
 Costs not checked on the provider's pricing page are marked "unchecked".
+
+- What makes the bill grow:
+- Spending alert, set up before anything is created, and who gets it:
+- Cloud account safety (extra sign-in protection, an everyday user with limited access, no long-lived keys in the project):
 
 | Account or service | Monthly cost | In whose name |
 | --- | --- | --- |

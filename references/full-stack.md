@@ -1,6 +1,6 @@
 # Full-stack contracts
 
-Read the sections relevant to the current feature, not this whole playbook for a typo. Use the existing stack and official provider/framework documentation; verify changing API behavior against current docs. The goal is an explicit small contract and a verified vertical slice, not enterprise architecture by default.
+Read the sections relevant to the current feature, not this whole playbook for a typo. Use the existing stack ([any stack](any-stack.md)) and official provider/framework documentation; verify changing API behavior against current docs. The goal is an explicit small contract and a verified vertical slice, not enterprise architecture by default.
 
 ## Business workflow and authorization
 
@@ -37,5 +37,6 @@ Plan this in the blueprint for every business system, then build it with the fir
 - Users see a short, friendly message and what to do next; stack traces, SQL and internal paths stay in server logs ([security](security.md#errors-and-logging-a09-a10)).
 - Server logs are structured (time, level, route, request ID, outcome) and never contain passwords, tokens, full card numbers or ID numbers.
 - Error tracking: the host's built-in logs by default; a tracker such as Sentry only with the developer's approval and its cost stated ([stack packs](stack-packs.md)).
+- How to write logs that lead to the cause, the audit trail and the bug hunt: [logs that find bugs](logging.md).
 - Name who gets alerted for failed payments, failed form delivery and repeated errors, and how.
 - State how long logs are kept and who can read them; personal data in logs follows the privacy notice.

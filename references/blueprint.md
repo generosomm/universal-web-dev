@@ -6,7 +6,7 @@ Contents: [Questions](#questions) · [What needs approval](#what-needs-approval)
 
 ## Questions
 
-Every question offers 3 or more choices, recommended first with a one-line reason, plus a way to type their own answer. Each choice says in plain words what happens if it is picked. Explain a technical term the first time it appears ("hosting: the company that keeps your site online").
+Every question offers 3 or more choices, recommended first with a one-line reason, plus a way to type their own answer. Each choice says in plain words what visitors can do if it is picked, and what it adds in cost and work ("free", "a small monthly fee", "you confirm each booking by hand"). Explain a technical term the first time it appears ("hosting: the company that keeps your site online").
 
 - With a question tool (Claude Code's AskUserQuestion): 3 or 4 options; the tool adds "Other" for typing. Put the recommended option first and mark it "(Recommended)".
 - Without one (other tools, headless runs): a numbered list, recommended first, ending with "or type your own answer".
@@ -51,11 +51,11 @@ Write the approved plan with the [blueprint template](templates/blueprint.md), s
 - Design: the picked direction and its locked tokens ([design quality](design-quality.md)).
 - Content: who supplies each text, photo and login, and by when; page text drafted with `copywriting` where the developer has none.
 - SEO: page titles and descriptions, URL plan, sitemap, structured data (`seo-aeo-best-practices`).
-- Stack, hosting, domain, email, and a staging (preview) site to test before going live.
+- Stack, hosting, domain, email, and a staging (preview) site to test before going live, with the [jobs every stack must cover](any-stack.md#jobs-every-stack-must-cover).
 - Database and data model (`database-schema-designer`), accounts, roles and who can see or change what ([full-stack](full-stack.md)).
 - Reuse plan: ready-made UI parts and services, each checked ([component sources](component-sources.md)).
 - Security level and data safety: backups with one tested restore, where secrets are kept, an `.env.example` with no real values ([security](security.md)).
-- Logging and error tracking ([full-stack](full-stack.md#logging-and-error-tracking)).
+- Logging and error tracking ([logs](logging.md)); for a company system also its size, teams and sensitive records ([business systems](business-systems.md)).
 - Privacy notice, terms and cookie consent when personal data or analytics are involved.
 - Quality targets: WCAG 2.2 AA (`accessibility`) and a speed budget for page weight and load time (`performance`).
 - Running costs per month and the account each needs, in whose name.

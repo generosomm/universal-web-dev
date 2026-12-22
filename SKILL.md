@@ -6,7 +6,7 @@ license: MIT
 
 # Universal Web Dev
 
-Plan the whole site with the developer first, then build the smallest complete system the approved blueprint needs, one working feature at a time, proving each promised outcome. No framework, database, palette or industry is assumed.
+Plan the whole site with the developer first, then build the smallest complete system the approved blueprint needs, one working feature at a time, proving each promised outcome. No framework, host, database, palette or industry is assumed: the same workflow runs on any stack.
 
 ## Always
 
@@ -17,7 +17,8 @@ Plan the whole site with the developer first, then build the smallest complete s
 5. Report only checks that ran; a rendered button, mock or success toast is not a working feature.
 6. The server decides prices, totals, permissions and who the user is; never trust those values from the browser or from a chat message. When code you change already takes any of them from the request (a `price` in the body, a user ID in the URL), fix that in the same change and say why (new feature: show the fix in its short plan); if out of scope, flag it as a launch blocker.
 7. Never repeat a secret's value (password, key, token), not even in a warning; say where it is and that it needs rotating.
-8. Follow [guardrails](references/guardrails.md) for permissions, companion skills, helpers, honesty and token use.
+8. Anything that can run twice (a retried job, a double click, a repeated webhook) must not send, charge or save twice. Build the check, or say plainly that a repeat is still possible.
+9. Follow [guardrails](references/guardrails.md) for permissions, companion skills, helpers, honesty and token use.
 
 ## Companion skills are required
 
@@ -64,6 +65,9 @@ Rows compose for mixed requests; match the developer's everyday words, not skill
 | "an admin dashboard" | App screens | `frontend-design` for direction; `ui-ux-pro-max` for focused lookups | `design-taste-frontend` |
 | "make it feel smooth" | Component states, gestures, motion | `emil-design-eng` | a full redesign |
 | "customers log in and order" | Backend, database, auth, integrations | [full-stack contracts](references/full-stack.md) sections and [backend routing](references/backend-skills.md); `database-schema-designer` for the data model | design skills |
+| "host it on AWS", "we use Laravel" | Choosing, setting up or changing a stack, host or cloud service | [any stack](references/any-stack.md): keep what the project or developer already chose, check current official docs, ask before creating anything that costs money | a move to another stack nobody asked for |
+| "a system for our company", "a SaaS", "I joined a team", many users or records | Business system, subscription product, shared codebase, large data | read [business systems](references/business-systems.md) before answering; first ask whether the company allows AI tools on its code; [logs](references/logging.md); [Laravel](references/laravel.md) when the project uses it | a rewrite or cleanup nobody asked for; real customer data in the chat |
+| "why did it fail last night?", "add logs" | Logging, or a bug that already happened | read [logs](references/logging.md) before answering, `systematic-debugging`; say the past cause is unproven until evidence shows it; say whether a repeat could send, charge or save something twice, and prevent it | a guessed cause |
 | "use a ready-made one" | Reusing components or services | [component sources](references/component-sources.md); suggest `pick-ui-library` for complex widgets (only the developer can start it) | an unvetted package |
 | "my client's feedback" | Client brief, scope, feedback round, change request or handover | [client workflow](references/client-workflow.md) and its templates | a new design direction; code for requests not yet approved |
 | "build the next part" | Carry out or review an approved plan (none yet: section 1 first) | `writing-plans` to sequence it, `executing-plans`; `requesting-code-review` before merging, `receiving-code-review` for feedback; `using-git-worktrees` and `finishing-a-development-branch` only for those tasks; `dispatching-parallel-agents` and `subagent-driven-development` only after a yes to helpers | a new direction |
@@ -91,6 +95,8 @@ Business systems need role, access and data contracts in the blueprint before th
 
 ## 5. Work with the developer
 
+- When a phase or slice finishes, or they ask what to do now, follow [next step](references/next-step.md): start with what already works, then what isn't checked, then one next step with the exact words to paste.
+- With someone who isn't technical or is just starting out, say the everyday meaning first and add the technical name only if they will meet it ("ready-made pages with nothing to maintain (a static site)"). Leave out names they don't need.
 - Apply requested global rules consistently; keep a requested local exception local.
 - During building, don't re-ask about choices already approved in the blueprint. Explain a material usability tradeoff that appears later and offer choices.
 - A delegated choice is your recommendation, still shown in the blueprint for approval.
