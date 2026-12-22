@@ -130,7 +130,7 @@ This version includes {count} of the skill's {total} companion skills: {names}. 
 
 ## What this plugin contains
 
-Only Markdown skill files, license texts and an icon. It runs no scripts, starts no servers, installs no packages and sends nothing anywhere.
+Only Markdown skill files and license texts. It runs no scripts, starts no servers, installs no packages and sends nothing anywhere.
 
 ## Learn more
 
@@ -247,11 +247,11 @@ def build(out, version, install=None):
         'supportUrl': REPO + '/issues',
         'documentationUrl': REPO + '#readme',
         'keywords': claude['keywords'],
-        'icon': '.claude-plugin/icon.png',
+        # No icon: the directory refuses one when any text names an image file, and the performance
+        # skills do (their code examples load hero.webp and the like).
     }
     (out / '.claude-plugin').mkdir(exist_ok=True)
     (out / '.claude-plugin' / 'plugin.json').write_text(json.dumps(plugin, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    shutil.copyfile(ROOT / '.github' / 'assets' / 'plugin-icon.png', out / '.claude-plugin' / 'icon.png')
     (out / 'README.md').write_text(readme(version, INCLUDED, len(names)), encoding='utf-8')
     shutil.copyfile(ROOT / 'LICENSE', out / 'LICENSE')
     return measure(out)

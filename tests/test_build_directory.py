@@ -44,11 +44,11 @@ class BuildDirectoryTests(unittest.TestCase):
         self.assertFalse(list(self.out.glob('skills/*/' + directory.installer.RECEIPT)))
         for p in self.out.rglob('*'):
             if p.is_file():
-                self.assertRegex(p.name, r'(\.md|\.txt|\.json|\.png|LICENSE)$', p)
+                self.assertRegex(p.name, r'(\.md|\.txt|\.json|LICENSE)$', p)  # images are refused
         plugin = json.loads((self.out / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
-        self.assertEqual((plugin['version'], plugin['icon']), ('1.2.3', '.claude-plugin/icon.png'))
+        self.assertEqual(plugin['version'], '1.2.3')
+        self.assertNotIn('icon', plugin)
         self.assertNotIn('dependencies', plugin)
-        self.assertTrue((self.out / '.claude-plugin' / 'icon.png').is_file())
         self.assertTrue((self.out / 'LICENSE').is_file())
         self.assertIn('{} of the skill\'s {}'.format(len(directory.INCLUDED), len(self.names)),
                       (self.out / 'README.md').read_text(encoding='utf-8'))
