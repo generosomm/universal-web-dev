@@ -2,8 +2,8 @@
 """Build the plugin's companion entries from dependencies.lock.json.
 
 Every companion skill becomes one marketplace entry pinned to the locked commit,
-and the universal-web-dev entry lists them all as dependencies, so `/plugin install` brings the
-whole kit. Each entry installs only the skill's own folder, never the upstream
+and plugin.json and the universal-web-dev entry both list them all as dependencies, so installing or
+updating the plugin brings the whole kit. Each entry installs only the skill's own folder, never the upstream
 plugin's hooks or MCP servers.
 
     python scripts/build-marketplace.py          # rewrite both files
@@ -19,6 +19,9 @@ LOCK = ROOT / 'dependencies.lock.json'
 MARKET = ROOT / '.claude-plugin' / 'marketplace.json'
 PLUGIN = ROOT / '.claude-plugin' / 'plugin.json'
 SELF = 'universal-web-dev'
+# Former companions. The marketplace's `renames` map tells Claude Code they were removed, so an update
+# switches them off instead of showing "not found in marketplace". Append only: never delete an entry.
+REMOVED = ('caveman', 'security-best-practices', 'writing-skills')
 
 
 def companion_entries(lock):
@@ -54,12 +57,16 @@ def build():
     if len(own) != 1:
         raise ValueError('marketplace.json must list {} once'.format(SELF))
     companions = companion_entries(lock)
-    # Dependencies live on the marketplace entry, not in plugin.json: a marketplace
-    # install still pulls in every companion, while loading the folder directly
-    # (--plugin-dir, `claude plugin eval .`) keeps working without them.
-    own[0]['dependencies'] = [e['name'] for e in companions]
+    names = [e['name'] for e in companions]
+    back = sorted(set(REMOVED) & set(names))
+    if back:
+        raise ValueError('Listed as removed but in the lock: {}'.format(back))
+    # `claude plugin update` installs new dependencies only when plugin.json lists them. The cost: the
+    # folder no longer loads by itself (--plugin-dir), so scripts/run-evals.py tests a copy without the list.
+    own[0]['dependencies'] = names
+    plugin['dependencies'] = names
     market['plugins'] = own + companions
-    plugin.pop('dependencies', None)
+    market['renames'] = {name: None for name in REMOVED}
     return market, plugin
 
 

@@ -19,7 +19,7 @@ Track the current phase in one line at the top of the plan (`PLAN.md`, or `docs/
 | 1 | Brief | Goal, audience, pages, must-have features, deadline, budget range and decision maker are known or marked unknown | [client brief](templates/client-brief.md) | [discovery](discovery.md) |
 | 2 | Scope | MVP and "later" lists, accounts and running costs, assumptions and a slice order exist | Scope section of the plan | [bootstrap](project-bootstrap.md) |
 | 3 | Content and access | Every needed text, image, logo, login and account has an owner and a due date | Content table in the brief | |
-| 4 | Design | One representative screen at phone and desktop width, or two or three options if the client wants to choose | `DESIGN.md` | [design quality](design-quality.md) |
+| 4 | Design | At least 3 previews at phone and desktop width, and the client's pick | `DESIGN.md` | [design quality](design-quality.md) |
 | 5 | Build | Each slice works end to end and is on a preview link the client can open | Slice ledger | [feature completion](feature-completion.md) |
 | 6 | Review rounds | Client feedback is collected in one list per round and each item is sorted | Review list in the plan | |
 | 7 | Acceptance | Readiness `check` passes the agreed scope and the client has walked the critical flows on the preview | Readiness report | [readiness score](readiness-score.md) |
@@ -27,7 +27,7 @@ Track the current phase in one line at the top of the plan (`PLAN.md`, or `docs/
 | 9 | Handover | Client owns every account and knows how to edit content | [handover pack](templates/handover.md) | Readiness `handoff` mode |
 | 10 | Care period | Agreed support window ends or a maintenance plan starts | Handover pack | |
 
-Small sites compress phases: a one-page site can settle brief, scope and content in one conversation. Never skip acceptance or handover for client work.
+The [blueprint](blueprint.md) covers phases 1 to 4: it fills the client brief, drafts the questions the developer sends to the client, and shows the design previews. The client gates below still apply. Small sites compress phases: a one-page site can settle brief, scope and content in one conversation. Never skip acceptance or handover for client work.
 
 ## Gates
 
@@ -35,8 +35,8 @@ A gate is a client decision the developer reports. Record it as `Approved by <wh
 
 | Gate | Before |
 | --- | --- |
-| Scope approved | Building past the first slice |
-| Design direction approved | Repeating the design across pages |
+| Scope approved | Building anything beyond the design previews |
+| Design direction approved | Building the first page |
 | Each change request approved | Working on it |
 | Acceptance signed off | Launch |
 

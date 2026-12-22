@@ -36,6 +36,22 @@ Write the failing test for the new behaviour first, then the code. Before saying
 
 Rewrite from the developer's own words. Cut filler, hype, "not X but Y" contrasts, one-line closers and stacked triads; keep every fact and add none.
 
+## Page text from scratch (`copywriting`)
+
+Say what the business does, for whom and what to do next in the first screen. One idea per section, benefits backed by supplied facts, one main action worded as what happens next ("Order a cake"). Unknown prices, reviews and numbers stay labelled placeholders.
+
+## Pages and flow (`information-architecture`)
+
+List the visitor's main tasks, then the fewest pages that serve them. Give each page one job, its content in order of importance and one next step. Keep the menu short, in visitors' words; use readable URLs; write the main flow step by step, including what happens on errors.
+
+## Accessibility (`accessibility`)
+
+Aim for WCAG 2.2 AA: semantic elements, labelled fields with errors in text, alt text, one h1 and ordered headings, visible focus, everything usable by keyboard, measured contrast (4.5:1 for text, 3:1 for large text and controls), 200% zoom and reduced motion. Automated checks find only some problems; say what wasn't tested by hand.
+
+## Data model (`database-schema-designer`)
+
+List the things stored and how they relate. Give each table a primary key, foreign keys, required fields and unique rules enforced by the database, and indexes for the real lookups. Store money as whole minor units or exact decimals and times with a timezone. Plan who can read or change each table, and a reversible migration with a backup before changing real data.
+
 ## Release checks (`break-ui`, `mobile-native`, `webapp-testing`)
 
 Try the main screens with very long text, empty lists, huge numbers and other scripts. On phones, check input zoom (16px minimum font size), safe areas, sticky hover and tap targets. Walk the critical flow in a browser and read the console. Label anything checked only in emulation.

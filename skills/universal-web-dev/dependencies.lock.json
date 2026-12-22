@@ -64,10 +64,6 @@
         {
           "name": "writing-plans",
           "path": "skills/writing-plans"
-        },
-        {
-          "name": "writing-skills",
-          "path": "skills/writing-skills"
         }
       ],
       "canonical_folders": true
@@ -114,27 +110,6 @@
             "README.md",
             "scripts"
           ]
-        }
-      ]
-    },
-    {
-      "id": "caveman",
-      "profiles": [
-        "lean"
-      ],
-      "repo": "JuliusBrussee/caveman",
-      "ref": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
-      "license": "Apache-2.0; retained MIT notices for pre-3.0 contributions",
-      "license_files": [
-        "LICENSE",
-        "LICENSE-MIT",
-        "NOTICE",
-        "LICENSING.md"
-      ],
-      "skills": [
-        {
-          "name": "caveman",
-          "path": "skills/caveman"
         }
       ]
     },
@@ -289,6 +264,10 @@
         {
           "name": "core-web-vitals",
           "path": "skills/core-web-vitals"
+        },
+        {
+          "name": "accessibility",
+          "path": "skills/accessibility"
         }
       ]
     },
@@ -311,6 +290,45 @@
       ]
     },
     {
+      "id": "copywriting",
+      "profiles": [
+        "core"
+      ],
+      "repo": "coreyhaines31/marketingskills",
+      "ref": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "skills": [
+        {
+          "name": "copywriting",
+          "path": "skills/copywriting",
+          "exclude": [
+            "evals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information-architecture",
+      "profiles": [
+        "core"
+      ],
+      "repo": "julianoczkowski/designer-skills",
+      "ref": "c259656c76d9758d7ead46b0d2f125cbe84f8665",
+      "license": "Apache-2.0",
+      "license_files": [
+        "LICENSE"
+      ],
+      "skills": [
+        {
+          "name": "information-architecture",
+          "path": "information-architecture"
+        }
+      ]
+    },
+    {
       "id": "api-design-principles",
       "profiles": [
         "backend"
@@ -329,20 +347,23 @@
       ]
     },
     {
-      "id": "security-best-practices",
+      "id": "database-schema-designer",
       "profiles": [
         "backend"
       ],
-      "repo": "openai/skills",
-      "ref": "49f948faa9258a0c61caceaf225e179651397431",
-      "license": "Apache-2.0 for skills/.curated/security-best-practices only",
+      "repo": "softaworks/agent-toolkit",
+      "ref": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+      "license": "MIT",
       "license_files": [
-        "skills/.curated/security-best-practices/LICENSE.txt"
+        "LICENSE"
       ],
       "skills": [
         {
-          "name": "security-best-practices",
-          "path": "skills/.curated/security-best-practices"
+          "name": "database-schema-designer",
+          "path": "skills/database-schema-designer",
+          "exclude": [
+            "README.md"
+          ]
         }
       ]
     },

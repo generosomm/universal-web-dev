@@ -1,0 +1,5 @@
+softaworks/agent-toolkit
+Commit: 3027f20f3181758385a1bb8c022d4041dfb4de84
+License: MIT
+Upstream content retains its original license.
+Not installed: README.md
