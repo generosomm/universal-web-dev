@@ -1,13 +1,13 @@
 # Built-in fallbacks
 
-The companion skills are required ([INSTALL.md](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md)). Use these sections only after the developer has seen which companions are missing and said to continue without them. Read only the section for the missing skill. They are minimums, not replacements.
+Use these sections for companions that aren't available. Read only the section for the missing skill. They are minimums, not replacements.
 
 - Say once which shorter fallback stood in for which companion.
 - Never claim a companion ran, and label checks a companion would have run as not run.
 
 ## Discovery and planning
 
-Use [discovery](discovery.md) and [bootstrap](project-bootstrap.md). Reuse approved decisions, recommend defaults and keep records proportional to the project. Once the developer has chosen to continue without companions, don't raise their absence again for each task.
+Use [discovery](discovery.md) and [bootstrap](project-bootstrap.md). Reuse approved decisions, recommend defaults and keep records proportional to the project. Don't raise missing companions again for each task.
 
 ## Motion and component usability
 

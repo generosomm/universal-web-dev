@@ -104,7 +104,7 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 - When a record passes its limit, split out what has a distinct owner (for example `docs/decisions.md`) or cut repetition. Link instead of copying.
 - Guides written for people who use the site (event runbooks, how-to-play pages, staff manuals) are content, not planning records; they have no limit but are linked, not repeated.
 - Never put names with credentials, passwords or private file contents in any record.
-- Before a handoff, check each record against the size rules above. (The full install from GitHub adds a script that lists records over their limit.)
+- Before a handoff, check each record against the size rules above. (The full version adds a script that lists records over their limit.)
 
 ## Context budget
 

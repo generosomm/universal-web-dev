@@ -4,10 +4,10 @@ Core skills cover workflow/design; these domain modules are conditional, not ext
 
 | Task | Module and boundary |
 | --- | --- |
-| REST/GraphQL endpoint design or API contract review | `api-design-principles`, installed from wshobson/agents. Read its details only when the short entrypoint is insufficient. Provider-specific integration mechanics still require official provider docs and the full-stack integration contract. |
-| Security review, secure-by-default coding help | `owasp-security` with the [security](security.md) defaults for the site's risk level. A language-specific review from `security-best-practices` is an optional extra ([more skills](more-skills.md#vetted-not-installed)), installed only with approval. |
+| REST/GraphQL endpoint design or API contract review | `api-design-principles` (from wshobson/agents), when available. Read its details only when the short entrypoint is insufficient. Provider-specific integration mechanics still require official provider docs and the full-stack integration contract. |
+| Security review, secure-by-default coding help | `owasp-security` with the [security](security.md) defaults for the site's risk level. A language-specific review from `security-best-practices` is an optional extra ([more skills](more-skills.md#vetted-not-installed)); adding it is the developer's own step. |
 | Supabase database, Auth, Storage, functions or integrations | Existing catalog skill supabase:supabase; follow its provider workflow. No duplicate installation. |
-| Postgres schemas, SQL, migrations, RLS, indexes or query performance | Catalog skill supabase:supabase-postgres-best-practices or standalone supabase-postgres-best-practices (a required companion), maintained by Supabase. Postgres-specific; verify installed reference scope and load applicable sections. No duplicate installation. |
+| Postgres schemas, SQL, migrations, RLS, indexes or query performance | Catalog skill supabase:supabase-postgres-best-practices or standalone supabase-postgres-best-practices (in the full version), maintained by Supabase. Postgres-specific; verify installed reference scope and load applicable sections. No duplicate installation. |
 | Data model and tables for any database: entities, relationships, keys, constraints, indexes | `database-schema-designer`, shaped for the database chosen in the blueprint; for Postgres also the Supabase Postgres guidance below. Writing a migration file is fine; running it on real data follows the guardrails. |
 | Schema/data migration in any engine | Existing migration skill when a compatibility-safe transition is needed; engine/version-specific official docs and tests. Don't force Postgres or Supabase onto PHP/MySQL or another chosen stack. |
 | Unknown failure, incorrect query or integration regression | Existing systematic-debugging/investigate-first as routed by Superpowers. Evidence first, one hypothesis at a time; no speculative parallel rewrites. |
@@ -15,6 +15,6 @@ Core skills cover workflow/design; these domain modules are conditional, not ext
 
 Start with the actual task. A UI spacing fix loads none of these backend modules. A booking API loads API/data/auth guidance that matches its stack. A webhook loads provider verification/retry/idempotency guidance; it does not require microservices. Add further skills only for a demonstrated gap.
 
-## Sources and installation provenance
+## Sources
 
-The authoritative [dependency lock](https://github.com/generosomm/universal-web-dev/blob/main/dependencies.lock.json) records pinned revisions; [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md) records publishers and license sources. Installation downloads source only, without executing upstream scripts. Pinning is not a security or runtime-compatibility certification. Review updates separately from feature work; no automatic provider/account provisioning.
+The authoritative [dependency lock](https://github.com/generosomm/universal-web-dev/blob/main/dependencies.lock.json) records pinned revisions; [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md) records publishers and license sources. Pinning is not a security or runtime-compatibility certification. Review updates separately from feature work; no automatic provider/account provisioning.

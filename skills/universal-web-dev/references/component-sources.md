@@ -12,7 +12,7 @@ Read this when a task adds icons, a ready-made component or a ready-made service
 
 ## Install safely
 
-- Use the install command from the component's own page or README, copied exactly; never guess a package or registry name from a display name.
+- Add a component only with the developer's approval, using the command on its own page, copied exactly; never guess a package or registry name from a display name.
 - For npm packages, confirm the maintainer or repository matches the source below.
 - Components copied into the project become its code: keep the license notice the source asks for. Authors and licenses: [credits](https://github.com/generosomm/universal-web-dev/blob/main/CREDITS.md#referenced-not-installed).
 
@@ -20,7 +20,7 @@ Read this when a task adds icons, a ready-made component or a ready-made service
 
 | Source | License | Good for |
 | --- | --- | --- |
-| [FeralUI](https://feralui.dev) (mortspace) | MIT per piece | Playful physics. npm: `pullcord`, `playcaptcha`, `feral-blob`, `feral-fur` (not `fur`, another author's package). Copy `src`: `stamp`, `liquid-glass-tip`. DeskFolio and AniMaps have no license: don't copy |
+| [FeralUI](https://feralui.dev) (mortspace) | MIT per piece | Playful physics pieces, such as `pullcord`, `feral-blob` and `stamp`. DeskFolio and AniMaps have no license: don't copy |
 | [Motion Primitives](https://motion-primitives.com) | MIT | Restrained motion building blocks, such as text effects |
 | [Magic UI](https://magicui.design) | MIT | Animated sections and effects; filter hard against the generic-look list above |
 | [Cult UI](https://www.cult-ui.com) | MIT | Tactile shadcn components: docks, toolbars, expandable cards |
