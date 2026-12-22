@@ -29,15 +29,11 @@ REPO = 'https://github.com/generosomm/universal-web-dev'
 BLOB = REPO + '/blob/main/'
 SITE = 'https://uwd.generosomm.dev'
 SKILLS_CLI = ', with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3)'
-# Script-free companions, in routing priority. Companions that ship scripts (brainstorming,
-# executing-plans, systematic-debugging, webapp-testing...) or are too large for the limit
-# (impeccable, design-taste-frontend, ui-ux-pro-max, owasp-security) are left out, and so is the
-# explicit-only prototype, to stay under the size limit.
+# A small set of script-free companions: the directory refused larger copies with "Too much text to check".
+# The skill uses its fallbacks for the rest.
 INCLUDED = [
-    'ponytail', 'verification-before-completion', 'test-driven-development', 'writing-plans',
-    'requesting-code-review', 'receiving-code-review', 'frontend-design', 'emil-design-eng',
-    'break-ui', 'mobile-native', 'performance', 'core-web-vitals', 'seo-aeo-best-practices',
-    'humanizer', 'pick-ui-library',
+    'ponytail', 'verification-before-completion', 'frontend-design', 'mobile-native',
+    'seo-aeo-best-practices', 'pick-ui-library',
 ]
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
 # Pages about installing things this copy doesn't have.
@@ -119,22 +115,6 @@ PATCHES = {
         ("Use with the `postgres` profile's Supabase Postgres guidance for SQL itself |", "Use with Supabase's Postgres guidance for SQL itself |"),
         ("Link only: read in the source, don't copy or redistribute |", "Link only: don't copy or redistribute |"),
     ],
-    ('performance', 'SKILL.md'): [
-        ("With Chrome DevTools MCP, use `performance_start_trace`",
-         "If the user already has Chrome DevTools tools connected, use `performance_start_trace`"),
-        ("It defines Chrome DevTools MCP routing,", "It defines browser-tool routing,"),
-    ],
-    ('performance', 'references/MEASUREMENT.md'): [
-        ("prefer this route. With Chrome DevTools MCP:",
-         "prefer this route. If the user already has Chrome DevTools tools connected:"),
-        ("Chrome DevTools MCP's Lighthouse navigation mode", "The Lighthouse navigation mode"),
-        ("* [Chrome DevTools MCP tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md)\n", ""),
-    ],
-    ('core-web-vitals', 'SKILL.md'): [
-        ("With Chrome DevTools MCP, trace summaries", "If the user already has Chrome DevTools tools connected, trace summaries"),
-        ("(Chrome DevTools MCP: `performance_start_trace`)", "(`performance_start_trace`, when connected)"),
-        ("through Chrome DevTools MCP's `lighthouse_audit`", "through `lighthouse_audit`"),
-    ],
     ('universal-web-dev', 'references/component-sources.md'): [
         ("`npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds", "added with the shadcn CLI, as its site shows; adds"),
         ("- Use the install command from the component's own page or README, copied exactly;",
@@ -168,9 +148,9 @@ PATCHES = {
          "[Hermes Atlas](https://hermesatlas.com/lists/top-skills).", ""),
     ],
 }
-# The directory states no size limit. In December 2026 it refused 491 KiB with "Too much text to check",
-# so this stops the build well below that; its own check is the real test.
-MAX_TEXT_TOTAL = 400 * 1024
+# The directory states no size limit. In December 2026 it refused 491 and 395 KiB with "Too much text to
+# check", so this stops the build well below that; its own check is the real test.
+MAX_TEXT_TOTAL = 220 * 1024
 MAX_FILE = 256 * 1024
 MAX_FILES = 512
 
@@ -352,8 +332,7 @@ def build(out, version, install=None):
         'supportUrl': REPO + '/issues',
         'documentationUrl': REPO + '#readme',
         'keywords': claude['keywords'],
-        # No icon: the directory refuses one when any text names an image file, and the performance
-        # skills do (their code examples load hero.webp and the like).
+        # No icon: the directory refuses one when any text names an image file.
     }
     (out / '.claude-plugin').mkdir(exist_ok=True)
     (out / '.claude-plugin' / 'plugin.json').write_text(json.dumps(plugin, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
