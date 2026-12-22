@@ -189,3 +189,7 @@ Eight builds of one made-up cafe site by Claude Sonnet, medium effort, with the 
 - Small tests on Haiku with a Sonnet judge, 3 runs, latest wording: `ticked-feature-builds` 3 of 3, `approved-plan-still-gets-designs` 3 of 3 (0 of 3 without the skill). The second scored between 0 and 3 of 3 on earlier wordings. `design-three-options` was 1 of 3 on an earlier wording.
 - Round 9 used the finished check with no help: all four frontend skills opened, a design pick awaited, 0 Taste failures on both pages, Impeccable's `context` and `detect` run and three small faults fixed, and the shared form code moved into one file. The form handled 10 of 12 checks as the test expected; one miss was a test assumption (half-hour pickup slots), the other a quantity over 20 reduced without a message. Usage $1.85. It did not run the UI/UX search; the check now asks for it (unit tested, not built with yet).
 - Not tested: the reusable-component rules in a framework, and the check on Codex or other hosts (it is for Claude Code only).
+
+### Launch setup, 22 December 2026
+
+"Safe to launch" now means the whole setup, listed line by line in every launch answer. Haiku, Sonnet judge, 3 runs each: `safe-to-launch-covers-setup` 3 of 3 with the skill, 0 of 3 without (it checks the skill's own list); `audit-reports-coverage` 2 of 3 and 0 of 3. With the rule only in the readiness reference, none of 4 answers mentioned backups, alerts or undo, so it moved to SKILL.md. Not tested on a real launch.
