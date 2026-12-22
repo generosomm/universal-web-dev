@@ -30,6 +30,7 @@ class BuildDirectoryTests(unittest.TestCase):
             (folder / directory.installer.RECEIPT).write_text('{}')
             for (skill, rel), changes in directory.PATCHES.items():
                 if skill == name:
+                    (folder / rel).parent.mkdir(parents=True, exist_ok=True)
                     (folder / rel).write_text('\n'.join(old for old, _ in changes))
             for rel, text in self.extra.get(name, {}).items():
                 (folder / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -61,6 +62,8 @@ class BuildDirectoryTests(unittest.TestCase):
         self.assertIn("Don't stop for missing ones", text)
         self.assertIn('/plugin install universal-web-dev@universal-web-dev', text)
         self.assertIn('Once used for a project', text)  # the rest of SKILL.md is kept
+        self.assertNotIn('requests follow [INSTALL.md]', text)
+        self.assertGreaterEqual((self.out / 'README.md').read_text(encoding='utf-8').count('\n- "'), 3)  # policy 3E
 
     def test_links_to_files_outside_the_build_point_at_the_repo(self):
         directory.build(self.out, '1.0.0', install=self.fake_install)
@@ -80,6 +83,8 @@ class BuildDirectoryTests(unittest.TestCase):
             for old, new in changes:
                 self.assertNotIn(old, text)
                 self.assertIn(new, text)
+            self.assertNotIn('DevTools MCP', text)
+            self.assertNotIn('adds an MCP server', text)
         for skill, _ in directory.PATCHES:
             if skill != 'universal-web-dev':
                 self.assertIn('Changed for the Claude directory', (self.out / 'skills' / skill / 'UPSTREAM-NOTICE.txt').read_text())
