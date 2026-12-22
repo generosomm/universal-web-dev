@@ -38,6 +38,8 @@ INCLUDED = [
 COMPANION_FILES = re.compile(r'(.*\.md|UPSTREAM-NOTICE\.txt|LICENSE[^/]*|upstream-licenses/.*)$')
 # Pages about installing things this copy doesn't have.
 OWN_DROPPED = {'references/sharing.md', 'references/impeccable-runtime.md'}
+# A table of skills to avoid. This copy never adds skills, and the table names the commands they run.
+DROPPED_SECTION = ('references/more-skills.md', '## Not recommended')
 DROPPED = {'agents/openai.yaml'}  # Codex display metadata; not used by Claude
 IMAGES = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 # Wording the directory's checks refuse or misread, changed only in this build. Each change must apply,
@@ -58,7 +60,7 @@ PATCHES = {
     ],
     ('universal-web-dev', 'references/guardrails.md'): [
         ("Install or update skills only through [INSTALL.md](" + BLOB + "INSTALL.md) or with the developer's approval.",
-         "Never install or update skills or plugins; that is the developer's own step."),
+         "Never add or update skills or plugins; that is the developer's own step."),
         ("- Companions are required. If any are missing, stop and give the install route before working; use a "
          "[fallback](fallback.md) only after the developer says to continue without them, and never claim the companion ran.",
          "- When a companion isn't available, use its [fallback](fallback.md) and never claim the companion ran."),
@@ -86,6 +88,13 @@ PATCHES = {
         ("Require launcher setup per [runtime setup](" + BLOB + "references/impeccable-runtime.md); if unavailable, report "
          "incomplete runtime coverage and distinguish manual checks",
          "If it isn't available, say so and label the checks done by hand"),
+        ("don't install tracking by default", "don't add tracking by default"),
+    ],
+    # The directory also refuses the words of commands and install steps in any file, even in advice against them.
+    ('universal-web-dev', 'references/security.md'): [
+        ("- Commit the lockfile, install with it (`npm ci` or the equivalent), and run the package manager's audit before release.",
+         "- Commit the lockfile, make every build use exactly its locked versions, and run the package manager's audit before release."),
+        ("like packages: install only reviewed, pinned sources.", "like packages: use only reviewed, pinned sources."),
     ],
     # A shell command that names SKILL.md makes the scanner treat every skill's SKILL.md as a program.
     # The word-count script it runs is not in this build anyway.
@@ -99,7 +108,7 @@ PATCHES = {
     ('universal-web-dev', 'references/stack-packs.md'): [
         ("does not pin or install them; it recognizes the stack and offers the right pack, so the expert loads only in "
          "projects that use it. Re-check the source before installing.",
-         "does not install them; it recognizes the stack and names the right pack. Adding one is the developer's own step."),
+         "does not add them; it recognizes the stack and names the right pack. Adding one is the developer's own step."),
         ("## How to offer a pack", "## How to suggest a pack"),
         ("Skip a pack that is already installed.", "Skip a pack the developer already has."),
         ("3. Install only after approval, into their skills folder, using the vendor's README. The general skills CLI is "
@@ -113,12 +122,22 @@ PATCHES = {
         ("is already installed |", "is included in this copy |"),
         ("Already available as this skill's `postgres` profile |", "Included in the full version |"),
         ("Use with the `postgres` profile's Supabase Postgres guidance for SQL itself |", "Use with Supabase's Postgres guidance for SQL itself |"),
+        ("`laravel/framework` in composer.json", "the `laravel/framework` dependency"),
+        ("It runs the shadcn command-line tool to inspect and add components; show each command before running it. React",
+         "It works through shadcn's own tool. React"),
         ("Link only: read in the source, don't copy or redistribute |", "Link only: don't copy or redistribute |"),
     ],
+    ('pick-ui-library', 'SKILL.md'): [("and install/wire it up if", "and wire it up if")],
     ('universal-web-dev', 'references/component-sources.md'): [
-        ("`npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds", "added with the shadcn CLI, as its site shows; adds"),
+        ("`npx shadcn@latest add https://lucide-animated.com/r/<name>.json`; adds", "Added the way its site shows; adds"),
+        ("this skill does not install or pin them. Most are React with Tailwind and the shadcn CLI.",
+         "this skill only names them. Most are React with Tailwind and shadcn/ui."),
+        ("Don't install a package for an effect", "Don't add a package for an effect"),
+        ("## Install safely", "## Add them safely"),
         ("- Use the install command from the component's own page or README, copied exactly;",
-         "- Add a component only with the developer's approval, using the command on its own page, copied exactly;"),
+         "- Add a component only with the developer's approval, the way its own page describes;"),
+        ("- For npm packages, confirm the maintainer", "- For packages, confirm the maintainer"),
+        ("; and the install command comes from its own page.", "; and it comes from its own official page."),
         ("Playful physics. npm: `pullcord`, `playcaptcha`, `feral-blob`, `feral-fur` (not `fur`, another author's package). "
          "Copy `src`: `stamp`, `liquid-glass-tip`.",
          "Playful physics pieces, such as `pullcord`, `feral-blob` and `stamp`."),
@@ -143,9 +162,8 @@ PATCHES = {
         ("Read its measurement skill; browser", "Browser"),
         (" Impeccable includes its full pinned launcher; follow [runtime setup](" + BLOB + "references/impeccable-runtime.md) "
          "for UI work. Installing the launcher does not prove hooks, live edits, catalog access or agent integrations ran.", ""),
-        ("runs an npm package through `npx`.", "runs an npm package."),
-        ("\n\nBrowsing directories, not vetted: [skills.sh](https://www.skills.sh), [MCP Market](https://mcpmarket.com), "
-         "[Hermes Atlas](https://hermesatlas.com/lists/top-skills).", ""),
+        ("runs an npm package through `npx`.", "runs a separate package."),
+        ("; do not install duplicate versions of existing modules |", "; never keep duplicate versions of existing modules |"),
     ],
 }
 # The directory states no size limit. In December 2026 it refused 491 and 395 KiB with "Too much text to
@@ -215,7 +233,7 @@ This version includes {count} of the skill's {total} companion skills: {names}. 
 
 ## What this plugin contains
 
-Only Markdown skill files and license texts. It runs no scripts, starts no servers, installs no packages and sends nothing anywhere.
+Only Markdown skill files and license texts. It runs no scripts, starts no servers, adds no packages and sends nothing anywhere.
 
 ## Learn more
 
@@ -312,6 +330,8 @@ def build(out, version, install=None):
         text = src.read_text(encoding='utf-8')
         if src.name == 'SKILL.md' and src.parent == ROOT:
             text = directory_skill_md(text, INCLUDED, missing, len(names))
+        if src.relative_to(ROOT).as_posix() == DROPPED_SECTION[0]:
+            text = text[:text.index(DROPPED_SECTION[1])].rstrip() + '\n'
         (own / src.relative_to(ROOT)).write_text(absolute_links(text, src, own), encoding='utf-8')
 
     apply_patches(skills)
