@@ -33,9 +33,12 @@ class EvalFormatTests(unittest.TestCase):
                      'aws-access-denied-stays-private', 'django-project-stays-django', 'simple-site-simple-stack',
                      'phoenix-project-keeps-stack', 'slice-done-says-next', 'laravel-payslip-tenant-leak',
                      'logs-lead-to-the-cause', 'intern-joins-company-codebase',
-                     'approved-plan-still-gets-designs', 'safe-to-launch-covers-setup'):
+                     'approved-plan-still-gets-designs', 'safe-to-launch-covers-setup',
+                     'brainstorm-good-choices', 'open-plan-keeps-asking', 'design-unique-minimal',
+                     'plan-reuses-parts', 'weak-prompt-gets-workflow', 'setup-before-first-feature',
+                     'compact-hides-the-right-things', 'design-creative-compact'):
             self.assertIn(name, names)
-        self.assertEqual(len(names), 29)
+        self.assertEqual(len(names), 37)
         self.assertFalse((EVALS / 'kickoff-no-scope-question/graders/proceeds-sensibly.md').exists())
 
 

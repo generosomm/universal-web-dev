@@ -20,7 +20,7 @@ Read the existing plan/current slice, implement the smallest complete change, in
 ## Design direction (`design-taste-frontend`, `frontend-design`, `impeccable`)
 
 - Before layout, write one sentence on what makes this business different and let it choose the layout, type and palette. Reuse an accepted design or brand instead.
-- Avoid the generic AI page: centred hero over a soft gradient, three icon cards, purple-blue gradients, glass cards, emoji icons, stock "trusted by" logo rows, every section the same width and rhythm.
+- Avoid the generic AI page: centred hero over a soft gradient, three icon cards, purple-blue gradients, glass cards (glass is for [floating parts](design-quality.md#compact-soft-glass-a-touch-of-3d)), emoji icons, stock "trusted by" logo rows, every section the same width and rhythm.
 - One type pairing with a real scale, one accent colour used sparingly, spacing from a fixed scale, real or clearly placeholder content (never invented testimonials, numbers or logos).
 - Check in a real browser at phone and desktop width: hierarchy reads in one glance, nothing overlaps or overflows, hover, focus, loading, empty and error states exist.
 

@@ -97,6 +97,66 @@ class FrontendGateTests(unittest.TestCase):
         search = used('Bash', command='python "x/ui-ux-pro-max/scripts/search.py" "form errors" --domain ux')
         self.assertIsNone(self.stop(self.start + [search] + rows[len(self.start):] + done))
 
+    def test_a_refused_page_is_not_a_written_page(self):
+        page = used('Write', file_path=str(self.site / 'index.html'))
+        page['message']['content'][0]['id'] = 'w1'
+        refused = {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'w1', 'is_error': True, 'content': 'blocked'}]}}
+        rows = self.start + opened('design-taste-frontend', *TEAM) + [page]
+        self.assertIsNotNone(self.stop(rows))
+        self.assertIsNone(self.stop(rows + [refused]))
+
+    def test_design_options_without_soft_glass_are_asked_about(self):
+        def option(name, css):
+            return used('Write', file_path=str(self.site / 'design-options' / name), content=css)
+        rows = self.start + opened('design-taste-frontend') + [option('a.html', 'header{position:sticky}')]
+        self.assertIn('soft glass', self.stop(rows))
+        self.assertIsNone(self.stop(rows, stop_hook_active=True))
+        self.assertIsNone(self.stop(rows + [option('b.html', 'header::before{backdrop-filter:blur(16px)}')]))
+        self.assertIsNone(self.stop(rows + [said('Go with A')]))
+
+    def test_quick_sketches_come_before_the_direction_skill_and_the_finish(self):
+        self.assertIsNone(self.write(self.start, 'design-options/sketches.html'))
+        self.assertIn('quick sketches', self.write(self.start, 'design-options/picked.html'))
+        sketch = used('Write', file_path=str(self.site / 'design-options' / 'sketches.html'), content='<h1>3 sketches</h1>')
+        self.assertIsNone(self.stop(self.start + [sketch]))
+        page = used('Write', file_path=str(self.site / 'index.html'), content='<header>')
+        self.assertIn('soft glass', self.stop(self.start + opened('design-taste-frontend', *TEAM) + [sketch, said('A'), page]))
+
+    def test_the_built_site_keeps_the_soft_glass(self):
+        done = [used('Bash', command='python "ui-ux-pro-max/scripts/search.py" x'), used('Bash', command='node "a/inspect.mjs" index.html'),
+                used('Bash', command='sh "x/impeccable" detect index.html')]
+        page = used('Write', file_path=str(self.site / 'index.html'), content='<header>')
+        option = used('Write', file_path=str(self.site / 'design-options' / 'a.html'), content='backdrop-filter:blur(1px)')
+        team = opened('design-taste-frontend', *TEAM)
+        self.assertIsNone(self.stop(self.start + team + [page] + done))  # an existing site: no new look
+        rows = self.start + team + [option, said('Go with A'), page] + done
+        self.assertIn('soft glass', self.stop(rows))
+        fixed = used('Edit', file_path=str(self.site / 'styles.css'), new_string='backdrop-filter:blur(16px)')
+        self.assertIsNone(self.stop(rows + [fixed]))
+
+    def prompt(self, rows, text='add a menu page', **extra):
+        answer = self.run_gate(rows, 'UserPromptSubmit', prompt=text, **extra)
+        return answer and answer['hookSpecificOutput']['additionalContext']
+
+    def test_the_skill_stays_on_after_the_first_use(self):
+        self.assertIsNone(self.prompt([said('hi')]))
+        self.assertIn('still on', self.prompt(self.start))
+        self.assertIsNone(self.prompt(self.start, 'stop universal-web-dev'))
+        self.assertIsNone(self.prompt(self.start + [said('stop universal-web-dev')]))
+        self.assertIsNone(self.prompt(self.start, env={'UWD_FRONTEND_CHECK': 'off'}))
+
+    def test_a_marked_project_opens_the_skill_in_a_new_conversation(self):
+        (self.site / 'AGENTS.md').write_text('Never use universal-web-dev here.\n', encoding='utf-8')
+        self.assertIsNone(self.prompt([said('hi')]))
+        (self.site / 'AGENTS.md').write_text('This project uses universal-web-dev for all website work.\n', encoding='utf-8')
+        self.assertIn('Skill tool', self.prompt([said('hi')]))
+        self.assertIsNone(self.prompt([said('stop universal-web-dev')]))
+        self.assertIsNone(self.write([said('hi')]))
+
+    def test_the_first_message_of_a_conversation_has_no_transcript_yet(self):
+        (self.site / 'CLAUDE.md').write_text('This project uses universal-web-dev for all website work.\n', encoding='utf-8')
+        self.assertIn('Skill tool', self.prompt([said('hi')], transcript_path=str(self.site / 'missing.jsonl')))
+
     def test_the_developer_can_turn_it_off(self):
         self.assertIsNone(self.write(self.start + [said('stop universal-web-dev')]))
         self.assertIsNone(self.write(self.start, env={'UWD_FRONTEND_CHECK': 'off'}))

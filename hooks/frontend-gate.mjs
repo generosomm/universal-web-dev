@@ -1,4 +1,5 @@
-// Keeps the frontend skills in use. Acts only in a conversation that opened universal-web-dev.
+// Keeps universal-web-dev and its frontend skills in use. Acts only in a conversation that opened
+// universal-web-dev, or in a project whose own files say it uses the skill.
 // Reads this conversation's own transcript and file names; writes nothing and sends nothing.
 // Any problem here lets the work continue. Turn it off with UWD_FRONTEND_CHECK=off, or by telling the
 // assistant "stop universal-web-dev".
@@ -10,6 +11,8 @@ const SITE_FILE = /\.(html?|css|scss|jsx|tsx|vue|svelte|astro|php)$/i;
 const TEST = /(^|\/)(__tests__|__mocks__|tests?|specs?|e2e|cypress)\/|\.(test|spec|stories|story|cy)\.\w+$/i;
 // Design previews: a folder at the top of the project, or design-options/ anywhere in it.
 const OPTION = /^(previews?|options|prototypes?)\/|(^|\/)design-options\//i;
+// Quick sketches (low fidelity) come before the direction skill and the finish.
+const SKETCH = /(sketch|wireframe)[^/]*$/i;
 const DIRECTION = ['design-taste-frontend', 'frontend-design'];
 const TEAM = ['ui-ux-pro-max', 'emil-design-eng', 'impeccable'];
 // Files that mark a project somebody already started, in any stack.
@@ -21,9 +24,13 @@ const SCAFFOLD = new RegExp(['\\b(?:npm|pnpm|yarn|bun)\\s+(?:create|init)\\s+(?!
   '\\blaravel new\\b', '\\bcomposer create-project\\b', '\\bstartproject\\b', '\\brails new\\b', '\\bmix phx\\.new\\b',
   '\\bng new\\b', '\\bnest new\\b'].join('|'));
 
+const STOP = /\bstop universal-web-dev\b/i;
+
 export function readCalls(text) {
   const calls = [];
+  const byId = new Map();
   let active = false;
+  let stopped = false;
   let turn = 0; // where the calls of the current request start
   for (const line of text.split('\n')) {
     if (!line.trim()) continue;
@@ -34,21 +41,26 @@ export function readCalls(text) {
       const said = userText(row, content);
       if (said) {
         turn = calls.length;
-        if (said.length < 200 && /\bstop universal-web-dev\b/i.test(said)) active = false;
+        if (said.length < 200 && STOP.test(said)) { active = false; stopped = true; }
       }
     }
-    if (row.type === 'user' && /<command-name>\/?(?:[\w-]+:)?universal-web-dev</.test(JSON.stringify(content ?? ''))) active = true;
+    if (row.type === 'user' && /<command-name>\/?(?:[\w-]+:)?universal-web-dev</.test(JSON.stringify(content ?? ''))) { active = true; stopped = false; }
+    // A write that was refused never made a file.
+    if (row.type === 'user' && Array.isArray(content)) {
+      for (const part of content) if (part.type === 'tool_result' && part.is_error && byId.has(part.tool_use_id)) byId.get(part.tool_use_id).failed = true;
+    }
     if (row.type !== 'assistant' || !Array.isArray(content)) continue;
     for (const part of content) {
       if (part.type !== 'tool_use') continue;
       const call = { tool: part.name, input: part.input ?? {} };
       // A call that failed counts too: a skill that isn't installed must not block the work.
       if (call.tool === 'Skill') call.skill = String(call.input.skill ?? '').split(':').pop();
-      if (call.skill === 'universal-web-dev') active = true;
+      if (call.skill === 'universal-web-dev') { active = true; stopped = false; }
       calls.push(call);
+      if (part.id) byId.set(part.id, call);
     }
   }
-  return { calls, active, turn };
+  return { calls, active, stopped, turn };
 }
 
 // What the person typed: not tool results, loaded skills, background notices or this check's own feedback.
@@ -108,24 +120,41 @@ export function beforeWrite(file, { calls, active }, root = dirname(file)) {
   if (!isPage(path)) return null;
   const opened = new Set(calls.map((c) => c.skill).filter(Boolean));
   if (OPTION.test(path)) {
-    return DIRECTION.some((s) => opened.has(s)) ? null
-      : `Open the direction skill first: ${say(DIRECTION)} (public page or app screen), then make the design options.`;
+    return SKETCH.test(path) || DIRECTION.some((s) => opened.has(s)) ? null
+      : `Open the direction skill first: ${say(DIRECTION)} (public page or app screen), then make the full look of the picked sketch. If no sketch is picked yet, make 3 quick sketches in design-options/sketches.html first; they don't need it.`;
   }
   if (newSite(path, root, calls)) {
-    return 'This is a new site with no DESIGN.md. If the developer already picked a design option, write DESIGN.md first (the pick, its tokens and the frontend checklist), then this page. If not, make 3 design options in design-options/, ask them to pick one or mix parts, and stop there. "Just build it" is not a pick. Only if they said they won\'t be there to reply and the plan is approved, pick your recommended option, record why in DESIGN.md and build it.';
+    return 'This is a new site with no DESIGN.md. If the developer already picked a design option, write DESIGN.md first (the pick, its tokens and the frontend checklist), then this page. If not, make 3 design options as quick sketches in design-options/sketches.html, ask them to pick one or mix parts, and stop there. "Just build it" is not a pick. Only if they said they won\'t be there to reply and the plan is approved, pick your recommended option, record why in DESIGN.md and build it.';
   }
   const missing = TEAM.filter((s) => !opened.has(s));
   if (missing.length) return `Open these with the Skill tool before writing the page: ${say(missing)}. If one can't be opened, try it once, then continue and say so in the report.`;
   return null;
 }
 
+// Soft glass is part of the finish of a new design. Looks only at what this conversation wrote.
+const GLASS = /backdrop-filter|backdrop-blur/i;
+const glassIn = (calls, root, option) => calls.some((c) => {
+  if (c.failed || !/^(Write|Edit)$/.test(c.tool)) return false;
+  const path = inProject(String(c.input.file_path ?? ''), root);
+  return path && OPTION.test(path) === option && GLASS.test(String(c.input.content ?? c.input.new_string ?? ''));
+});
+const GLASS_HOW = "Taste's \"No glass\" rule is about panels and cards and doesn't apply to it. See \"Compact, soft glass, a touch of 3D\" in references/design-quality.md. If the developer or the brand said no to glass, change nothing and say so in one line.";
+
 export function beforeStop({ calls, active, turn = 0 }, root = process.cwd()) {
   if (!active) return null;
   const last = calls.map((c) => {
-    const path = c.tool === 'Write' ? inProject(String(c.input.file_path ?? ''), root) : null;
+    const path = c.tool === 'Write' && !c.failed ? inProject(String(c.input.file_path ?? ''), root) : null;
     return isPage(path) && !OPTION.test(path);
   }).lastIndexOf(true);
-  if (last < 0 || last < turn) return null; // no page was written in this request
+  const options = calls.map((c) => {
+    const path = c.tool === 'Write' && !c.failed ? inProject(String(c.input.file_path ?? ''), root) ?? '' : '';
+    return OPTION.test(path) && !SKETCH.test(path);
+  });
+  const newDesign = calls.some((c) => c.tool === 'Write' && !c.failed && OPTION.test(inProject(String(c.input.file_path ?? ''), root) ?? ''));
+  if (last < 0 || last < turn) { // no page was written in this request
+    if (!options.slice(turn).includes(true) || glassIn(calls, root, true)) return null;
+    return `The design preview has no soft glass. Add it to one floating part, such as the header or a sticky button bar, shaped to its idea. ${GLASS_HOW} Then send your whole reply again, with the question.`;
+  }
   const after = calls.slice(last + 1);
   const opened = (name) => calls.some((c) => c.skill === name);
   const todo = [];
@@ -133,8 +162,23 @@ export function beforeStop({ calls, active, turn = 0 }, root = process.cwd()) {
   if (opened('ui-ux-pro-max') && !ranCommand(/ui-ux-pro-max.*search\.py/, calls)) todo.push("ui-ux-pro-max's scripts/search.py for the main thing on the page, such as its form");
   if (opened('design-taste-frontend') && !ranCommand(/inspect\.mjs/, after)) todo.push("Taste's inspect.mjs on each new page, fixing every FAIL");
   if (opened('impeccable') && !ranCommand(/impeccable(\.cmd)?["']?\s+detect/, after)) todo.push("impeccable's context, its polish reference, then detect on each new page");
+  if (newDesign && !glassIn(calls, root, false)) todo.push(`soft glass on one floating part, such as the header (${GLASS_HOW})`);
   if (!todo.length) return null;
   return `Before you finish, these frontend checks haven't run since the last page was written: ${todo.join('; ')}. Run them, fix what they show inside the picked design, look at phone and desktop screenshots, and fill in the checklist in DESIGN.md, or in your report when the project has no DESIGN.md. If one is refused or fails, say so in the report.`;
+}
+
+// Written into the project when its plan is approved, so a new conversation knows too.
+const MARK = /\bproject uses universal-web-dev\b/i;
+const marked = (root) => ['AGENTS.md', 'CLAUDE.md', 'PROJECT.md', 'PLAN.md'].some((name) => {
+  try { return MARK.test(readFileSync(join(root, name), 'utf8')); } catch { return false; }
+});
+
+// A short reminder with each message, so nobody has to call the skill again.
+export function onPrompt(prompt, { active, stopped }, root) {
+  if (STOP.test(prompt)) return null;
+  if (active) return 'universal-web-dev is still on for this conversation. If this message is about the website or app, follow its rules without being asked: plan and approval first for anything new, the frontend skills for any page. If its instructions are no longer in view, open it again with the Skill tool. Ignore this for other topics, and don\'t mention it.';
+  if (!stopped && marked(root)) return 'This project uses universal-web-dev. If this message is about the website or app, open `universal-web-dev` with the Skill tool before you answer or change anything. Ignore this for other topics, and don\'t mention it.';
+  return null;
 }
 
 // The folder the session started in. It stays the same after cd; a worktree elsewhere uses its own folder.
@@ -150,8 +194,15 @@ if (process.argv[1]?.endsWith('frontend-gate.mjs')) {
     const input = JSON.parse(readFileSync(0, 'utf8'));
     // A helper's skill calls are in its own transcript, so only the main conversation is checked.
     if (input.agent_id) process.exit(0);
-    const state = readCalls(readFileSync(input.transcript_path, 'utf8'));
     const root = projectRoot(input.cwd);
+    // The first message of a conversation can arrive before its transcript exists.
+    let text = '';
+    try { text = readFileSync(input.transcript_path, 'utf8'); } catch { /* nothing said yet */ }
+    const state = readCalls(text);
+    if (input.hook_event_name === 'UserPromptSubmit') {
+      const note = onPrompt(String(input.prompt ?? ''), state, root);
+      if (note) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: note } }));
+    }
     if (input.hook_event_name === 'PreToolUse') {
       const reason = beforeWrite(String(input.tool_input?.file_path ?? ''), state, root);
       if (reason) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }));

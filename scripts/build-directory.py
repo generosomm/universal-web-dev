@@ -197,7 +197,7 @@ Before the first task in a conversation, check which companions are available; a
 
 def directory_skill_md(text, included, missing, total):
     start = text.index('## Companion skills are required')
-    end = text.index('Once used for a project', start)
+    end = text.index('Once used, this skill stays on', start)
     return text[:start] + gate(included, missing, total) + text[end:]
 
 

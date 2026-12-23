@@ -62,7 +62,7 @@ class BuildDirectoryTests(unittest.TestCase):
         self.assertNotIn('stop before working', text)
         self.assertIn("Don't stop for missing ones", text)
         self.assertIn('https://uwd.generosomm.dev', text)
-        self.assertIn('Once used for a project', text)  # the rest of SKILL.md is kept
+        self.assertIn('Once used, this skill stays on', text)  # the rest of SKILL.md is kept
         self.assertNotIn('requests follow [INSTALL.md]', text)
         self.assertGreaterEqual((self.out / 'README.md').read_text(encoding='utf-8').count('\n- "'), 3)  # policy 3E
 

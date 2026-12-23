@@ -95,10 +95,10 @@ class PluginManifestTests(unittest.TestCase):
             self.assertFalse((ROOT / folder).exists(), folder)
         self.assertFalse((ROOT / '.mcp.json').exists())
 
-    def test_the_only_hook_is_the_frontend_check(self):
+    def test_the_only_hook_is_the_automatic_check(self):
         self.assertEqual(sorted(p.name for p in (ROOT / 'hooks').iterdir()), ['frontend-gate.mjs', 'hooks.json'])
         hooks = json.loads((ROOT / 'hooks' / 'hooks.json').read_text(encoding='utf-8'))['hooks']
-        self.assertEqual(sorted(hooks), ['PreToolUse', 'Stop'])
+        self.assertEqual(sorted(hooks), ['PreToolUse', 'Stop', 'UserPromptSubmit'])
         self.assertEqual([group['matcher'] for group in hooks['PreToolUse']], ['Write'])
         for groups in hooks.values():
             for group in groups:

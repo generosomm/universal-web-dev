@@ -4,7 +4,7 @@ Phase: 1 Blueprint
 Risk: <security risk level>
 Approved by <who> on <date>: blueprint
 
-Mark each line **decided** (the developer chose it) or **recommended** (your proposal, waiting for approval). Write "not needed" with a reason rather than deleting a section. No invented prices, reviews or business facts.
+Mark each line **decided** (developer chose it) or **recommended** (your proposal). No blank lines at approval: write "not needed" with a reason. No invented prices, reviews or business facts.
 
 ## Goal and visitors
 - Site type and main goal:
@@ -13,14 +13,14 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 
 ## Pages and flow
 - Pages, navigation and URLs:
-- Flow of each key page (step by step, with what happens on errors):
+- Flow of each key page (each step, and errors):
 
 ## Features
 | Feature | Tier (must-have / small touch / later) | Needs behind the scenes | Ticked |
 | --- | --- | --- | --- |
 
 ## Design
-- Picked direction (from at least 3 previews):
+- Picked direction (from at least 3 quick sketches, then its full look):
 - Locked tokens: see DESIGN.md
 
 ## Content
@@ -28,7 +28,7 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 | --- | --- | --- | --- |
 
 ## SEO
-- Titles and descriptions, URL plan, sitemap, structured data:
+- Titles, descriptions, URL plan, sitemap, structured data:
 
 ## Stack and hosting
 - Framework and why (or "already chosen by <who>"):
@@ -44,11 +44,13 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 - Backups and restore test; where secrets are kept (`.env.example`, no real values):
 
 ## Reuse
-| Part | Source and license | Maintained? | Fits the stack? |
+| Part | Source, or from scratch and why | License, upkeep, fit checked? | Restyled to match by |
 | --- | --- | --- | --- |
 
+- Built just for this business, and why:
+
 ## Logging and errors
-- What users see when something fails (with a reference code to search by):
+- What users see on failure (with a reference code):
 - Server logs (no secrets) and error tracker:
 - Audit trail (who changed what), if records matter:
 - Who gets alerted:
@@ -66,14 +68,14 @@ Costs not checked on the provider's pricing page are marked "unchecked".
 
 - What makes the bill grow:
 - Spending alert, set up before anything is created, and who gets it:
-- Cloud account safety (extra sign-in protection, an everyday user with limited access, no long-lived keys in the project):
+- Cloud account safety (extra sign-in protection, everyday user with limited access, no long-lived keys):
 
 | Account or service | Monthly cost | In whose name |
 | --- | --- | --- |
 
 ## Records and testing
 - Status records and where they live:
-- Testing plan (including denied, invalid and failure cases):
+- Testing plan (denied, invalid, failure cases):
 
 ## Launch, handover and care
 - Launch steps:
