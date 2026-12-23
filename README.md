@@ -65,7 +65,7 @@ This is one example, built with Claude Sonnet 5.5 on 22 December 2026 after eigh
 2. Run `/reload-plugins`, or restart Claude Code.
 3. Describe your website: `use universal-web-dev to plan a site for my bakery`.
 
-This installs the skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The plugin adds one small check of its own, which makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-frontend-check-plugin-route-only). The skill names and descriptions add about 2,600 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
+This installs the skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The plugin adds one small check of its own, which keeps the skill on after its first use and makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-automatic-check-plugin-route-only). The skill names and descriptions add about 2,600 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
 
 ### Full kit in one message
 
@@ -106,9 +106,9 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 
 ## What you get
 
-**A plan you approve before anything is built.** Even "make me a website for my bakery" starts the same organized way: it says what it understood, shows the steps ahead and starts a brainstorm. The [prompt maker](https://uwd.generosomm.dev/prompts/#builder) gives it a head start. It asks one question at a time, usually 6 to 10 for a whole site, and every question comes with 3 or more good choices, a plain explanation of each, and room to type your own. It keeps asking until the goal, features, pages, look, content, setup, costs and safety are settled. For each feature it looks for a trusted ready-made part first, and builds from scratch only what's left. It then shows a blueprint: pages and page flow, features sorted into must-have, small touches and later, at least 3 design options to pick from, SEO, hosting, database, logging, privacy pages, costs and the launch steps. Nothing is built until you approve it, even if you say "choose for me". After that, it lists every account, tool and file to set up, and who does each, before the first feature. A new feature on an existing site gets a short plan first.
+**A plan you approve before anything is built.** Even "make me a website for my bakery" starts the same organized way: it says what it understood, shows the steps ahead and starts a brainstorm. The [prompt maker](https://uwd.generosomm.dev/prompts/#builder) gives it a head start. It asks one question at a time, usually 8 to 12 when you start with one line, and every question comes with 3 or more good choices, a plain explanation of each, and room to type your own. It keeps asking until the goal, real facts, features, pages, look, setup, costs and safety are settled, because every site is planned to go live, not as a mock-up. Once you've used it, it stays on for the rest of the project's website work. For each feature it looks for a trusted ready-made part first, and builds from scratch only what's left. It then shows a blueprint: pages and page flow, features sorted into must-have, small touches and later, at least 3 design options to pick from, SEO, hosting, database, logging, privacy pages, costs and the launch steps. Nothing is built until you approve it, even if you say "choose for me". After that, it lists every account, tool and file to set up, and who does each, before the first feature. A new feature on an existing site gets a short plan first.
 
-**A design made for the client.** New projects get a coherent direction grounded in the product and audience. Additional pages extend that direction. You choose from three creative designs that differ in idea, layout and mood, one of them unexpected. Each site stays compact: extra detail sits one tap away in dropdowns, tabs or steps, while prices and the main button stay in view. Soft glass is kept for floating parts such as the menu, with at most one small 3D piece a page. The agent reviews rendered hierarchy, content, interaction and accessibility; a fashionable palette alone is not a quality check. Your brand and accepted design come first.
+**A design made for the client.** New projects get a coherent direction grounded in the product and audience. Additional pages extend that direction. You choose from three quick sketches that differ in idea, layout and mood, one of them unexpected, then see only the one you pick in full before the site is built. Each site stays compact: extra detail sits one tap away in dropdowns, tabs or steps, while prices and the main button stay in view. Each has soft glass on a floating part such as the menu, with at most one small 3D piece a page. The agent reviews rendered hierarchy, content, interaction and accessibility; a fashionable palette alone is not a quality check. Your brand and accepted design come first.
 
 **Only the help a task needs.** Fixing a typo loads nothing extra and a bug loads the debugging skill. The big design manuals load for new pages, not for every edit.
 
@@ -185,7 +185,7 @@ A token is a small piece of text, roughly four characters, and it's what AI tool
 
 | You ask for | It loads | It skips |
 | --- | --- | --- |
-| A new site, or "make me a website for my bakery" | the blueprint: questions with choices, Information Architecture for pages, 3+ design previews, then your approval | building anything before you approve |
+| A new site, or "make me a website for my bakery" | the blueprint: questions with choices, Information Architecture for pages, 3+ quick design sketches, then your approval | building anything before you approve |
 | A typo or copy fix | nothing extra | all design and backend guidance |
 | Copy that sounds AI-written | Humanizer, working from your own words | design skills |
 | A bug fix | systematic debugging | design skills |
@@ -332,7 +332,7 @@ When someone else approves the work, tell your assistant so ("this is for a clie
 | 1. Brief | A filled [client brief](references/templates/client-brief.md), with unknowns marked and questions for you to send | |
 | 2. Scope | What's in the first launch, what waits, and the accounts and running costs | Approve the scope |
 | 3. Content | Who sends which text, photos and logins, and by when | |
-| 4. Design | At least three design options to pick from, on phone and desktop | Approve the direction |
+| 4. Design | At least three quick sketches to pick from, then the full look of the one you pick, on phone and desktop | Pick a sketch, then approve the look |
 | 5. Build | One working feature at a time, on a preview link | |
 | 6. Review rounds | Client feedback sorted into bugs, small adjustments and new requests | Approve each [change request](references/templates/change-request.md) |
 | 7. Acceptance | A Launch Readiness check, and the client tries the main flows | Sign off |
@@ -511,7 +511,7 @@ Installed skills still have discovery overhead. The host initially sees metadata
 | What | Tokens | When |
 | --- | --- | --- |
 | Every skill description (the companions plus this one) | about 2,600 | Initial discovery; names, paths and host formatting add overhead |
-| This skill's routing | about 5,700 (SKILL.md is about 22.8 KB) | Once when selected in a conversation; reuse loaded context |
+| This skill's routing | about 5,800 (SKILL.md is about 23.1 KB) | Once when selected in a conversation; reuse loaded context |
 | Every pinned upstream skill's full instructions added up | about 91,000 (measured before 1.1.0 changed the companions; remeasured at release) | Not a normal task budget: only relevant techniques and references should load |
 
 A typo loads nothing extra. A new landing page loads Taste and, at the end, Impeccable. Backend and Postgres guidance stay unloaded on a static site. `Prototype` and `Pick UI Library` load only when you invoke them yourself, in assistants that honour that setting, such as Claude Code.

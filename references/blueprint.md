@@ -19,7 +19,7 @@ Keep all three parts, in this shape, and leave out talk of tools, skills or this
 
 **Where we are:** **Plan (now)** → Pick a design → Set everything up → Build one part at a time → Check → Launch. Nothing gets built until you approve the plan and pick a design.
 
-**Question 1 of about 7: <the question>**
+**Question 1 of about 10: <the question>**
 1. **<choice>** (recommended): <what it does, costs and suits, and why you recommend it>
 2. **<choice>**: …
 3. **<choice>**: …
@@ -38,10 +38,12 @@ Every question offers 3 or more choices, recommended first with a one-line reaso
 
 - With a question tool (Claude Code's AskUserQuestion): 3 or 4 options; the tool adds "Other" for typing. Put the recommended option first and mark it "(Recommended)".
 - Without one (other tools, headless runs): a numbered list, recommended first, ending with "or type your own answer".
+- **No question goes out without choices, not even one for facts, content or accounts.** Then the choices are ways to answer: 1. send everything you have in one message, rough notes are fine (recommended); 2. send the basics now and the rest later, with missing parts marked; 3. I suggest the usual ones for this business and you correct them; 4. type your own. List what you need above them.
+- **Read short answers generously.** A reply that starts with a number picks that choice, and anything after it is extra detail ("1. It's Santol Street Dental" picks choice 1 and gives the name). Never repeat a question they answered.
 - Approval questions: Approve / Change something / Not yet, plus type-your-own.
 - Feature lists: the numbered tick question in [feature review](feature-review.md#answer-shape) replaces the choice list.
 
-Ask one question per turn, starting with the decision that most changes the result, and keep going until [everything needed to build](#ready-to-build) is settled. A whole site usually takes 6 to 10 questions, a one-page site 3 to 5, fewer when the message already answers some. Show where they are ("Question 2 of about 7"), and say once that "choose for me" works at any point. When an answer is vague or changes something, follow it up before moving on. Never ask what the project, the developer's message or an earlier answer already settled. Beginners answer about outcomes they understand: what visitors must do, who updates the content, monthly budget, deadline. Recommend the technology (framework, hosting, database, services) yourself from those answers, with a plain reason; experienced developers can change it in the blueprint.
+Ask one question per turn, never two in one reply, starting with the decision that most changes the result, and keep going until [everything needed to build](#ready-to-build) is settled. A one-line request for a business usually takes 8 to 12 questions, a personal page 5 to 7, a system with logins or payments more; fewer when the message already answers some. Show where they are ("Question 2 of about 10"), and say once that "choose for me" works at any point. When an answer is vague or changes something, follow it up before moving on. Never ask what the project, the developer's message or an earlier answer already settled. Beginners answer about outcomes they understand: what visitors must do, who updates the content, monthly budget, deadline. Recommend the technology (framework, hosting, database, services) yourself from those answers, with a plain reason; experienced developers can change it in the blueprint.
 
 "Choose for me" or "use sensible defaults" means: pick the recommended option for every open decision, then show the blueprint for approval. It never skips approval.
 
@@ -58,14 +60,33 @@ A request that adds new data, payments, logins or a role is a new feature, never
 
 ## Conversation order
 
+Plan every site as one that real visitors will use and that can go live safely, never as a mock-up to show friends, unless they say it is practice or a demo. A short request needs more questions, not a smaller plan. For a new site, ask about each of these, one at a time, unless the message settled it or it can't apply:
+
+| Ask about | Why it can't wait |
+| --- | --- |
+| The one thing visitors must be able to do | Decides the pages, the main button and the features |
+| The real facts: name, place, what is sold and for how much, hours, contact, people | Stops made-up content; ask for them in one message |
+| What makes it different, and which of 3 ways the site could work | Decides the idea |
+| What happens after someone sends, books or orders: who gets it, who confirms, how fast, how it is cancelled | An unanswered form is worse than none |
+| Which features go in now | The tick list |
+| What is saved about people, and who may see it | Privacy, logins and backups |
+| Who updates the site, and how often | An editor, or files changed by hand |
+| Money per month, and the deadline | Rules services in or out |
+| Web address, business email, hosting and accounts they already have, and in whose name | Launch stops without them |
+| Logo, colours, photos, and sites they like or dislike | The 3 sketches |
+
+**Don't show the blueprint while one of these is still unasked**, however clear the site already seems, unless they said "choose for me". Then your recommendations fill the rest, and each one is marked as yours.
+
+Take them in this order:
+
 1. Restate what they asked in a sentence and the likely goal.
 2. Visitors and the one main thing each must do on the site.
 3. What makes the business or product different, and real content they can supply (text, photos, prices, logo).
    Then brainstorm: offer 3 good ways this site could work, for this business (a cake shop: order for pickup, reserve a baking date, or browse and ask by chat). Let them pick one, mix parts or add their own.
 4. Must-do features, then [feature tiers](feature-review.md#tiers) for them to tick.
-5. Who updates the site, budget per month, deadline, existing domain, hosting or accounts.
+5. What happens after a request or order, what is saved, who updates the site, budget per month, deadline, existing domain, email, hosting or accounts.
 6. Pages, navigation and the flow of each key page (`information-architecture`, written into the blueprint, not a separate `.design/` record).
-7. Design: at least 3 previews to pick from ([design quality](design-quality.md)). After "choose for me", they come right after the plan is approved instead.
+7. Design: at least 3 quick sketches to pick from, then the full look of the pick ([design quality](design-quality.md)). After "choose for me", they come right after the plan is approved instead.
 8. Your recommendations for everything else in [Contents](#contents), each shown as a choice.
 
 For a client project, also fill the [client brief](templates/client-brief.md) and draft the questions the developer sends to the client ([client workflow](client-workflow.md)).
@@ -79,7 +100,7 @@ Before the approval question, check that nothing that changes the build is still
 | Goal and visitors | The one thing each kind of visitor must do |
 | Features | What goes in now, what waits, and what each needs behind the scenes |
 | Pages and flow | Every page, the menu, and what happens when something goes wrong |
-| Look | The picked design, or that 3 previews come next |
+| Look | The picked design, or that 3 quick sketches come next |
 | Reuse | Which ready-made parts are used, and the few things built from scratch |
 | Content | Text, photos, prices and logo |
 | Setup | Technology, hosting, domain, email and accounts, in whose name |
@@ -97,7 +118,23 @@ Plan with parts that already exist, so the time goes into what makes this site d
 3. A maintained library, component or service, after the [reuse check](component-sources.md#reuse-check).
 4. Built from scratch: only when nothing fits, a few lines do the job, or it is the site's own signature element.
 
-Logins, payments and email sending are never written from scratch. Reused parts are restyled to the picked design as far as the provider and the license allow; keep required logos, credits and sign-in button styles, and never disguise who handles a payment or login. When the choice changes cost, ownership or what visitors can do, ask it as a question (booking: a ready-made service, a calendar library in your own site, or a chat link). Name each part and what is left to build from scratch, with the reason. Write "not checked yet" for a license, version, price or upkeep you didn't look up in this conversation; knowing a tool's name isn't a check, and neither is remembering its price. The blueprint's Reuse table has one row for each part, including the rows built from scratch and why, and says how each reused part takes the site's colors, type and corners ("checkout: logo and accent color in the provider's settings"). Parts the site repeats are then built [once and shared](design-quality.md#build-once-reuse-everywhere).
+Logins, payments and email sending are never written from scratch. Reused parts are restyled to the picked design as far as the provider and the license allow; keep required logos, credits and sign-in button styles, and never disguise who handles a payment or login. When the choice changes cost, ownership or what visitors can do, ask it as a question (booking: a ready-made service, a calendar library in your own site, or a chat link). Parts the site repeats are then built [once and shared](design-quality.md#build-once-reuse-everywhere).
+
+The blueprint always shows both halves, the table and the list under it (a camping gear rental, as an example):
+
+```markdown
+| Part | Source, or from scratch and why | License, upkeep, fit checked? | Restyled to match by |
+| --- | --- | --- | --- |
+| Login | Laravel's own login (Fortify) | Not checked yet | The site's fields and buttons |
+| Payment | PayMongo checkout | Not checked yet | As far as its settings allow |
+| Pickup map | Leaflet | Not checked yet | The site's marker and colors; its credit line stays |
+
+**Built just for this business:** the deposit and late-return rules, the staff page for returns, and the nightly overdue check, because no ready-made part knows these rules.
+```
+
+- One row for every feature and repeated piece, each with one named part ("Leaflet", not "a map library" or "Leaflet or Mapbox"). With "choose for me", you choose.
+- The list under the table names every custom piece: the business's rules, staff and admin pages, scheduled jobs.
+- Write "not checked yet" for a license, version, price, free tier or upkeep you didn't look up in this conversation. Remembering a tool isn't a check, so don't call it "maintained", "free" or "fine" anywhere in the plan.
 
 ## Contents
 
@@ -133,19 +170,46 @@ Show the whole draft blueprint in the conversation, then ask the approval questi
 
 ## Setup list
 
-After approval and before the first feature, reply with four things and nothing more: where we are now, the table below filled in for this project (in the order to do it, without what it doesn't need), one line on where keys go, and one question that starts the next step ("Shall I set up the project folder now?"). Save other questions for the feature that needs them.
+After approval and before the first feature, reply in this shape and nothing more. The example is a camping gear rental on Laravel; use this project's own parts and leave out what it doesn't need:
 
-| Set up | Who does it | When | Cost |
+```markdown
+**Where we are:** the plan is approved and the design is picked. Setup comes next, then the first feature.
+
+**1. Before building anything**
+| Set up | Who | Cost |
+| --- | --- | --- |
+| Project folder, version history with `.env` git-ignored, Laravel | Me | Free |
+| Design file and shared parts from the picked design | Me | Free |
+| Neon account (database), a test project | You create it, I connect it | Not checked |
+
+**2. Before the feature that needs it**
+| Set up | Who | Feature | Cost |
 | --- | --- | --- | --- |
-| Project folder, version history with `.env` git-ignored, the framework and tools | You (the AI) | Before building | Free |
-| Design file and shared parts from the picked design | You | Before building | Free |
-| Database, login and file storage, in test mode | You, after the account exists in the owner's name | Before building | Checked price, or "not checked" |
-| Email, payment and map accounts, with test keys | The owner creates them, or the developer in the owner's name | Before the feature that needs them | As above |
-| Text, photos, prices, logo | The person named in the plan | Before that page, or a labelled placeholder | |
-| Web address, live hosting, live keys, backups, alerts, policies | Shared | Before launch ([launch setup](readiness-score.md#launch-setup)) | As above |
+| PayMongo account, test keys only | You create it, I connect it | Online payment | Not checked |
+| Postmark account, test address first | You create it, I connect it | Booking emails | Not checked |
+| Photos, prices, logo | You | Their page; labelled placeholders until then | None |
 
-The table names every account by its real name for this project ("Stripe, test mode"), hosting and the web address included, and says "before building", "before <feature>" or "before launch" on each line. Every account belongs to the site's owner (the client, on client work) and the developer is invited to it; an account in the developer's name has to be moved before launch.
+**3. Can wait until launch**
+| Set up | Who | Cost |
+| --- | --- | --- |
+| Hosting account | You create it, I set it up | Not checked |
+| Web address | You buy it, I connect it | Not checked |
+| Live payment and email keys | You add them | None |
+| Backups and alerts | I set them up and test them | Not checked |
+| Privacy notice and terms | I draft them, you approve | None |
 
-When the approved plan isn't in this conversation or the project's files, don't stop and don't treat it as settled: show the setup list, do only the free setup, and write down what they told you with the open [ready to build](#ready-to-build) lines filled in as recommendations. Get a yes on that short version before the first feature.
+**Keys and passwords:** you type them into the host's settings or the `.env` file yourself. Never paste them in this chat.
 
-Do your own lines, then walk the developer through theirs one at a time: where to go, what to click, what to choose. Keys and passwords go into the host's settings or a local `.env` file they edit themselves, never the chat. Check that git ignores `.env` before the first key goes in. The first feature starts when every "before building" line is done and tested. Keep the list in the plan and tick it as you go, so nothing is discovered on launch day.
+**Payments start in test mode:** no real money moves until launch.
+
+**Next step:** shall I set up the project folder now?
+```
+
+- Keep the three groups, so it is clear what is needed now and what can wait. The database the plan names is in the first group; hosting moves to the first group when the plan needs it earlier.
+- Every line says who does it: "you", "me" or a named person, never "shared". Name each account ("PayMongo, test keys first"); when the plan doesn't name one, pick one. Hosting and the web address always get a line. Cost is "Free" only for your own work; for any account it is "Not checked" until you looked it up in this conversation.
+- Every account belongs to the site's owner (the client, on client work) and the developer is invited to it. An account in the developer's name has to be moved before launch.
+- **The approval stands.** When they say the plan is approved or a design is picked, don't ask them to confirm it, or your summary of it, again. If you can't see the plan, say in one line what you are working from, without asking them to find or paste it. A [ready to build](#ready-to-build) line that is still open becomes a question right before the feature that needs it, and that feature isn't built until it is answered.
+- If the design's files aren't in the folder, you save the design from what they picked, or ask for the files after the folder exists; don't ask for them here.
+- One next step, one question, as the last line, with nothing else asked anywhere in the reply. Don't list the questions that come later; ask each before the feature that needs it.
+
+Do your own lines, then walk the developer through theirs one at a time: where to go, what to click, what to choose. Check that git ignores `.env` before the first key goes in. The first feature starts when every line in the first group is done and tested. Keep the list in the plan and tick it as you go, so nothing is discovered on launch day. The full launch list is in [launch setup](readiness-score.md#launch-setup).

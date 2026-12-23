@@ -47,11 +47,33 @@ FeralUI's claw-machine captcha (`playcaptcha`) runs in the browser and is not bo
 
 Prefer a maintained service to building the same thing from scratch, when it fits the stack, the budget and the data rules:
 
-- Sign-in: the stack's auth library or a provider (Supabase Auth, Clerk, Auth.js, Better Auth) instead of hand-written password storage.
-- Payments: the provider's own hosted checkout (Stripe Checkout, PayPal) instead of handling card numbers.
+- Sign-in: the stack's auth library or a provider (Supabase Auth, Clerk, Better Auth) instead of hand-written password storage. Auth.js still gets security fixes, but its own team points most new projects to Better Auth.
+- Payments: the provider's own hosted checkout (Stripe Checkout, PayPal, or PayMongo for GCash, Maya and cards in the Philippines) instead of handling card numbers. Confirm the provider accepts businesses in the owner's country.
+- Booking: a hosted service such as Cal.com. Its open-source edition, Cal.diy, says it is for personal, non-production use, so don't put a business on it.
 - Forms and email: a form or email service (Resend, Postmark, Formspree, the host's form handling) with delivery checked for real.
 - Content the owner edits: a CMS (Sanity, Decap, WordPress) or the host's own editor, chosen by who updates the site.
 - Files and images: the host's or database's storage with upload limits and access rules from [security](security.md#uploads-a01-a05).
+
+## Backend parts
+
+Tested code for the server side, used the way interface pieces are used in front. Pick by the project's stack and only for a need in the blueprint; most small sites need none or one. Licenses checked December 2026; check again before adding.
+
+| Need | JavaScript or TypeScript | Laravel |
+| --- | --- | --- |
+| Login and accounts | [Better Auth](https://better-auth.com) (MIT); [Supabase blocks](https://supabase.com/library) for ready sign-in pages (Apache-2.0) | The official starter kit, [Sanctum](https://laravel.com/docs/sanctum) (MIT) for API tokens |
+| Who may do what | Better Auth's admin and organization plugins; row level security in Postgres | [laravel-permission](https://spatie.be/docs/laravel-permission) (MIT) |
+| Checking what people send | [Zod](https://zod.dev) (MIT), one schema shared by the form and the server | Form requests, built in |
+| Database access | [Drizzle](https://orm.drizzle.team) or [Prisma](https://www.prisma.io) (Apache-2.0) | Eloquent, built in |
+| Email | [React Email](https://react.email) (MIT) with a sending service | Mailables and notifications, built in |
+| Jobs, retries, schedules | [pg-boss](https://pgboss.io) (MIT) on an existing Postgres, [Trigger.dev](https://trigger.dev) (Apache-2.0) | Queues, with [Horizon](https://laravel.com/docs/horizon) (MIT) for Redis |
+| Limits on repeated requests | [Upstash Ratelimit](https://github.com/upstash/ratelimit-js) (MIT) or the host's own | Rate limiter, built in |
+| Staff screens | [Payload](https://payloadcms.com) (MIT) | [Filament](https://filamentphp.com) (MIT) |
+| Who changed what | A history table written in the same transaction | [laravel-activitylog](https://spatie.be/docs/laravel-activitylog) (MIT) |
+| Spreadsheets | A maintained library, after the reuse check | [Laravel Excel](https://laravel-excel.com) (MIT) |
+
+Other stacks: start with what the framework ships, then its most used maintained package. A ready part never replaces the checks around it: the server still decides prices, permissions and who the user is, and a retried job must not send, charge or save twice.
+
+Write the project's own backend parts once too: one place each for the permission check, error replies, money and date rules, and the client for each outside service.
 
 ## Reuse check
 

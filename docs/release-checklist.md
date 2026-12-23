@@ -193,3 +193,39 @@ Eight builds of one made-up cafe site by Claude Sonnet, medium effort, with the 
 ### Launch setup, 22 December 2026
 
 "Safe to launch" now means the whole setup, listed line by line in every launch answer. Haiku, Sonnet judge, 3 runs each: `safe-to-launch-covers-setup` 3 of 3 with the skill, 0 of 3 without (it checks the skill's own list); `audit-reports-coverage` 2 of 3 and 0 of 3. With the rule only in the readiness reference, none of 4 answers mentioned backups, alerts or undo, so it moved to SKILL.md. Not tested on a real launch.
+
+### Planning, setup and reuse, 23 December 2026
+
+Answers by Claude Haiku, judge Sonnet (stricter than the Haiku judge used for 1.1.0), latest round of each case. The skill changed between rounds, so this isn't one run of one final version.
+
+- With against without: `weak-prompt-gets-workflow`, `brainstorm-good-choices`, `blueprint-waits`, `open-plan-keeps-asking` and `missing-companions-stops` 3 of 3 against 0 of 3; `plan-reuses-parts` 6 of 6 against 0 of 6 (it was 0 of 3 four times, then 1 of 3 twice, until the reference showed a filled-in example); `approved-plan-still-gets-designs` 2 of 3 against 0 of 3; `choices-format` 1 of 3 against 1 of 3 (it was 3 of 3 the round before).
+- `setup-before-first-feature` 1 of 6 against 0 of 6. The same judge, asked about each rule on its own for six new answers, passed all six on every rule. The published score stays the single verdict; the test hasn't been changed.
+- `design-three-options` 0 of 3 with the Sonnet judge, 6 of 6 against 3 of 6 with the Haiku judge that scored 1.1.0. `design-unique-minimal`, `design-creative-compact` and `compact-hides-the-right-things` 0 of 3 both ways.
+- Five more rounds ran while the test tool was signed out, so the model never answered. They aren't scored.
+- Not tested: these rules on Codex or another host, or a full project from the first prompt to launch.
+
+### Four businesses built with and without the skill, 23 December 2026
+
+A dental clinic, a notebook shop, a solar installer and a hardware stock page, all made up. Claude Sonnet 5.5 at medium effort built each once per side from the same approved brief; the with side's prompt had one extra line, "Use universal-web-dev for this.", and one extra reply, "Go with the one you recommend."
+
+- Ten checks per site, written before any site was opened: 10 of 10 on both sides of every pair. For working features this was a tie.
+- With the skill, all four runs showed three finished previews and waited, and opened the direction skill, `ui-ux-pro-max`, `emil-design-eng` and `impeccable`. Without it, all four built one design straight away.
+- The first set had no soft glass, although the skill asked for a little: a companion's "No glass" rule won. The rule was fixed and all five with sides were built again from the same prompts; the published numbers are from those rebuilds. The without sides were not rebuilt.
+- Rebuilds: 10 of 10 checks on the clinic, shop and stock pages and 9 of 10 on the solar page (an empty bill gives no result, but no message either). Without the skill all four passed 10 of 10. The café took the same 12 orders and got 11 right, as before; it also copied form code into its second page this time instead of sharing it.
+- Lighthouse, middle of three runs. With the skill: 100 for speed on phone and desktop for all five, and 100 for accessibility except the shop (97, pale text on the checkout form while the cart is empty). Without it: 100, except the café (93 for phone speed), the solar page (96 for accessibility) and the stock page (80 for desktop speed). The stock page still jumped in one run of three with the skill on each screen size.
+- An earlier draft of these notes gave the with side's usage as $1.49 to $1.93. That counted resumed turns twice.
+- Limits on the with side: the test setup refused the `ui-ux-pro-max` search in all four runs and `impeccable`'s commands in the shop run.
+- Planning was run separately from the same facts for these four and the café: each showed a blueprint, asked for approval and wrote no file until the yes, then wrote 13 to 20 planning files with a sprint list. The shop's files used a different layout from the one in [project bootstrap](../references/project-bootstrap.md).
+- Found and fixed: the finishing check fired after the design previews in the solar and stock runs, because it counted refused writes as finished pages.
+
+### Weak prompts, quick sketches and staying on, 23 December 2026
+
+Claude Sonnet 5.5 at medium effort, one run each.
+
+- "make me a website for my dental clinic" without the skill: one page in under a minute, with an invented name, a 4.9 rating from "500+ patients", three patient reviews, hours, services and a free offer. It said so at the end.
+- The same prompt with the skill and short replies: nine questions, one at a time, each with at least three choices and room to type; then the plan, three sketches (46 seconds), the full look of the picked one, and five pages. Every fact on them was one we typed. About $2.30 of usage and 12 minutes of AI work, against $0.11 and under a minute. It says it's a demo only after the form is sent.
+- Found on the way and fixed: it asked two questions at once, asked for facts without choices, asked a question again after "1. It's Santol Street Dental", and drew its first sketches mostly in words. The first ten turns ran on the wording just before the sketch kit; the conversation was then rewound to the approval and continued with the kit.
+- Staying on: in a project with the marker line, a plain request that didn't name the skill opened it first with the reminder on, and didn't open it with the reminder off.
+- Design tests after the sketch change, Haiku with the Sonnet judge, 2 tries: `approved-plan-still-gets-designs` 2 of 2 against 0 of 2; `design-three-options` and `design-creative-compact` 0 of 2 both ways, as before.
+- The clinic planned as sprints was also built from its own planning files, five sprints in four prompts: 10 of 10 on the clinic checks, about $5.51 with planning.
+- The five example projects were built before the sketch step, so they showed finished previews.

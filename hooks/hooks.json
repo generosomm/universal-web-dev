@@ -1,6 +1,9 @@
 {
-  "description": "Universal Web Dev: opens the frontend skills before a page is written, and asks once for the finishing checks.",
+  "description": "Universal Web Dev: stays on after its first use, opens the frontend skills before a page is written, and asks once for the finishing checks.",
   "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/frontend-gate.mjs\"", "timeout": 15 }] }
+    ],
     "PreToolUse": [
       { "matcher": "Write", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/frontend-gate.mjs\"", "timeout": 15 }] }
     ],
