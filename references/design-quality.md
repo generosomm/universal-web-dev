@@ -14,6 +14,32 @@ For a specific missing reference or token-tooling need, [more skills](more-skill
 
 Copied components must match the same tokens, accessibility and performance requirements. Consult [component sources](component-sources.md) only for an actual component need. One suitable specialist beats combining competing design engines.
 
+## Unique, minimal, consistent
+
+Every site gets its own idea, stays simple, and works the way people expect. The brand, the brief and the picked design come first when they ask for something else.
+
+- **One idea for each site, taken from the business.** Write it in one sentence before drawing anything (for a ferry company: "the page is a tide table, and the next boat is the high-water line"). That is only an example of the form; find this business's own. Put another business's name on the page: if it still fits, the idea is too general. Don't reuse the layout, colours and type pairing of an earlier project, an example in this skill or the other two options.
+- **Minimal around that idea.** One signature element carries it: a layout, a photo treatment, big type or one interaction. Everything else stays quiet: a neutral base with one accent, one or two typefaces, generous space, and nothing without a job. Minimal doesn't mean empty or another plain white page; the idea must be visible on the first screen.
+- **Unusual in look, familiar in use.** Menus, links, buttons, forms and carts stay where people look for them and behave as expected. A creative part that hides the price, the menu or the main button is wrong. In every option the main button and the first prices or key facts are on the first phone screen, and lists stay in one straight, readable column.
+- **The same on every page.** Same header, footer, buttons, fields, spacing, wording and states, from the [shared parts](#build-once-reuse-everywhere). A new page carries the idea without inventing a second one.
+- **Everything still works.** Before restyling an existing site, list what works today (each menu, form, filter, login and link). Test the same list afterwards, on phone and desktop. A nicer page that lost a feature isn't finished.
+
+## Compact, soft glass, a touch of 3D
+
+The house finish for a new design. It is a finish, not the idea: the brand, brief and picked design win, and each site tints and shapes it to fit its own idea so two sites never look alike. Leave out the glass or the 3D where it doesn't suit the business, and say so in a line.
+
+**Compact: show the next thing needed, not everything.**
+
+- Each screen answers one question and has one main action. Show the short version first; put the rest one tap away in the part that fits: a dropdown or accordion (`<details>`) for extra detail and questions, tabs for views of the same thing, a "Show 6 more" button for long lists, a bottom sheet or side panel for filters, steps for a long form, "More options" for choices most people skip.
+- The closed label says what is inside, and how much or what is set ("Delivery areas, 12", "More options, 2 set"), so nobody opens it to find out. One level deep; no dropdown inside a dropdown.
+- **Never hide** the price or total, the main button, the phone number or address people came for, errors, required fields, stock, fees, or anything people must know before they pay or agree. In an app, never hide what staff read all day.
+- Compact means less at once, not smaller or tighter: body text stays 16px or more, touch targets 44px, with room between groups.
+- Hidden text stays in the page's HTML, opens with the keyboard, opens by itself when a link points into it, and keeps what was typed when it closes.
+
+**Soft glass: only on what floats.** The header, menu, sheet, dropdown panel, dialog, a sticky action bar or a control over a photo: a see-through tint of the site's own background, `backdrop-filter: blur(16px) saturate(150%)`, a thin light edge on top and one soft shadow. Text and cards that don't float stay solid, and glass never sits on glass. Text on it passes contrast over the lightest and darkest thing that scrolls beneath. Start from a solid colour for browsers without blur, and go back to solid for `prefers-reduced-transparency` and `prefers-contrast: more`.
+
+**A touch of 3D: one small piece a page at most.** It shows something real: the product turning, a layered card, a small scene from the site's idea. Try CSS `perspective` or a pre-rendered picture first; load a 3D library only when the visitor gains from turning the thing, after the page is usable, and pause it off screen. It never takes over scrolling, holds text people need, or blocks a tap, and it stands still for `prefers-reduced-motion` with a picture as its fallback. Most app screens need none.
+
 ## The frontend team
 
 Open each one for its own job, so they add to one look instead of competing. When two disagree about looks, the picked design wins, then the direction skill. Readability, keyboard use and accessibility win over any style.
@@ -49,6 +75,10 @@ DESIGN.md starts with this table, one column for each page. In an existing proje
 | Polish: impeccable context, polish and detect, what was fixed | | |
 | Phone and desktop screenshots looked at after the last change | | |
 | Shared parts reused, new ones added, nothing copied | | |
+| The site's one idea, in a sentence, visible on the first screen | | |
+| Compact: what is one tap away, and nothing important hidden | | |
+| Glass only on floating parts, solid fallback; 3D piece or "none", and why | | |
+| Everything that worked before still works (existing site) | | |
 | Matches the other pages: header, footer, buttons, forms, headings, spacing | n/a | |
 ```
 
@@ -57,7 +87,9 @@ DESIGN.md starts with this table, one column for each page. In an existing proje
 A new design direction is chosen from at least 3 rendered previews, during the [blueprint](blueprint.md) and before approval.
 
 - Make each preview a throwaway static page in a new `design-options/` folder (pick another name if the project already has one): the home page for a website, the main screen for an app or dashboard, at phone and desktop widths. No package installs, scaffolding or app code before approval. In Claude Code only the developer can start `prototype` for a side-by-side picker: suggest it, and make plain pages yourself otherwise.
-- Make the options clearly different directions that all suit this site type and audience, not one style in three colours.
+- Make the options clearly different directions that all suit this site type and audience, not one style in three colours. Name each one's idea in a sentence. All three are [minimal, consistent and equally usable](#unique-minimal-consistent), with the [compact finish](#compact-soft-glass-a-touch-of-3d) shaped to each idea; what differs is the idea.
+- **Be creative before you choose the 3.** List at least 6 ideas from this business: its objects, tools, places, habits, words, sounds and materials. Drop the first ones anyone would think of, and any that a competitor could use. Keep the 3 that are furthest apart: one calm, one bold, one the developer wouldn't have expected. Every one must still be easy to use.
+- **Same finish, three characters.** The 3 differ in at least four of these: page layout, type, colour mood, treatment of photos or drawings, the way extra detail opens (drawer, card that turns, tabs, stepped rows, a tapped map or menu), and what the glass or small 3D piece is, or none. If the names were swapped and nobody would notice, make them again. In your reply say, for each one: its idea, its signature moment, what stays in view, and what is one tap away.
 - Every option must be good enough to ship. Before showing it, check it: measured text and control contrast, a working phone layout, real content or clearly labelled placeholders, keyboard focus, and no generic AI-template look (centred hero over a gradient, three identical icon cards). Fix or replace a failing option; never show filler. If you would describe an option as generic, flat or weak, improve it before showing it.
 - With no browser available, write 3 options as tokens plus a short code sketch each, labelled "not yet viewed in a browser", and check what you can without one (contrast ratios from the token values). Render and check the picked one as soon as a browser is available.
 - Ask the developer to pick one or mix parts, as a choice ([questions](blueprint.md#questions)).

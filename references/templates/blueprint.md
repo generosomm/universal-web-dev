@@ -4,7 +4,7 @@ Phase: 1 Blueprint
 Risk: <security risk level>
 Approved by <who> on <date>: blueprint
 
-Mark each line **decided** (the developer chose it) or **recommended** (your proposal, waiting for approval). Write "not needed" with a reason rather than deleting a section. No invented prices, reviews or business facts.
+Mark each line **decided** (developer chose it) or **recommended** (your proposal). No blank lines at approval: write "not needed" with a reason. No invented prices, reviews or business facts.
 
 ## Goal and visitors
 - Site type and main goal:
@@ -13,7 +13,7 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 
 ## Pages and flow
 - Pages, navigation and URLs:
-- Flow of each key page (step by step, with what happens on errors):
+- Flow of each key page (each step, and errors):
 
 ## Features
 | Feature | Tier (must-have / small touch / later) | Needs behind the scenes | Ticked |
@@ -28,7 +28,7 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 | --- | --- | --- | --- |
 
 ## SEO
-- Titles and descriptions, URL plan, sitemap, structured data:
+- Titles, descriptions, URL plan, sitemap, structured data:
 
 ## Stack and hosting
 - Framework and why (or "already chosen by <who>"):
@@ -44,7 +44,7 @@ Mark each line **decided** (the developer chose it) or **recommended** (your pro
 - Backups and restore test; where secrets are kept (`.env.example`, no real values):
 
 ## Reuse
-| Part | Source and license | Maintained? | Fits the stack? |
+| Part | Source, or from scratch and why | Checked, fits the stack? | Restyled to match the design by |
 | --- | --- | --- | --- |
 
 ## Logging and errors
