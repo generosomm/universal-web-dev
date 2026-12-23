@@ -6,18 +6,18 @@ Contents: [First reply](#first-reply) · [Questions](#questions) · [What needs 
 
 ## First reply
 
-However short or vague the request is ("make me a website for my bakery"), a new site starts the same organized way. Don't ask for a better prompt, explain prompting, or start building. In one short reply:
+However short or vague the request is ("I need a website for my tailoring shop"), a new site starts the same organized way. Don't ask for a better prompt, explain prompting, or start building. The one thing that comes before it is the companion check in [SKILL.md](../SKILL.md): if skills are missing, say only that and wait for their answer. After that, in one short reply:
 
 1. Say what you understood in a sentence, and anything you assumed.
-2. Show the steps ahead in one line, with where they are now: **Plan (now)** → Pick a design → Set everything up → Build one part at a time → Check → Launch. Say nothing is built until they approve the plan.
+2. Show the steps ahead in one line, with where they are now: **Plan (now)** → Pick a design → Set everything up → Build one part at a time → Check → Launch. Say nothing is built until they approve the plan and pick a design.
 3. Ask question 1, with choices.
 
 Keep all three parts, in this shape, and leave out talk of tools, skills or this workflow's rules:
 
 ```markdown
-**What I understood:** a website for your bakery. I'm assuming it's your own shop.
+**What I understood:** a website for your tailoring shop. I'm assuming it's your own business.
 
-**Where we are:** **Plan (now)** → Pick a design → Set everything up → Build one part at a time → Check → Launch. Nothing gets built until you approve the plan.
+**Where we are:** **Plan (now)** → Pick a design → Set everything up → Build one part at a time → Check → Launch. Nothing gets built until you approve the plan and pick a design.
 
 **Question 1 of about 7: <the question>**
 1. **<choice>** (recommended): <what it does, costs and suits, and why you recommend it>
@@ -26,7 +26,7 @@ Keep all three parts, in this shape, and leave out talk of tools, skills or this
 4. Type your own.
 ```
 
-**"Choose for me" or "just build it" in the request skips the questions, not the plan.** Reply with what you understood, the steps ahead, and the whole [blueprint](#contents) with your recommendation filled in on every line (pages, order or booking flow, design direction, stack and hosting, what each feature needs behind the scenes), then ask them to approve or change it. Don't ask question 1.
+**"Choose for me" or "just build it" in the request skips the questions, not the plan.** Reply with what you understood, the steps ahead, and the whole [blueprint](#contents) with your recommendation filled in on every line (pages, order or booking flow, stack and hosting, what each feature needs behind the scenes), then ask them to approve or change it. Don't ask question 1. On the design line, name the direction you'd recommend and say "you pick from 3 designs next": approving this plan is not a design pick, so show the 3 right after the yes, before the setup list.
 
 When the request already settles some of the [ready to build](#ready-to-build) lines, list those in a line as settled and start with the first open one.
 
@@ -65,7 +65,7 @@ A request that adds new data, payments, logins or a role is a new feature, never
 4. Must-do features, then [feature tiers](feature-review.md#tiers) for them to tick.
 5. Who updates the site, budget per month, deadline, existing domain, hosting or accounts.
 6. Pages, navigation and the flow of each key page (`information-architecture`, written into the blueprint, not a separate `.design/` record).
-7. Design: at least 3 previews to pick from ([design quality](design-quality.md)).
+7. Design: at least 3 previews to pick from ([design quality](design-quality.md)). After "choose for me", they come right after the plan is approved instead.
 8. Your recommendations for everything else in [Contents](#contents), each shown as a choice.
 
 For a client project, also fill the [client brief](templates/client-brief.md) and draft the questions the developer sends to the client ([client workflow](client-workflow.md)).
@@ -86,7 +86,7 @@ Before the approval question, check that nothing that changes the build is still
 | Money and time | Cost per month, deadline |
 | Safety | What data is stored, who can see it, backups, privacy |
 
-Show this list, filled in, when you ask for approval. When someone says "start building" while a line is open, don't build. Skip the talk about rules or workflow: name what is still open, in their terms ("Still open: where enquiries arrive, what you keep about each child, who sends the photos"), then ask the next question, or fill the rest with your recommendations and ask for approval.
+Show this list, filled in, when you ask for approval. When someone says "start building" while a line is open, don't build. Skip the talk about rules or workflow: name what is still open, in their terms ("Still open: how customers pay, who confirms an order, which photos you have"), then ask the next question, or fill the rest with your recommendations and ask for approval.
 
 ## Reuse first
 
@@ -97,7 +97,7 @@ Plan with parts that already exist, so the time goes into what makes this site d
 3. A maintained library, component or service, after the [reuse check](component-sources.md#reuse-check).
 4. Built from scratch: only when nothing fits, a few lines do the job, or it is the site's own signature element.
 
-Logins, payments and email sending are never written from scratch. Reused parts are restyled to the picked design, so visitors can't tell. When the choice changes cost, ownership or what visitors can do, ask it as a question (booking: a ready-made service, a calendar library in your own site, or a chat link). Name each part and what is left to build from scratch, with the reason. Write "not checked yet" for a license, version, price or upkeep you didn't look up in this conversation; knowing a tool's name isn't a check, and neither is remembering its price. The blueprint's Reuse table has one row for each part, including the rows built from scratch and why, and says how each reused part takes the site's colors, type and corners ("checkout: logo and accent color in the provider's settings"). Parts the site repeats are then built [once and shared](design-quality.md#build-once-reuse-everywhere).
+Logins, payments and email sending are never written from scratch. Reused parts are restyled to the picked design as far as the provider and the license allow; keep required logos, credits and sign-in button styles, and never disguise who handles a payment or login. When the choice changes cost, ownership or what visitors can do, ask it as a question (booking: a ready-made service, a calendar library in your own site, or a chat link). Name each part and what is left to build from scratch, with the reason. Write "not checked yet" for a license, version, price or upkeep you didn't look up in this conversation; knowing a tool's name isn't a check, and neither is remembering its price. The blueprint's Reuse table has one row for each part, including the rows built from scratch and why, and says how each reused part takes the site's colors, type and corners ("checkout: logo and accent color in the provider's settings"). Parts the site repeats are then built [once and shared](design-quality.md#build-once-reuse-everywhere).
 
 ## Contents
 
@@ -129,7 +129,7 @@ Ask once per project, as a choice, while settling the blueprint (or at the first
 
 ## Approval
 
-Show the whole draft blueprint in the conversation, then ask the approval question; write it to a file only after approval (preview files excepted). Record the answer at the top of the plan as `Approved by <who> on <date>: blueprint` (client work also keeps its gate lines). Approval means that recorded line: a stack choice, a request or "sounds good" to one part is not approval of the blueprint. After approval, set up the project with [bootstrap](project-bootstrap.md) and build slice by slice. A later change to an approved decision goes back to the developer as a choice. An existing project with an approved plan resumes from its `Phase:` line and handoff; it never restarts the blueprint.
+Show the whole draft blueprint in the conversation, then ask the approval question; write it to a file only after approval (preview files excepted). Record the answer at the top of the plan as `Approved by <who> on <date>: blueprint` (client work also keeps its gate lines). Approval means that recorded line: a stack choice, a request or "sounds good" to one part is not approval of the blueprint. After approval and the design pick, show the [setup list](#setup-list), set up the project with [bootstrap](project-bootstrap.md), then build slice by slice. A later change to an approved decision goes back to the developer as a choice. An existing project with an approved plan resumes from its `Phase:` line and handoff; it never restarts the blueprint.
 
 ## Setup list
 
@@ -137,13 +137,15 @@ After approval and before the first feature, reply with four things and nothing 
 
 | Set up | Who does it | When | Cost |
 | --- | --- | --- | --- |
-| Project folder, version history, the framework and tools | You (the AI) | Before building | Free |
+| Project folder, version history with `.env` git-ignored, the framework and tools | You (the AI) | Before building | Free |
 | Design file and shared parts from the picked design | You | Before building | Free |
-| Database, login and file storage, in test mode | You, after the developer creates the account | Before building | Checked price, or "not checked" |
-| Email, payment and map accounts, with test keys | Developer creates them | Before the feature that needs them | As above |
+| Database, login and file storage, in test mode | You, after the account exists in the owner's name | Before building | Checked price, or "not checked" |
+| Email, payment and map accounts, with test keys | The owner creates them, or the developer in the owner's name | Before the feature that needs them | As above |
 | Text, photos, prices, logo | The person named in the plan | Before that page, or a labelled placeholder | |
 | Web address, live hosting, live keys, backups, alerts, policies | Shared | Before launch ([launch setup](readiness-score.md#launch-setup)) | As above |
 
-The table names every account by its real name for this project ("Stripe, test mode"), hosting and the web address included, and says "before building", "before <feature>" or "before launch" on each line. When the approved plan isn't in this conversation, write what they told you into the plan file and carry on; ask for the original only when a missing detail blocks the next step.
+The table names every account by its real name for this project ("Stripe, test mode"), hosting and the web address included, and says "before building", "before <feature>" or "before launch" on each line. Every account belongs to the site's owner (the client, on client work) and the developer is invited to it; an account in the developer's name has to be moved before launch.
 
-Do your own lines, then walk the developer through theirs one at a time: where to go, what to click, what to choose. Keys and passwords go into the host's settings or a local `.env` file they edit themselves, never the chat. The first feature starts when every "before building" line is done and tested. Keep the list in the plan and tick it as you go, so nothing is discovered on launch day.
+When the approved plan isn't in this conversation or the project's files, don't stop and don't treat it as settled: show the setup list, do only the free setup, and write down what they told you with the open [ready to build](#ready-to-build) lines filled in as recommendations. Get a yes on that short version before the first feature.
+
+Do your own lines, then walk the developer through theirs one at a time: where to go, what to click, what to choose. Keys and passwords go into the host's settings or a local `.env` file they edit themselves, never the chat. Check that git ignores `.env` before the first key goes in. The first feature starts when every "before building" line is done and tested. Keep the list in the plan and tick it as you go, so nothing is discovered on launch day.

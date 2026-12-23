@@ -18,7 +18,8 @@ Pick the prompt from where the project is, not from a fixed script:
 
 | Just finished | Usually next | Prompt to offer (fill in the real names) |
 | --- | --- | --- |
-| Blueprint approved | Set up, then the first slice | "Set up the project and build the first part: <feature>" |
+| Blueprint approved, design picked | The [setup list](blueprint.md#setup-list) | "Show me everything we need to set up, then start with the project folder" |
+| Setup done | The first slice | "Build the first part: <feature>" |
 | A slice | The next slice in the plan | "Build the next part: <feature>" |
 | The last slice | A whole-site check | "Check the whole site and show me what to fix first" |
 | The check | The blocking fixes | "Fix the blockers, then check those parts again" |

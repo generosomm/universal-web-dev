@@ -511,7 +511,7 @@ Installed skills still have discovery overhead. The host initially sees metadata
 | What | Tokens | When |
 | --- | --- | --- |
 | Every skill description (the companions plus this one) | about 2,600 | Initial discovery; names, paths and host formatting add overhead |
-| This skill's routing | about 3,400 (SKILL.md is about 13.6 KB) | Once when selected in a conversation; reuse loaded context |
+| This skill's routing | about 5,700 (SKILL.md is about 22.8 KB) | Once when selected in a conversation; reuse loaded context |
 | Every pinned upstream skill's full instructions added up | about 91,000 (measured before 1.1.0 changed the companions; remeasured at release) | Not a normal task budget: only relevant techniques and references should load |
 
 A typo loads nothing extra. A new landing page loads Taste and, at the end, Impeccable. Backend and Postgres guidance stay unloaded on a static site. `Prototype` and `Pick UI Library` load only when you invoke them yourself, in assistants that honour that setting, such as Claude Code.

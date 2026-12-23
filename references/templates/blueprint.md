@@ -44,7 +44,7 @@ Mark each line **decided** (developer chose it) or **recommended** (your proposa
 - Backups and restore test; where secrets are kept (`.env.example`, no real values):
 
 ## Reuse
-| Part | Source, or from scratch and why | Checked, fits the stack? | Restyled to match the design by |
+| Part | Source, or from scratch and why | License, upkeep, fit checked? | Restyled to match by |
 | --- | --- | --- | --- |
 
 ## Logging and errors
