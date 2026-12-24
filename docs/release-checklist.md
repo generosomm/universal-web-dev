@@ -242,3 +242,17 @@ One made-up hardware store's stock system with sign-in and a database, built onc
 - Fixed in the last review, after the build: `look-check.js` misread the page width in browsers that show a scrollbar, and the photo studio now stops other websites from loading its files. A code review of the pull request then found 19 more problems in the look check, the photo studio, the automatic check and the guides; all are fixed. The full system was not built again on the fixed version.
 - The guides come from looking at about 60 popular sites on phone and computer widths on 23 December 2026. Sites that turned automated visits away weren't opened and are in brackets. No picture, logo or wording from them is in this repository.
 - Not done: the behaviour tests in `evals/` were not rerun on this version. Not tested: a real phone, a hosted database, browsers other than Chrome, or these rules on Codex or another host.
+
+### All companions reviewed and updated, 25 December 2026
+
+All 35 companions, from 16 repositories, were compared with their newest upstream commits.
+
+- Ten pins moved after a review of the changes to the installed files: Superpowers, Ponytail, Humanizer, Anthropic's skills, UI/UX Pro Max, Emil Kowalski's skills, Impeccable, Sanity, Marketing Skills and wshobson's agents. Five repositories had no new commits.
+- Taste stays at `12af471`. Its newer version adds a command that runs by itself after every reply, grows from 39 files (2.3 MB) to 3,531 (112 MB) and drops the `draw.mjs` and `lint.mjs` scripts this skill uses.
+- Humanizer now keeps a second copy of itself in `skills/`, which its zip downloads leave out. The installer uses the root copy, with the new extra files excluded. The plugin route now uses the folder, because Claude Code also scans a plugin's `skills/` folder and would have loaded Humanizer twice.
+- `api-design-principles` and `supabase-postgres-best-practices` were only named in the reference guides; the routing table now names them. A new test fails when a companion has no job. `using-superpowers` is the one exception: it only teaches the AI to find skills.
+- Added after comparing similar skills: a check that the live site isn't hidden from search, a choice about AI crawlers, first-day checks, and rules for going back to the last version.
+- Known: `emil-design-eng` links to a `choreograph` skill that isn't in the kit. Impeccable now downloads a newer engine on its first run.
+- Checked: unit tests, consistency, package check, a fresh install of all profiles, a repeat sync with nothing to change, and an upgrade from the previous lock.
+- The all-in-one bundle builds with all 36 skill folders, but was not tried in Codex, Cursor or Gemini CLI.
+- Not checked: Impeccable's new engine, the behaviour tests in `evals/`, or a website built with the updated companions.

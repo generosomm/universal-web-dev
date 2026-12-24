@@ -29,6 +29,8 @@ The full defaults by risk level, with the release gate, are in [security](securi
 - Local businesses: the same name, address and phone everywhere on the site, matching the business's Google Business Profile, plus LocalBusiness structured data.
 - At launch, the site owner adds the site to Google Search Console and Bing Webmaster Tools under their own account and submits the sitemap; list it as an owner task when they haven't. Never promise rankings.
 - Generate sitemap.xml and robots.txt where appropriate to public indexing. Include canonical public pages only; check deployment hostname and preview/staging behavior. robots.txt is not access control or a reliable way to prevent indexing. Keep private routes authenticated; use appropriate indexing controls separately.
+- Test copies stay hidden from search, and the live site must not: after going live, open the real address and confirm that no `noindex` tag or header and no `Disallow: /` came along from the test copy.
+- Ask the owner whether AI tools may read the site: allow them all (recommended for a public business site that wants to be found in AI answers), allow AI search but not training, or block them all. Write the choice in robots.txt with crawler names checked in each provider's current docs, and say that robots.txt is a request, not a lock.
 
 ## Usability and accessibility
 
@@ -55,6 +57,8 @@ Viewport emulation misses these; check each that applies and say which were chec
 
 ## After launch
 
+- Within the first hour, repeat the main action on the live address (order, booking, message or sign-in) and confirm that it arrived; ask the owner first when it charges real money or messages a real customer. Check the error log then and again the next day, and list what was checked.
+- Decide before launch what means "go back to the last version" (for example, orders fail or sign-in breaks), who decides, and the exact steps. Going back does not undo database changes, so say how those are handled.
 - Uptime monitoring and alerts go to someone named; backups of stored data are tested by restoring once.
 - The domain, hosting and email accounts are in the owner's name with renewal reminders; record who renews what in the handover.
 

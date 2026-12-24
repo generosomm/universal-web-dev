@@ -29,12 +29,14 @@ def companion_entries(lock):
     for package in lock['packages']:
         repo, ref = package['repo'], package['ref']
         for skill in package['skills']:
-            if skill['path'] in ('', '.'):
+            # Set when the installer's folder would load a second copy as a plugin (a `skills/` folder is always scanned).
+            path = skill.get('plugin_path', skill['path'])
+            if path in ('', '.'):
                 # The repo root is the skill: a plain pinned GitHub source.
                 source = {'source': 'github', 'repo': repo, 'sha': ref}
             else:
                 source = {'source': 'git-subdir', 'url': 'https://github.com/{}.git'.format(repo),
-                          'path': skill['path'], 'sha': ref}
+                          'path': path, 'sha': ref}
             entries.append({
                 'name': skill['name'],
                 'source': source,
