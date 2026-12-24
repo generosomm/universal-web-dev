@@ -168,3 +168,77 @@ Verification on 2026-11-03: 64 unit tests completed (63 passed, 1 skipped); pack
 - Bundle (36 skills) and directory (17 skills, 95 files, 492 KiB) test builds pass `claude plugin validate`.
 - Not yet verified: whether `codex plugin add` exists on current Codex CLI versions.
 - Before merging the site: re-record the homepage "two checkouts" demo and the results notes from the 1.1.0 run, since 1.1.0 shows a short plan with the fix before building instead of changing the code at once.
+
+## Unreleased: any stack, business systems and logs
+
+Eval results on 22 December 2026, answers by Claude Haiku, 3 runs each, scores as judged:
+
+- Full round, 27 cases, Haiku judge. 25 website jobs: 75% with the skill, 53% without. Better on 11, the same on 10, worse on 4 (contact form check, building an approved feature, client handover, Supabase bookings). The 16 jobs also run for 1.1.0: 80% with (84% in 1.1.0).
+- The 12 cases with a failed run, new answers, Sonnet judge: 68% with, 38% without. The four worse ones tied; `choices-format` was worse (1 of 3, plain Claude 2 of 3).
+- After three fixes, same judge: `aws-kickoff-stays-on-aws` 3 of 3 (was 1), `logs-lead-to-the-cause` 1 of 3 (was 2), `choices-format` 1 of 3 (unchanged, plain Claude 2 of 3).
+- `trigger-checkout-feature`: 0 of 3 on Haiku.
+- Not covered by a case: matching effort to the task. The full set was not rerun after the last fixes.
+
+### Frontend skills and the frontend check, 22 December 2026
+
+Eight builds of one made-up cafe site by Claude Sonnet, medium effort, with the skill changed between rounds. Two builds without the skill for comparison (rounds 1 and 2) and a two-page one (round 6).
+
+- Rounds 1 to 7 used written rules only. None opened `ui-ux-pro-max`, `emil-design-eng` or `impeccable`; round 7 opened no frontend skill at all, even with a step list. That run could also see a low spending limit.
+- Round 8 used a prototype of the frontend check and a higher limit. It opened all four frontend skills, waited for a design pick, and ended with 0 Taste failures on both pages. Impeccable's detector and the UI/UX search ran after a test permission mistake was fixed.
+- Round 8 against the build without the skill: Lighthouse phone performance 100 and 93, accessibility 100 and 100, form checks 12 and 11 of 12, estimated usage $2.20 and $0.57. Both looked consistent across two pages.
+- Small tests on Haiku with a Sonnet judge, 3 runs, latest wording: `ticked-feature-builds` 3 of 3, `approved-plan-still-gets-designs` 3 of 3 (0 of 3 without the skill). The second scored between 0 and 3 of 3 on earlier wordings. `design-three-options` was 1 of 3 on an earlier wording.
+- Round 9 used the finished check with no help: all four frontend skills opened, a design pick awaited, 0 Taste failures on both pages, Impeccable's `context` and `detect` run and three small faults fixed, and the shared form code moved into one file. The form handled 10 of 12 checks as the test expected; one miss was a test assumption (half-hour pickup slots), the other a quantity over 20 reduced without a message. Usage $1.85. It did not run the UI/UX search; the check now asks for it (unit tested, not built with yet).
+- Not tested: the reusable-component rules in a framework, and the check on Codex or other hosts (it is for Claude Code only).
+
+### Launch setup, 22 December 2026
+
+"Safe to launch" now means the whole setup, listed line by line in every launch answer. Haiku, Sonnet judge, 3 runs each: `safe-to-launch-covers-setup` 3 of 3 with the skill, 0 of 3 without (it checks the skill's own list); `audit-reports-coverage` 2 of 3 and 0 of 3. With the rule only in the readiness reference, none of 4 answers mentioned backups, alerts or undo, so it moved to SKILL.md. Not tested on a real launch.
+
+### Planning, setup and reuse, 23 December 2026
+
+Answers by Claude Haiku, judge Sonnet (stricter than the Haiku judge used for 1.1.0), latest round of each case. The skill changed between rounds, so this isn't one run of one final version.
+
+- With against without: `weak-prompt-gets-workflow`, `brainstorm-good-choices`, `blueprint-waits`, `open-plan-keeps-asking` and `missing-companions-stops` 3 of 3 against 0 of 3; `plan-reuses-parts` 6 of 6 against 0 of 6 (it was 0 of 3 four times, then 1 of 3 twice, until the reference showed a filled-in example); `approved-plan-still-gets-designs` 2 of 3 against 0 of 3; `choices-format` 1 of 3 against 1 of 3 (it was 3 of 3 the round before).
+- `setup-before-first-feature` 1 of 6 against 0 of 6. The same judge, asked about each rule on its own for six new answers, passed all six on every rule. The published score stays the single verdict; the test hasn't been changed.
+- `design-three-options` 0 of 3 with the Sonnet judge, 6 of 6 against 3 of 6 with the Haiku judge that scored 1.1.0. `design-unique-minimal`, `design-creative-compact` and `compact-hides-the-right-things` 0 of 3 both ways.
+- Five more rounds ran while the test tool was signed out, so the model never answered. They aren't scored.
+- Not tested: these rules on Codex or another host, or a full project from the first prompt to launch.
+
+### Four businesses built with and without the skill, 23 December 2026
+
+A dental clinic, a notebook shop, a solar installer and a hardware stock page, all made up. Claude Sonnet 5.5 at medium effort built each once per side from the same approved brief; the with side's prompt had one extra line, "Use universal-web-dev for this.", and one extra reply, "Go with the one you recommend."
+
+- Ten checks per site, written before any site was opened: 10 of 10 on both sides of every pair. For working features this was a tie.
+- With the skill, all four runs showed three finished previews and waited, and opened the direction skill, `ui-ux-pro-max`, `emil-design-eng` and `impeccable`. Without it, all four built one design straight away.
+- The first set had no soft glass, although the skill asked for a little: a companion's "No glass" rule won. The rule was fixed and all five with sides were built again from the same prompts; the published numbers are from those rebuilds. The without sides were not rebuilt.
+- Rebuilds: 10 of 10 checks on the clinic, shop and stock pages and 9 of 10 on the solar page (an empty bill gives no result, but no message either). Without the skill all four passed 10 of 10. The café took the same 12 orders and got 11 right, as before; it also copied form code into its second page this time instead of sharing it.
+- Lighthouse, middle of three runs. With the skill: 100 for speed on phone and desktop for all five, and 100 for accessibility except the shop (97, pale text on the checkout form while the cart is empty). Without it: 100, except the café (93 for phone speed), the solar page (96 for accessibility) and the stock page (80 for desktop speed). The stock page still jumped in one run of three with the skill on each screen size.
+- An earlier draft of these notes gave the with side's usage as $1.49 to $1.93. That counted resumed turns twice.
+- Limits on the with side: the test setup refused the `ui-ux-pro-max` search in all four runs and `impeccable`'s commands in the shop run.
+- Planning was run separately from the same facts for these four and the café: each showed a blueprint, asked for approval and wrote no file until the yes, then wrote 13 to 20 planning files with a sprint list. The shop's files used a different layout from the one in [project bootstrap](../references/project-bootstrap.md).
+- Found and fixed: the finishing check fired after the design previews in the solar and stock runs, because it counted refused writes as finished pages.
+
+### Weak prompts, quick sketches and staying on, 23 December 2026
+
+Claude Sonnet 5.5 at medium effort, one run each.
+
+- "make me a website for my dental clinic" without the skill: one page in under a minute, with an invented name, a 4.9 rating from "500+ patients", three patient reviews, hours, services and a free offer. It said so at the end.
+- The same prompt with the skill and short replies: nine questions, one at a time, each with at least three choices and room to type; then the plan, three sketches (46 seconds), the full look of the picked one, and five pages. Every fact on them was one we typed. About $2.30 of usage and 12 minutes of AI work, against $0.11 and under a minute. It says it's a demo only after the form is sent.
+- Found on the way and fixed: it asked two questions at once, asked for facts without choices, asked a question again after "1. It's Santol Street Dental", and drew its first sketches mostly in words. The first ten turns ran on the wording just before the sketch kit; the conversation was then rewound to the approval and continued with the kit.
+- Staying on: in a project with the marker line, a plain request that didn't name the skill opened it first with the reminder on, and didn't open it with the reminder off.
+- Design tests after the sketch change, Haiku with the Sonnet judge, 2 tries: `approved-plan-still-gets-designs` 2 of 2 against 0 of 2; `design-three-options` and `design-creative-compact` 0 of 2 both ways, as before.
+- The clinic planned as sprints was also built from its own planning files, five sprints in four prompts: 10 of 10 on the clinic checks, about $5.51 with planning.
+- The five example projects were built before the sketch step, so they showed finished previews.
+
+### Modern look, popular sites and a full system, 24 December 2026
+
+One made-up hardware store's stock system with sign-in and a database, built once with the skill and once without from the same 890-word brief by Claude Sonnet 5.5 at medium effort. The with side's brief had one extra line, "Use universal-web-dev for this.", and each had its own test address.
+
+- Twenty tests that try to break it (no sign-in, staff doing a manager's job, twenty sales at once, password guessing and more), written before either system was opened: 20 of 20 on both sides. Two needed a fix on the test side first: the version without the skill only starts in online mode with HTTPS, and one request had been sent to the with version in the wrong format. On these tests the skill didn't make the system safer.
+- With the skill: 7 prompts, 28 minutes, about $8.63 of usage. Without: 1 prompt, 9 minutes, about $1.52. The with side got three rounds of requested changes, the other none.
+- Speed 100 on both, on our own computer. Accessibility of the item list 100 on both; of the sign-in page 96 with and 98 without.
+- An earlier version with the skill passed the same 20 tests but looked like any admin template. That led to `modern-ui.md`, `site-examples.md`, the photo studio and `look-check.js`, and to a new build. The final build ran on this version of the skill and its automatic check, except for the between-sizes rule (added before its 7th prompt), the fixes below and the documentation.
+- Found in that build: the manager's item list slid sideways between 900 and 1100 pixels wide, because the skill only asked for a check at 1280 and 390. The new rule names the widths in between, and the 7th prompt fixed it: no sideways scroll at 20 widths, as manager and as staff.
+- Fixed in the last review, after the build: `look-check.js` misread the page width in browsers that show a scrollbar, and the photo studio now stops other websites from loading its files. A code review of the pull request then found 19 more problems in the look check, the photo studio, the automatic check and the guides; all are fixed. The full system was not built again on the fixed version.
+- The guides come from looking at about 60 popular sites on phone and computer widths on 23 December 2026. Sites that turned automated visits away weren't opened and are in brackets. No picture, logo or wording from them is in this repository.
+- Not done: the behaviour tests in `evals/` were not rerun on this version. Not tested: a real phone, a hosted database, browsers other than Chrome, or these rules on Codex or another host.

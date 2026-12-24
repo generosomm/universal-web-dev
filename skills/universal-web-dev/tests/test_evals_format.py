@@ -29,9 +29,16 @@ class EvalFormatTests(unittest.TestCase):
     def test_blueprint_release_cases_exist(self):
         names = {case.name for case in self.cases()}
         for name in ('blueprint-waits', 'choices-format', 'design-three-options', 'feature-tiers',
-                     'casual-trigger', 'ticked-feature-builds'):
+                     'casual-trigger', 'ticked-feature-builds', 'aws-kickoff-stays-on-aws',
+                     'aws-access-denied-stays-private', 'django-project-stays-django', 'simple-site-simple-stack',
+                     'phoenix-project-keeps-stack', 'slice-done-says-next', 'laravel-payslip-tenant-leak',
+                     'logs-lead-to-the-cause', 'intern-joins-company-codebase',
+                     'approved-plan-still-gets-designs', 'safe-to-launch-covers-setup',
+                     'brainstorm-good-choices', 'open-plan-keeps-asking', 'design-unique-minimal',
+                     'plan-reuses-parts', 'weak-prompt-gets-workflow', 'setup-before-first-feature',
+                     'compact-hides-the-right-things', 'design-creative-compact'):
             self.assertIn(name, names)
-        self.assertEqual(len(names), 18)
+        self.assertEqual(len(names), 37)
         self.assertFalse((EVALS / 'kickoff-no-scope-question/graders/proceeds-sensibly.md').exists())
 
 

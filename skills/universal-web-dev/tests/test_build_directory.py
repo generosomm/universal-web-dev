@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -30,6 +31,7 @@ class BuildDirectoryTests(unittest.TestCase):
             (folder / directory.installer.RECEIPT).write_text('{}')
             for (skill, rel), changes in directory.PATCHES.items():
                 if skill == name:
+                    (folder / rel).parent.mkdir(parents=True, exist_ok=True)
                     (folder / rel).write_text('\n'.join(old for old, _ in changes))
             for rel, text in self.extra.get(name, {}).items():
                 (folder / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -44,11 +46,11 @@ class BuildDirectoryTests(unittest.TestCase):
         self.assertFalse(list(self.out.glob('skills/*/' + directory.installer.RECEIPT)))
         for p in self.out.rglob('*'):
             if p.is_file():
-                self.assertRegex(p.name, r'(\.md|\.txt|\.json|\.png|LICENSE)$', p)
+                self.assertRegex(p.name, r'(\.md|\.txt|\.json|LICENSE)$', p)  # images are refused
         plugin = json.loads((self.out / '.claude-plugin' / 'plugin.json').read_text(encoding='utf-8'))
-        self.assertEqual((plugin['version'], plugin['icon']), ('1.2.3', '.claude-plugin/icon.png'))
+        self.assertEqual(plugin['version'], '1.2.3')
+        self.assertNotIn('icon', plugin)
         self.assertNotIn('dependencies', plugin)
-        self.assertTrue((self.out / '.claude-plugin' / 'icon.png').is_file())
         self.assertTrue((self.out / 'LICENSE').is_file())
         self.assertIn('{} of the skill\'s {}'.format(len(directory.INCLUDED), len(self.names)),
                       (self.out / 'README.md').read_text(encoding='utf-8'))
@@ -59,19 +61,38 @@ class BuildDirectoryTests(unittest.TestCase):
         self.assertNotIn('Companion skills are required', text)
         self.assertNotIn('stop before working', text)
         self.assertIn("Don't stop for missing ones", text)
-        self.assertIn('/plugin install universal-web-dev@universal-web-dev', text)
-        self.assertIn('Once used for a project', text)  # the rest of SKILL.md is kept
+        self.assertIn('https://uwd.generosomm.dev', text)
+        self.assertIn('Once used, this skill stays on', text)  # the rest of SKILL.md is kept
+        self.assertNotIn('requests follow [INSTALL.md]', text)
+        self.assertGreaterEqual((self.out / 'README.md').read_text(encoding='utf-8').count('\n- "'), 3)  # policy 3E
 
     def test_links_to_files_outside_the_build_point_at_the_repo(self):
         directory.build(self.out, '1.0.0', install=self.fake_install)
         skill = (self.out / 'skills/universal-web-dev/SKILL.md').read_text(encoding='utf-8')
-        self.assertIn('](https://github.com/generosomm/universal-web-dev/blob/main/INSTALL.md)', skill)
+        packs = (self.out / 'skills/universal-web-dev/references/stack-packs.md').read_text(encoding='utf-8')
+        self.assertIn('](https://github.com/generosomm/universal-web-dev/blob/main/docs/review-dates.md)', packs)
         self.assertIn('](references/fallback.md)', skill)  # files the build has stay relative
         for md in (self.out / 'skills/universal-web-dev').rglob('*.md'):
             text = md.read_text(encoding='utf-8')
-            for target, _ in directory.LINK.findall(text):
+            for target, anchor in directory.LINK.findall(text):
                 if not target.startswith('http'):
                     self.assertTrue((md.parent / target).exists(), '{} -> {}'.format(md, target))
+                    if anchor:
+                        heads = [re.sub(r'[^\w -]', '', h.lower()).strip().replace(' ', '-') for h in
+                                 re.findall(r'(?m)^#+ (.+)$', (md.parent / target).read_text(encoding='utf-8'))]
+                        self.assertIn(anchor[1:], heads, '{} -> {}'.format(md, target))
+
+    def test_nothing_tells_anyone_to_install_another_plugin_or_skill(self):
+        directory.build(self.out, '1.0.0', install=self.fake_install)
+        for rel in directory.OWN_DROPPED:
+            self.assertFalse((self.out / 'skills/universal-web-dev' / rel).exists(), rel)
+        own = [self.out / 'README.md'] + sorted((self.out / 'skills/universal-web-dev').rglob('*.md'))
+        for path in own:
+            text = path.read_text(encoding='utf-8')
+            self.assertNotRegex(text, r'/plugin (marketplace|install)|INSTALL\.md|install\.py|skills CLI|npx skills|skills\.sh|launcher|'
+                                      r'sharing\.md|impeccable-runtime|required companion|[Cc]ompanions are required', path)
+            # Words the directory's check refuses in any file.
+            self.assertNotRegex(text, r'(?i)\b(install|npm|npx|pnpm|yarn|pip|composer|sudo|curl|wget)\b|git checkout', path)
 
     def test_scanner_rewordings_apply_and_are_noted(self):
         directory.build(self.out, '1.0.0', install=self.fake_install)
@@ -80,6 +101,8 @@ class BuildDirectoryTests(unittest.TestCase):
             for old, new in changes:
                 self.assertNotIn(old, text)
                 self.assertIn(new, text)
+            self.assertNotIn('DevTools MCP', text)
+            self.assertNotIn('adds an MCP server', text)
         for skill, _ in directory.PATCHES:
             if skill != 'universal-web-dev':
                 self.assertIn('Changed for the Claude directory', (self.out / 'skills' / skill / 'UPSTREAM-NOTICE.txt').read_text())

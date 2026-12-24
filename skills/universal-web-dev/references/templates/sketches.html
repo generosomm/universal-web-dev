@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3 quick sketches</title>
+<!-- Wireframe kit. Keep this style block. Fill in the 3 options with this business's real words, and draw each one's own layout. -->
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px 16px 48px;font:16px/1.45 system-ui,sans-serif;color:#1d1d1f;background:#fff}
+h1{font-size:24px;margin:0}h2{font-size:20px;margin:0}p{margin:4px 0 0}section{border-top:1px solid #c9c9cf;margin-top:28px;padding-top:20px}
+.flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:16px 0}.to{font-size:24px;line-height:1;align-self:center}
+figure{margin:0}figcaption{font-size:14px;color:#55555c;margin-bottom:4px}
+.w{border:2px solid #33333a;border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;font-size:14px;line-height:1.3;min-height:300px;overflow:hidden}
+.phone{width:176px}.desk{width:460px;max-width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st{display:grid;gap:8px;align-content:start}
+.bar{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #77777f;padding-bottom:6px}.glass{border:2px dashed #55555c;border-radius:999px;padding:4px 10px}
+.h{font-size:18px;font-weight:700;line-height:1.15}.l{height:8px;border-radius:4px;background:#d5d5da}.l.s{width:60%}
+.x{min-height:84px;border:1px solid #77777f;display:grid;place-items:center;background:linear-gradient(to top right,#0000 49.5%,#99999f 49.5% 50.5%,#0000 50.5%),linear-gradient(to bottom right,#0000 49.5%,#99999f 49.5% 50.5%,#0000 50.5%)}
+.x b,.tag{background:#fff;padding:0 6px;font-weight:400}.b{border:2px solid #1d1d1f;border-radius:8px;padding:6px 8px;font-weight:700;text-align:center}
+.r{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #c9c9cf;padding-bottom:4px}.f{border:1px solid #77777f;border-radius:6px;padding:5px 8px;color:#55555c}.c{border:1px solid #77777f;border-radius:8px;padding:8px}.tilt{transform:rotate(-3deg)}
+.mood{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.sw{display:flex;border:1px solid #c9c9cf}.sw i{width:44px;height:28px}
+@media(max-width:560px){.desk{width:100%}.phone{width:calc(50% - 26px);min-width:150px}}
+</style>
+
+<h1>Business name: pick one of 3 sketches</h1>
+<p>Rough on purpose: they show layout and flow. The full look comes after you pick.</p>
+
+<section>
+  <h2>A. Option name (calm)</h2>
+  <p>Its idea in one sentence. Pattern: its app pattern.</p>
+  <div class="flow">
+    <figure><figcaption>Home, phone</figcaption><div class="w phone">
+      <div class="bar glass"><b>Name</b><span>Menu</span></div>
+      <div class="x"><b>photo or drawing</b></div>
+      <div class="h">The real headline</div><div class="l"></div><div class="l s"></div>
+      <div class="b">Main button</div>
+    </div></figure>
+    <figure><figcaption>Home, desktop</figcaption><div class="w desk">
+      <div class="bar glass"><b>Name</b><span>Page · Page · Page</span></div>
+      <div class="two"><div class="st"><div class="h">The real headline</div><div class="l"></div><div class="l s"></div><div class="b">Main button</div></div><div class="x"><b>photo or drawing</b></div></div>
+      <div class="three"><div><div class="x"><b>picture</b></div><b>price</b> First real item</div><div><div class="x"><b>picture</b></div><b>price</b> Second real item</div><div><div class="x"><b>picture</b></div><b>price</b> Third real item</div></div>
+    </div></figure>
+    <span class="to" aria-hidden="true">→</span>
+    <figure><figcaption>Next step</figcaption><div class="w phone">
+      <div class="h">Its heading</div><div class="f">First field</div><div class="f">Second field</div><div class="b">Send</div>
+    </div></figure>
+    <span class="to" aria-hidden="true">→</span>
+    <figure><figcaption>Done</figcaption><div class="w phone"><div class="h">What they see after</div><div class="l"></div><div class="l s"></div></div></figure>
+  </div>
+  <div class="mood"><span class="sw"><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#777"></i><i style="background:#ccc"></i></span><span style="font:700 20px system-ui,sans-serif">Headline typeface</span><span>Corner style</span><span>Dashed bar = soft glass</span><span>3D: none</span></div>
+</section>
+<!-- The greys and system font in the strip above are placeholders. Choose each option's own after reading modern-ui.md; white, black and one blue is a default, not a choice. Every item shows a picture box. -->
+<!-- Section B (bold) and section C (unexpected) follow, each drawn with its own layout, never A with other words. -->
+</html>

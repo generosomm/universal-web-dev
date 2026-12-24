@@ -17,6 +17,19 @@ Every route installs every companion: they are required. The [bundle route](#bun
 - A few skills link to sibling skill folders with relative paths (Superpowers, Web Quality, Caveman, Impeccable). Those links don't resolve in the plugin cache; the skills still load by name. The installer keeps the canonical sibling layout.
 - If the official `superpowers`, `impeccable` or another companion plugin is already installed, you get two copies of those skills. With the user's approval, remove the duplicates first. Installed skills add about 2,500 tokens to each session for their names and descriptions; each skill's full instructions load only when a task uses it.
 
+### The automatic check (plugin route only)
+
+The Claude Code plugin has one automatic script (a hook) of its own, `hooks/frontend-gate.mjs`. Written rules alone didn't make the AI open its frontend skills every time. It acts only in a conversation that uses universal-web-dev, or in a project whose `CLAUDE.md`, `AGENTS.md`, `PROJECT.md` or `PLAN.md` says "This project uses universal-web-dev":
+
+- **With each message you send:** it adds a short reminder that the skill is still on, so you don't have to call it again. In a new conversation in a marked project, it asks the AI to open the skill first.
+- **Before a page or stylesheet is created:** on a new site, including one just started from a framework in the same conversation, it asks for three quick sketches, the full look of the one you pick, and the approved plan and DESIGN.md saved in the project, first. On any site it asks for the frontend skills to be opened. Test files and files outside the project are left alone.
+- **Before a design option is created:** it asks once for the skill's design guides to be read, and once whether a cream page with serif headings or dark green, the look AI tools fall back on, is really what you or the brand asked for.
+- **Before the AI finishes a request that created a page or a design preview:** it asks once for the design checks, for the look to be measured, for soft glass on a floating part, and for pictures of the items instead of drawings.
+
+It reads that conversation's transcript, those four files and the file names in your project. It writes nothing, sends nothing and starts no other program. Helper agents aren't checked, only the main conversation. A skill that isn't installed doesn't block the work, and if the script itself fails, the work continues. It needs Node.js; without it, the check doesn't run and Claude Code may show a hook error.
+
+To turn it off, set `UWD_FRONTEND_CHECK=off` in your environment, or say "stop universal-web-dev" in the conversation. The installer and bundle routes don't include it; there, the line in the project's instructions file does the reminding.
+
 Plugin commands, inside Claude Code:
 
 ```text

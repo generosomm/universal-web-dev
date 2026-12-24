@@ -42,6 +42,7 @@ A new feature on an existing site gets a short plan before any code. Put open qu
 
 - What changes for the visitor, in one or two sentences.
 - What it needs behind the scenes (data, email, login, payment, admin, services, cost).
+- What it reuses: parts the project already has, then ready-made ones, and what is left to build from scratch ([reuse first](blueprint.md#reuse-first)).
 - Which pages and files it touches, and what stays the same.
 - Any security problem found in the existing code it touches, with its fix. When the developer supplied code or asked to see the change, show the proposed change itself, including the corrected security-critical part (for example, the server looking up the real price instead of trusting the browser's), so the problem is visible before approval.
 - For AI features, payments and anything that costs money per use: where the provider's API key lives (on the server only, never in browser code) and the limits (per-user rate, spend or token cap, data scope).

@@ -2,9 +2,13 @@
 
 For a new/empty website repository, finish a reviewable planning baseline before application code. For an established project, map to its existing files instead of renaming or duplicating them. Implementation begins only after the [blueprint](blueprint.md) or short plan is approved (the recorded `Approved by` line); a stack choice or a request is not approval. Prior approval remains valid. Ask only consequential unknowns and label assumptions. Do not invent approved requirements, chosen branding or implemented features.
 
+## Keep the skill on for this project
+
+When the plan is approved, add one line to the project's own instructions file, so later conversations use this workflow without being told: `This project uses universal-web-dev for all website work.` Use `CLAUDE.md` for Claude Code and `AGENTS.md` for Codex, Cursor and most other tools; add to the file if it exists. Say you added it. In a repository shared with a team, ask first.
+
 ## Compact mode
 
-For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)) and a `Risk:` line naming the [security risk level](security.md#risk-level). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
+For a small site or single-slice feature, use one `PLAN.md` (or an existing equivalent) plus the project's normal README/setup instructions. Keep the goal, pages/flow, design decision, dependencies, build order (each part with its status, updated as it is finished), feature acceptance/evidence and next action in that one record, with a `Phase:` line at the top (see [client workflow](client-workflow.md#phases)) and a `Risk:` line naming the [security risk level](security.md#risk-level). Expanded mode puts that line at the top of docs/sprint-plan.md. Do not create sprint folders, separate testing manifests or four root briefs merely to follow a template. A one-line fix reuses existing context and needs no new plan file.
 
 Use expanded mode below when multiple slices, roles or data contracts need independent records. Split a compact record only when its growing content has distinct owners or becomes difficult to maintain; preserve links and one source per fact. Existing repository conventions win in both modes.
 

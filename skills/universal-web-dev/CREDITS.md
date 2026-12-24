@@ -69,6 +69,8 @@ These component and icon sources are recommended in [component sources](referenc
 | Tabler Icons | Tabler | MIT | [tabler/tabler-icons](https://github.com/tabler/tabler-icons) |
 | Phosphor Icons | Phosphor Icons | MIT | [phosphor-icons/react](https://github.com/phosphor-icons/react) |
 
+Backend parts, recommended in the same reference and used as normal packages under their own licenses (read from each repository on 2026-12-23): MIT for Better Auth, Zod (Colin McDonnell), React Email (Resend), pg-boss (Tim Jones), Upstash Ratelimit, Payload, Filament, Laravel Sanctum and Horizon, laravel-permission and laravel-activitylog (Spatie), and Laravel Excel (Spartner); Apache-2.0 for Supabase, Drizzle, Prisma and Trigger.dev.
+
 Notes:
 - lucide-animated serves its agent skill from a website route, not a pinnable folder. Its components ship without a reduced-motion fallback, so the component sources reference asks for one.
 - FeralUI's `pullcord`, `playcaptcha`, `feral-blob` and `feral-fur` are on npm from the same maintainer; `stamp` and `liquid-glass-tip` are copied from source. The npm package named `fur` belongs to a different author.

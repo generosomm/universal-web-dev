@@ -7,8 +7,11 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Vetted, not installed | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-10-27 (Hallmark rechecked 2026-10-31) |
 | Additional on-demand capabilities | [more skills](../references/more-skills.md#additional-on-demand-capabilities) | 2026-10-31 |
 | Watch list and not recommended | [more skills](../references/more-skills.md#watch-list) | 2026-10-27 |
-| Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31; shadcn and Sentry 2026-12-18) |
+| Official stack packs | [stack packs](../references/stack-packs.md) | 2026-10-27 (GSAP 2026-10-31; shadcn and Sentry 2026-12-18; AWS, Azure, Google Cloud, Firebase, Cloudflare and Docker 2026-12-22) |
 | Web quality baseline and its sources | [web baseline](../references/web-baseline.md) | 2026-10-31 |
+| Laravel page (checked against the Laravel 13 docs) | [Laravel](../references/laravel.md) | 2026-12-22 |
+| Platform notes (AWS and Vercel's Hobby terms checked against official pages; the other rows are general) | [any stack](../references/any-stack.md#platform-notes) | 2026-12-22 |
+| Popular sites and what modern apps look like | [popular sites](../references/site-examples.md), [modern, not AI-made](../references/modern-ui.md) | 2026-12-23 |
 | Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
 | Named tools' skills folders (`--host`) | [installer](../scripts/install.py) | 2026-12-11 (OpenAI Codex skills docs, skills.sh docs/agents.md) |
 | Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#two-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
