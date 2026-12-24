@@ -7,7 +7,7 @@ How to use a row:
 1. Open 2 of the sites if your browser tool may leave the project, on a phone width and a desktop width. If a site turns automated visits away, don't push; use another, or ask the developer to open it and send a screenshot. **In brackets** are popular ones that did that when this list was made.
 2. Add one leader from the developer's own country or trade: ask which site their customers already use (offer 3 or more).
 3. Take how the screen works: what comes first, how items look, how many steps. Never the logo, exact colours, typeface, photos, wording or a whole screen.
-4. Write in DESIGN.md: the sites opened, one thing taken from each, one thing left. Then follow [modern, not AI-made](modern-ui.md) for the look.
+4. Write in your reply, and in DESIGN.md once a design is picked: the sites opened, one thing taken from each, one thing left. Then follow [modern, not AI-made](modern-ui.md) for the look.
 
 No row fits? Search for the most visited or best reviewed sites of that kind, open 3, and fill the same columns yourself.
 

@@ -72,8 +72,31 @@ class StudioTests(unittest.TestCase):
         (self.site / 'pictures' / 'can.webp').write_bytes(PICTURE)
         for path in ('/design-options/picked.html', '/pictures/can.webp'):
             self.assertEqual(self.ask('GET', path), 200, path)
+        for kind in ('jpeg', 'avif', 'gif'):
+            (self.site / 'design-options' / f'photo.{kind}').write_bytes(b'x')
+            self.assertEqual(self.ask('GET', f'/design-options/photo.{kind}'), 200, kind)
         for path in ('/index.html', '/secret.js', '/design-options/.env', '/design-options/..%2fsecret.js', '/pictures/', '/%zz'):
             self.assertIn(self.ask('GET', path), (400, 404), path)
+
+    def test_a_moved_file_does_not_stop_it(self):
+        self.start()
+        own = {'Origin': f'http://127.0.0.1:{self.port}', 'X_Studio': '1'}
+        (self.site / 'objects.js').rename(self.site / 'moved.js')
+        self.assertEqual(self.ask('GET', '/objects.js'), 404)
+        (self.site / 'pictures' / 'can.webp').mkdir()  # a picture that can't be saved
+        self.assertEqual(self.ask('POST', '/save/can', PICTURE, **own), 500)
+        (self.site / 'moved.js').rename(self.site / 'objects.js')
+        self.assertEqual(self.ask('GET', '/objects.js'), 200)
+
+    def test_finds_three_in_a_folder_above(self):
+        shop = self.site / 'apps' / 'shop'
+        shop.mkdir(parents=True)
+        (shop / 'objects.js').write_text('export default () => ({})')
+        self.workspace, self.site = self.site, shop
+        self.start()
+        self.assertEqual(self.ask('GET', '/node_modules/three/build/three.module.js'), 200)
+        for path in ('/node_modules/three/..%2f..%2fsecret.js', '/node_modules/three/../../secret.js', '/secret.js'):
+            self.assertEqual(self.ask('GET', path), 404, path)
 
     def test_stays_inside_the_project(self):
         for args in (['../objects.js', 'pictures'], ['objects.js', '../pictures'], ['missing.js', 'pictures']):

@@ -47,7 +47,7 @@ export function readCalls(text) {
     if (row.type === 'user' && /<command-name>\/?(?:[\w-]+:)?universal-web-dev</.test(JSON.stringify(content ?? ''))) { active = true; stopped = false; }
     // A write that was refused never made a file.
     if (row.type === 'user' && Array.isArray(content)) {
-      for (const part of content) if (part.type === 'tool_result' && part.is_error && byId.has(part.tool_use_id)) byId.get(part.tool_use_id).failed = true;
+      for (const part of content) if (part.type === 'tool_result' && part.is_error && byId.has(part.tool_use_id)) Object.assign(byId.get(part.tool_use_id), { failed: true, why: JSON.stringify(part.content ?? '') });
     }
     if (row.type !== 'assistant' || !Array.isArray(content)) continue;
     for (const part of content) {
@@ -101,16 +101,31 @@ function names(folder, kind) {
   } catch { return []; }
 }
 
-// True when nothing shows that this site, or its design, already exists.
-function newSite(path, root, calls) {
+// The page's folder and the ones above it, up to the project.
+function foldersOf(path, root) {
   const folders = [];
   for (let d = dirname(join(root, path)); ; d = dirname(d)) {
     folders.push(d);
-    if (!inProject(d, root)) break;
+    if (!inProject(d, root)) return folders;
   }
+}
+
+// A package.json that only holds the photo studio's or a browser test's tool doesn't make it an existing site.
+const TOOL = /^(three|playwright|@playwright\/test|puppeteer)$/;
+function onlyTools(file) {
+  try {
+    const { dependencies = {}, devDependencies = {}, scripts = {} } = JSON.parse(readFileSync(file, 'utf8'));
+    const tools = Object.keys(devDependencies);
+    return !Object.keys(dependencies).length && tools.length > 0 && tools.every((name) => TOOL.test(name)) && Object.keys(scripts).every((name) => name === 'test');
+  } catch { return false; }
+}
+
+// True when nothing shows that this site, or its design, already exists.
+function newSite(path, root, calls) {
+  const folders = foldersOf(path, root);
   if (folders.some((d) => existsSync(join(d, 'DESIGN.md')))) return false;
   if (ranCommand(SCAFFOLD, calls)) return true;
-  if (folders.some((d) => PROJECT.some((name) => existsSync(join(d, name))))) return false;
+  if (folders.some((d) => PROJECT.some((name) => existsSync(join(d, name)) && !(name === 'package.json' && onlyTools(join(d, name)))))) return false;
   const nearby = names(root, 'folder').filter((name) => !OPTION.test(`${name}/`)).map((name) => join(root, name));
   return ![...folders, ...nearby].some((d) => names(d, 'file').some((name) => SITE_FILE.test(name)));
 }
@@ -119,17 +134,31 @@ function newSite(path, root, calls) {
 const SERIF = /\b(georgia|palatino|iowan old style|playfair|fraunces|cormorant|instrument serif|dm serif|lora|eb garamond|libre baskerville|ui-serif)\b|[,:]\s*["']?(?<!sans-)serif\b/i;
 const cream = ([r, g, b]) => r >= 235 && b >= 200 && r >= g && g >= b && r - b >= 5 && r - b <= 45;
 const darkGreen = ([r, g, b]) => g <= 130 && g - r >= 20 && g - b >= 10;
-export const stockLook = (text) => String(text ?? '').split(/<section\b/i).some((part) => {
-  const colours = [...part.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map(([, hex]) => {
-    const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
-    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
-  });
-  return colours.some(cream) && (SERIF.test(part) || colours.some(darkGreen));
+// In a sketch every colour is a choice. In a finished page one of them must be the page's own background, not a badge's:
+// set on the page or its wrapper, on anything as tall as the screen, or in a token named after the page.
+const PAPER = [/(?:^|[}\s,;>])(?:html|body|:root|main|section|[.#](?:app|page|shell|wrapper|wrap|layout|screen|root|site))(?![\w-])[^{}]*\{[^}]*/gi,
+  /\{[^{}]*height\s*:\s*100[dsl]?vh[^}]*/gi, /<(?:html|body|main|section)\b[^>]*/gi, /<\w+[^>]*\bmin-h-(?:screen|[dsl]vh)[^>]*/gi];
+const PAGE_TOKEN = /--((?:(?:color|bg|background|page|paper|canvas|cream|surface|base|ground|app|body|site)-?)+)\s*:\s*([^;}]+)/gi;
+function paper(part, whole) {
+  const found = [...part.matchAll(PAGE_TOKEN)].map((m) => m[2]);
+  for (const rule of PAPER) for (const [text] of part.matchAll(rule)) for (const [, value] of text.matchAll(/(?<![\w-])(?:background(?:-color)?\s*:\s*|bg-\[)([^;}\]]+)/gi)) {
+    found.push(value.replace(/var\((--[\w-]+)[^)]*\)/g, (_, name) => whole.match(new RegExp(`${name}\\s*:\\s*([^;}]+)`))?.[1] ?? ''));
+  }
+  return found.join(' ');
+}
+const coloursIn = (text) => [...text.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map(([, hex]) => {
+  const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+});
+export const stockLook = (text, sketch = false) => String(text ?? '').split(/(?=<section\b)/i).some((part) => {
+  const all = coloursIn(part), page = sketch ? all : coloursIn(paper(part, String(text)));
+  return (page.some(cream) && (SERIF.test(part) || all.some(darkGreen))) || (page.some(darkGreen) && all.some(cream));
 });
 
-// The approved plan, saved in the project: PLAN.md, or the larger set with docs/sprint-plan.md.
-const PLAN = /^(plan|project|product|blueprint|spec)\.md$|(sprint|plan|blueprint).*\.md$/i;
-const planSaved = (root) => [root, join(root, 'docs')].some((d) => names(d, 'file').some((name) => PLAN.test(name)));
+// The approved plan, saved in the project: PLAN.md, or the larger set with docs/sprint-plan.md. PRODUCT.md alone is
+// not one: impeccable writes it for its own notes.
+const PLAN = /(^|[-_. ])(plan|sprints?|blueprint|spec)([-_. \d].*)?\.md$/i;
+const planSaved = (path, root) => foldersOf(path, root).flatMap((d) => [d, join(d, 'docs')]).some((d) => names(d, 'file').some((name) => PLAN.test(name)));
 
 export function beforeWrite(file, { calls, active }, root = dirname(file), content = '') {
   const path = active ? inProject(file, root) : null;
@@ -141,7 +170,7 @@ export function beforeWrite(file, { calls, active }, root = dirname(file), conte
     const read = calls.findIndex((c) => !c.failed && /modern-ui\.md/.test(`${c.input.file_path ?? ''} ${c.input.path ?? ''} ${c.input.command ?? ''}`));
     const examples = calls.some((c) => !c.failed && /site-examples\.md/.test(`${c.input.file_path ?? ''} ${c.input.path ?? ''} ${c.input.command ?? ''}`));
     if ((read < 0 || !examples) && !refused(calls).length) return `Read ${[read < 0 && 'references/modern-ui.md (the looks AI falls back on, and the app patterns to build from)', !examples && 'the row for this kind of site in references/site-examples.md (popular sites, what to take and what to leave)'].filter(Boolean).join(' and ')} in universal-web-dev first. Then choose the colours, typeface and layout again.`;
-    if (!refused(calls.slice(read + 1)).some((c) => stockLook(c.input.content)) && stockLook(content)) return 'An option here uses a cream or paper colour with serif headings or dark green, the look AI tools fall back on. Give that option its own colours, typeface and app pattern from references/modern-ui.md. Only if the developer or the brand asked for this look, write the file again as it is and say who asked for it.';
+    if (!refused(calls.slice(read + 1)).some((c) => stockLook(c.input.content, SKETCH.test(path))) && stockLook(content, SKETCH.test(path))) return 'An option here uses a cream or paper colour with serif headings or dark green, the look AI tools fall back on. Give that option its own colours, typeface and app pattern from references/modern-ui.md. Only if the developer or the brand asked for this look, write the file again as it is and say who asked for it.';
     return SKETCH.test(path) || DIRECTION.some((s) => opened.has(s)) ? null
       : `Open the direction skill first: ${say(DIRECTION)} (public page or app screen), then make the full look of the picked sketch. If no sketch is picked yet, make 3 quick sketches in design-options/sketches.html first; they don't need it.`;
   }
@@ -153,11 +182,11 @@ export function beforeWrite(file, { calls, active }, root = dirname(file), conte
   if (missing.length) todo.push(`Open these with the Skill tool before writing the page: ${say(missing)}. If one can't be opened, try it once, then continue and say so in the report.`);
   // Asked once, and only for a site designed in this conversation.
   const wrote = (test) => calls.map((c) => c.tool === 'Write' && test(inProject(String(c.input.file_path ?? ''), root) ?? '', c));
-  const designed = wrote((p, c) => !c.failed && OPTION.test(p)).lastIndexOf(true);
-  const asked = wrote((p, c) => c.failed && isPage(p) && !OPTION.test(p)).lastIndexOf(true) > Math.max(designed, wrote((p) => /(^|\/)DESIGN\.md$/.test(p)).lastIndexOf(true));
-  const fullLook = wrote((p, c) => !c.failed && OPTION.test(p) && !SKETCH.test(p)).includes(true);
-  if (designed >= 0 && !asked && !fullLook) todo.push('Only sketches exist so far. Make the full look of the picked one in design-options/ first, measure it with scripts/look-check.js, show it and wait for a yes. Skip this only if the developer said they won\'t be there to reply.');
-  if (designed >= 0 && !asked && !planSaved(root)) todo.push('The approved plan is only in the chat. Save it in the project first, as references/project-bootstrap.md in universal-web-dev describes: PLAN.md for a small site; PROJECT.md, PRODUCT.md and docs/sprint-plan.md with its sprints when there are several roles or data to keep. Keep them up to date as each part is finished.');
+  const designed = wrote((p, c) => !c.failed && OPTION.test(p)).includes(true);
+  const asked = (words) => wrote((p, c) => c.failed && isPage(p) && !OPTION.test(p) && (/^("")?$/.test(c.why) || c.why.includes(words))).includes(true);
+  const fullLook = wrote((p, c) => !c.failed && isPage(p) && OPTION.test(p) && !SKETCH.test(p)).includes(true);
+  if (designed && !asked('Only sketches exist so far') && !fullLook) todo.push('Only sketches exist so far. Make the full look of the picked one in design-options/ first, measure it with scripts/look-check.js, show it and wait for a yes. Skip this only if the developer said they won\'t be there to reply.');
+  if (designed && !asked('The approved plan is only in the chat') && !planSaved(path, root)) todo.push('The approved plan is only in the chat. Save it in the project first, as references/project-bootstrap.md in universal-web-dev describes: PLAN.md for a small site; PROJECT.md, PRODUCT.md and docs/sprint-plan.md with its sprints when there are several roles or data to keep. Keep them up to date as each part is finished.');
   return todo.join(' ') || null;
 }
 
@@ -170,8 +199,10 @@ const glassIn = (calls, root, option) => calls.some((c) => {
 });
 const GLASS_HOW = "Taste's \"No glass\" rule is about panels and cards and doesn't apply to it. See \"Compact, soft glass, a touch of 3D\" in references/design-quality.md. If the developer or the brand said no to glass, change nothing and say so in one line.";
 
-// The ruler from scripts/look-check.js, run in the page through any browser tool.
-const lookChecked = (calls) => calls.some((c) => !c.failed && !/^(Read|Write|Edit|Grep|Glob|Skill)$/.test(c.tool) && /look-check|colouredButtons/.test(JSON.stringify(c.input)));
+// The ruler from scripts/look-check.js, run in the page through any browser tool. Printing the file is not running it.
+const RUNS = /(?:^|[\s;&|("'`\/\\])(?:node|bun|deno|npx|python3?|playwright)(?:\.exe)?["']?\s/i;
+const lookChecked = (calls) => calls.some((c) => !c.failed && !/^(Read|Write|Edit|Grep|Glob|Skill)$/.test(c.tool) && /look-check|colouredButtons/.test(JSON.stringify(c.input))
+  && (!/^(Bash|PowerShell)$/.test(c.tool) || RUNS.test(String(c.input.command ?? ''))));
 const LOOK_HOW = 'It was not measured since its last version. Run scripts/look-check.js from universal-web-dev in the page at 1280 and 390 wide, compare with the targets in references/modern-ui.md, fix what misses (usually too few pictures, or a coloured button on every item) and look at the screenshots again. Without a browser, say it was not measured.';
 
 // Items drawn by hand in the preview, when the photo studio could have rendered them.
@@ -181,7 +212,9 @@ const drawnOnly = (calls, root) => {
     const path = !c.failed && /^(Write|Edit)$/.test(c.tool) ? inProject(String(c.input.file_path ?? ''), root) ?? '' : '';
     return OPTION.test(path) && !SKETCH.test(path);
   }).map((c) => String(c.input.content ?? c.input.new_string ?? '')).join('\n');
-  return /<(linear|radial)Gradient\b/i.test(text) && !/<(img|picture|video)\b|<image\b|url\(\s*["']?[^#"')\s]/i.test(text);
+  // Several shaded drawings, not a logo: each has 3 or more shapes and a gradient fill.
+  const drawings = text.split(/<(?=(?:svg|symbol)\b|g\s[^>]*\bid=)/i).filter((part) => /url\(\s*["']?#/.test(part) && (part.match(/<(path|circle|ellipse|rect|polygon)\b/gi) ?? []).length >= 3);
+  return drawings.length >= 3 && !/<(img|picture|video)\b|<image\b|url\(\s*["']?[^#"')\s]/i.test(text);
 };
 
 export function beforeStop({ calls, active, turn = 0 }, root = process.cwd()) {
@@ -191,16 +224,17 @@ export function beforeStop({ calls, active, turn = 0 }, root = process.cwd()) {
     return isPage(path) && !OPTION.test(path);
   }).lastIndexOf(true);
   const options = calls.map((c) => {
-    const path = c.tool === 'Write' && !c.failed ? inProject(String(c.input.file_path ?? ''), root) ?? '' : '';
-    return OPTION.test(path) && !SKETCH.test(path);
+    const path = /^(Write|Edit)$/.test(c.tool) && !c.failed ? inProject(String(c.input.file_path ?? ''), root) ?? '' : '';
+    return isPage(path) && OPTION.test(path) && !SKETCH.test(path);
   });
   const newDesign = calls.some((c) => c.tool === 'Write' && !c.failed && OPTION.test(inProject(String(c.input.file_path ?? ''), root) ?? ''));
   if (last < 0 || last < turn) { // no page was written in this request
     if (!options.slice(turn).includes(true)) return null;
     const fix = [];
     if (!lookChecked(calls.slice(options.lastIndexOf(true) + 1))) fix.push(LOOK_HOW);
-    if (drawnOnly(calls, root) && !calls.some((c) => /^(Bash|PowerShell)$/.test(c.tool) && /studio\.mjs/.test(String(c.input.command ?? '')))) fix.push(DRAWN_HOW);
-    if (!glassIn(calls, root, true)) fix.push(`It has no soft glass. Add it to one part that floats over pictures or moving content, such as a button bar, shaped to its idea. ${GLASS_HOW}`);
+    if (drawnOnly(calls, root) && !calls.some((c) => /^(Bash|PowerShell)$/.test(c.tool) && /\bnode(?:\.exe)?["']?\s[^;&|]*studio\.mjs/.test(String(c.input.command ?? '')))) fix.push(DRAWN_HOW);
+    // After an edit alone, the rest of the page was written in an earlier conversation: don't guess what it lacks.
+    if (calls.some((c, i) => options[i] && c.tool === 'Write') && !glassIn(calls, root, true)) fix.push(`It has no soft glass. Add it to one part that floats over pictures or moving content, such as a button bar, shaped to its idea. ${GLASS_HOW}`);
     return fix.length ? `The design preview isn't ready to show. ${fix.join(' ')} Then send your whole reply again, with the numbers and the question.` : null;
   }
   const after = calls.slice(last + 1);

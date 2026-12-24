@@ -77,6 +77,13 @@ class FrontendGateTests(unittest.TestCase):
                 self.assertIsNone(self.write(self.start + opened(*TEAM), 'templates/orders/list.html'))
                 (self.site / marker).unlink()
 
+    def test_installing_a_tool_does_not_make_the_site_old(self):
+        package = self.site / 'package.json'
+        for text, new in (('{"devDependencies":{"three":"1"}}', True), ('{"devDependencies":{"three":"1"},"scripts":{"test":"x"}}', True), ('{}', False),
+                          ('{"devDependencies":{"three":"1","vite":"1"}}', False), ('{"dependencies":{"three":"1"}}', False), ('not json', False)):
+            package.write_text(text, encoding='utf-8')
+            self.assertEqual(self.write(self.start + opened(*TEAM)) is not None, new, text)
+
     def test_every_frontend_skill_is_opened_first(self):
         self.picked()
         reason = self.write(self.start + opened('impeccable:impeccable'))
@@ -117,6 +124,16 @@ class FrontendGateTests(unittest.TestCase):
         self.assertIn('look-check.js', self.stop(rows + [glass]))
         self.assertIn('look-check.js', self.stop(rows + [measured, glass]))  # measured before the last version
         self.assertIsNone(self.stop(rows + [glass, measured]))
+        ran = used('Bash', command='node shots.mjs --eval /kit/scripts/look-check.js')
+        self.assertIsNone(self.stop(rows + [glass, ran]))
+        for command in ('cat /kit/scripts/look-check.js', 'grep -n colouredButtons notes.md', 'Get-Content look-check.js'):
+            self.assertIn('look-check.js', self.stop(rows + [glass, used('Bash', command=command)]))
+        edit = used('Edit', file_path=str(self.site / 'design-options' / 'b.html'), new_string='<button>')
+        self.assertIn('look-check.js', self.stop(rows + [glass, measured, edit]))
+        later = self.stop(self.start + [said('Make it blue'), edit])  # written in an earlier conversation
+        self.assertIn('look-check.js', later)
+        self.assertNotIn('soft glass', later)
+        self.assertIsNone(self.stop(self.start + [option('objects.js', 'export default 1')]))
         self.assertIsNone(self.stop(rows + [said('Go with A')]))
 
     def test_drawn_items_are_rendered_before_the_look_is_shown(self):
@@ -124,9 +141,14 @@ class FrontendGateTests(unittest.TestCase):
         measured = used('mcp__playwright__browser_evaluate', function='() => ({ colouredButtons: 0 })')
         def look(content):
             return self.start + [used('Write', file_path=str(self.site / 'design-options' / 'picked.html'), content=glass + content), measured]
-        drawn = '<svg><linearGradient id="tin"/><path fill="url(#tin)"/></svg>'
+        logo = '<header><svg><linearGradient id="g"/><path d="M0 0"/><path d="M1 1"/><path fill="url(#g)" d="M2 2"/></svg></header>'
+        self.assertIsNone(self.stop(look(logo + '<svg><path/><path/><path/></svg>' * 4)))
+        drawn = '<svg><linearGradient id="tin"/><rect/><ellipse/><path fill="url(#tin)"/></svg>' * 3
         self.assertIn('studio.mjs', self.stop(look(drawn)))
+        shared = '<svg><radialGradient id="t"/>' + '<g id="o"><rect/><path fill="url(#t)"/><ellipse/></g>' * 3 + '</svg><svg><use href="#o"/></svg>'
+        self.assertIn('studio.mjs', self.stop(look(shared)))
         self.assertIsNone(self.stop(look(drawn) + [used('Bash', command='node /kit/scripts/studio.mjs design-options/objects.js pictures')]))
+        self.assertIn('studio.mjs', self.stop(look(drawn) + [used('Bash', command='cat /kit/scripts/studio.mjs')]))
         self.assertIsNone(self.stop(look(drawn + '<img src="../pictures/can.webp" alt="">')))
         self.assertIsNone(self.stop(look('<svg><path d="M0 0"/></svg>')))  # icons only
 
@@ -154,7 +176,18 @@ class FrontendGateTests(unittest.TestCase):
         name = 'design-options/sketches.html'
         stock = '<section>A <i style="background:#f3f2ed"></i><span style="font-family:Georgia,serif">'
         self.assertIn('modern-ui.md', self.write(self.start, name, stock))
-        self.assertIn('modern-ui.md', self.write(self.start + opened('frontend-design'), 'design-options/picked.html', stock))
+        look, direction = 'design-options/picked.html', self.start + opened('frontend-design')
+        for page in ('<body style="background:#f3f2ed;font-family:Georgia,serif">', '<style>:root{--ink:#111;--c1:#f3f2ed}body{margin:0;background:var(--c1)}h1{font-family:Lora}</style>',
+                     '<style>:root { --paper: #f6f0e0 } h1 { color: #0b2e22 }</style>', '<section style="background:#f3f2ed"><h1 style="color:#0b2e22">',
+                     '<style>.app{background:#f6f0e0}h1{font-family:Lora}</style>', '<style>.x{min-height:100dvh;background:#f6f0e0}h1{font-family:Lora}</style>',
+                     '<style>:root{--bg-page:#f6f0e0}h1{font-family:Lora}</style>', '<style>:root{--surface:#f6f0e0}h1{font-family:Lora}</style>',
+                     '<body class="bg-[#f6f0e0]"><h1 style="font-family:Lora">', '<div class="min-h-screen bg-[#f6f0e0]"><h1 style="font-family:Lora">',
+                     '<style>:root{--g:#1f3a2c;--p:#efe9d8}body{background:var(--g)}.s{background:var(--p)}</style>'):
+            self.assertIn('modern-ui.md', self.write(direction, look, page), page)
+        badges = '<style>body{background:#fff}.low{background:#fff8e1}.ok{color:#1a7f37}</style><section><i class="low">Low</i>'
+        self.assertIsNone(self.write(direction, look, badges))
+        tokens = '<style>:root{--page:#fff;--low-bg:#fff8e1;--ok:#17503f}body{background:var(--page)}.low{background:var(--low-bg)}</style>'
+        self.assertIsNone(self.write(direction, look, tokens))
         self.assertIn('dark green', self.write(self.start, name, '<section>B #fff8e1 #0b2e22 <b style="font-family:system-ui">'))
         fine = ['<section>A #ffffff #0b2e22 #1f8a70', '<section>A #fff #111 #0a66ff <b style="font-family:system-ui,sans-serif">', '<section>A #f3f2ed font-family:Inter,sans-serif<section>B #ffffff Georgia,serif',
                 '<section>A #ffffff #1a1a1a Georgia, serif', (ROOT / 'references' / 'templates' / 'sketches.html').read_text(encoding='utf-8')]
@@ -180,6 +213,20 @@ class FrontendGateTests(unittest.TestCase):
         page['message']['content'][0]['id'] = 'w1'
         error = {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'w1', 'is_error': True}]}}
         self.assertIsNone(self.write(rows + [page, error]))  # asked once
+        def refused(why):
+            return {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': 'w1', 'is_error': True, 'content': why}]}}
+        self.assertIsNone(self.write(rows + [page, refused('hook error: ' + self.write(rows)), wrote('DESIGN.md')]))  # also after DESIGN.md is written again
+        self.assertIn('approved plan', self.write(rows + [page, refused('This is a new site with no DESIGN.md.')]))
+        objects = sketched + [wrote('design-options/objects.js'), wrote('DESIGN.md')]
+        self.assertIn('Only sketches', self.write(objects))
+        for name, saved in (('PRODUCT.md', False), ('PROJECT.md', False), ('explanation.md', False), ('PLAN.md', True), ('blueprint.md', True), ('S01-plan.md', True)):
+            (self.site / name).write_text('x', encoding='utf-8')
+            self.assertEqual(self.write(rows) is None, saved, name)
+            (self.site / name).unlink()
+        (self.site / 'web').mkdir()
+        (self.site / 'web' / 'PLAN.md').write_text('x', encoding='utf-8')
+        self.assertIsNone(self.write(rows, 'web/index.html'))
+        self.assertIn('approved plan', self.write(rows))  # another site's plan
         (self.site / 'docs').mkdir()
         (self.site / 'docs' / 'sprint-plan.md').write_text('# Plan\n', encoding='utf-8')
         self.assertIsNone(self.write(rows))

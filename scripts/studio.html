@@ -3,6 +3,12 @@
 <!-- The photo studio: lights and renders the objects a project describes. Served by studio.mjs; see studio-objects.js for how to describe them. -->
 <style>body{margin:24px;font:14px system-ui;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}figure{margin:0}img{width:100%;border-radius:20px;background:#f1f1f3}#state{grid-column:1/-1}</style>
 <p id="state">Rendering</p>
+<script>
+// Anything that stops the studio is shown, so nobody waits for a "Done" that never comes.
+const stopped = (why) => { document.querySelector('#state').textContent = `Stopped: ${why}`; };
+addEventListener('error', (event) => stopped(event.message || `could not load ${event.target?.src || 'a part of the studio'}`), true);
+addEventListener('unhandledrejection', (event) => stopped(event.reason?.message ?? event.reason));
+</script>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -55,9 +61,11 @@ function shoot(object, { yaw = -.5, pitch = .34, fill = .84 } = {}) {
 const kit = { THREE, mat, plastic, metal, put, solid, group, turned, smooth, rod, ring, block, bent, cutout, printed, wood };
 const state = document.querySelector('#state'), only = new URLSearchParams(location.search).get('only')?.split(','); let saved = 0, things = {}; const failed = [];
 try { things = (await import('/objects.js')).default(kit); } catch (error) { failed.push(`the objects file: ${error.message}`); }
-for (const [name, [make, view]] of Object.entries(things)) {
+for (const [name, entry] of Object.entries(things)) {
   if (only && !only.includes(name)) continue;
   try {
+    if (!Array.isArray(entry) || typeof entry[0] !== 'function') throw new Error("write it as [() => the object, { yaw, pitch, fill }]");
+    const [make, view] = entry;
     const picture = await new Promise((done) => shoot(make(), view).toBlob(done, 'image/webp', .9)), figure = document.createElement('figure'), img = new Image(); img.src = URL.createObjectURL(picture); img.alt = name; figure.append(img, name); document.body.append(figure);
     const answer = await fetch('/save/' + name, { method: 'POST', body: picture, headers: { 'X-Studio': '1' } }); if (!answer.ok) throw new Error(await answer.text()); saved++;
   } catch (error) { failed.push(`${name}: ${error.message}`); }

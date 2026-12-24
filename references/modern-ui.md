@@ -4,7 +4,7 @@ Read this before choosing any colour, typeface or layout: before the 3 sketches,
 
 ## 1. Look at real ones first
 
-If you have a browser or web tool that may open outside sites, open 2 or 3 before sketching: the leaders for this kind of site from [popular sites by category](site-examples.md), and one from the list above that fits the job. Look at the screen, don't only read about it: how much of it is picture, how big the biggest words are, how many things are coloured, what happens when you tap an item. Write one line for each in DESIGN.md: what you take and what you leave. If you can't open them, use that category's row and the numbers below, and say they weren't opened this time.
+If you have a browser or web tool that may open outside sites, open 2 or 3 before sketching: the leaders for this kind of site from [popular sites by category](site-examples.md), and one from the list above that fits the job. Look at the screen, don't only read about it: how much of it is picture, how big the biggest words are, how many things are coloured, what happens when you tap an item. Write one line for each in your reply: what you take and what you leave. They go into DESIGN.md once a design is picked, not before: that file means a design was chosen. If you can't open them, use that category's row and the numbers below, and say they weren't opened this time.
 
 They come in two families. Choose one for each screen before sketching, and say which:
 
