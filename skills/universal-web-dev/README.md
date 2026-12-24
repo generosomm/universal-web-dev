@@ -53,23 +53,9 @@ This is one example, built with Claude Sonnet 5.5 on 22 December 2026 after eigh
 
 ## Install
 
-### Quick start in Claude Code
+### Paste one message
 
-1. In Claude Code, run these two commands:
-
-   ```text
-   /plugin marketplace add generosomm/universal-web-dev
-   /plugin install universal-web-dev@universal-web-dev
-   ```
-
-2. Run `/reload-plugins`, or restart Claude Code.
-3. Describe your website: `use universal-web-dev to plan a site for my bakery`.
-
-This installs the skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest) in one go. Each is pinned to a reviewed commit and installed as a skill folder, without the upstream projects' hooks or background servers ([details](INSTALL.md#two-routes-pick-one)). The plugin adds one small check of its own, which keeps the skill on after its first use and makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-automatic-check-plugin-route-only). The skill names and descriptions add about 2,600 tokens to each session; a skill's full instructions load only when a task needs it. Updates follow this repository: refresh from the Marketplaces tab of `/plugin`.
-
-### Full kit in one message
-
-For Codex and other assistants, or to install into a skills folder instead of as a plugin, paste this into any coding assistant that can run commands:
+Paste this into Claude Code, Codex, Gemini CLI, Cursor or any coding assistant that can run commands:
 
 ```text
 install or update universal-web-dev and all of its skills from:
@@ -77,11 +63,27 @@ https://github.com/generosomm/universal-web-dev
 follow INSTALL.md, preserve my customized skills, and report what changed.
 ```
 
-Your assistant downloads this skill and the 35 skills it uses, each from a reviewed, pinned commit. Then it runs a check and tells you what it installed. Restart or refresh your assistant afterwards so it picks up the new skills.
+Your assistant installs this skill and its 35 required companion skills (Impeccable, Superpowers, OWASP security, SEO and the rest), each from a reviewed, pinned commit, then tells you what it did. It can take a few minutes, and your assistant may ask you to allow the commands. Afterwards, restart it and describe your website: `use universal-web-dev to plan a site for my bakery`.
 
-- Updating later? Send the same message. Skills you edited or installed another way are kept and listed in the report, and never overwritten.
-- Want a smaller setup? Say "core skills" instead of "all of its skills".
-- Pick one route. If you already installed the plugin, remove it first (`/plugin uninstall universal-web-dev@universal-web-dev`), or your assistant will see the skill twice.
+- **Updating later?** Send the same message. Skills in your skills folder that you edited or installed another way are kept and listed in the report, never overwritten.
+- **Want a smaller setup?** Say "core skills" instead of "all of its skills".
+- **In Claude Code,** a first install uses the plugin. It adds one small check of its own, which keeps the skill on after its first use and makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-automatic-check-plugin-route-only).
+- **In other tools,** it copies the skills into that tool's skills folder. The published tests ran in Claude Code; the other tools aren't tested yet.
+- **What it costs:** the skill names and descriptions add about 2,600 tokens to each session; a skill's full instructions load only when a task needs it.
+
+<details>
+<summary><strong>Prefer to type the Claude Code commands?</strong></summary>
+
+<br>
+
+```text
+/plugin marketplace add generosomm/universal-web-dev
+/plugin install universal-web-dev@universal-web-dev
+```
+
+Then run `/reload-plugins`, or restart Claude Code. Update from the Marketplaces tab of `/plugin`. Pick one way: if the skill is already in your skills folder, installing the plugin too makes your assistant see every skill twice ([details](INSTALL.md#three-routes-pick-one)).
+
+</details>
 
 <details>
 <summary><strong>Install it yourself instead</strong></summary>
@@ -479,7 +481,7 @@ No. Once it's working on a project, it keeps using the workflow for that project
 
 <br>
 
-You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it with [two commands or one message](#install) and keep working the way you already do.
+You tell your AI "build me a website," and this makes it plan first, design something that doesn't look AI-made, and check contrast, phone layouts, links and leaked secrets before you launch. Install it by [pasting one message](#install) and keep working the way you already do.
 
 </details>
 
@@ -577,7 +579,7 @@ Run `/reload-plugins` (or restart Claude Code), then `/plugin` to see that `univ
 
 <br>
 
-Every Monday a GitHub workflow checks each pinned skill for upstream changes and opens an issue. Maintainers review the changes, move the pin and regenerate the plugin's dependency list. Plugin installs update from the Marketplaces tab of `/plugin`; installer installs update when you send the install message again. The [release checklist](docs/release-checklist.md) records what has been verified.
+Every Monday a GitHub workflow checks each pinned skill for upstream changes and opens an issue. Maintainers review the changes, move the pin and regenerate the plugin's dependency list. To update, send the install message again; plugin installs also update from the Marketplaces tab of `/plugin`. The [release checklist](docs/release-checklist.md) records what has been verified.
 
 </details>
 

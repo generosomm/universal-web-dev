@@ -37,7 +37,7 @@ Plugin commands, inside Claude Code:
 /plugin install universal-web-dev@universal-web-dev
 ```
 
-Use one route per host. With both, the host sees two copies of this skill. Before running the installer for a user who has the plugin, tell them and, with their approval, remove it first (`claude plugin uninstall universal-web-dev@universal-web-dev`). The rest of this guide is the installer route; `scripts/doctor.py` checks installer installs only and reports a plugin install as missing.
+Use one route per host. With both, the host sees two copies of this skill. Someone who has the plugin updates the plugin; run the installer for them only if they ask to switch, and remove the plugin first with their approval (`claude plugin uninstall universal-web-dev@universal-web-dev`). After the one-link request, the rest of this guide is the installer route; `scripts/doctor.py` checks installer installs only and reports a plugin install as missing.
 
 ## One-link request
 
@@ -51,12 +51,34 @@ follow INSTALL.md, preserve my customized skills, and report what changed.
 
 A bare URL is not guaranteed to trigger installation in every assistant. Do not claim universal AI-platform support.
 
+### Which route the message uses
+
+In Codex, Gemini CLI or Cursor, first check whether the [bundle](#bundle-route) is already installed as a plugin or extension: if it is, update that with the tool's own command instead of adding a second copy. Otherwise, in any tool other than Claude Code, use the [autonomous setup flow](#autonomous-setup-flow) below. In Claude Code, run `claude plugin list` and look in the skills folder, then take the first line that fits:
+
+1. **The plugin is installed** (`universal-web-dev@universal-web-dev` is listed): update it.
+
+   ```sh
+   claude plugin marketplace update universal-web-dev
+   claude plugin update universal-web-dev@universal-web-dev
+   ```
+
+2. **This skill or any of its companions is in the skills folder:** use the autonomous setup flow, so the person's own copies are kept and nothing shows up twice. In the report, say that this route has no [automatic check](#the-automatic-check-plugin-route-only).
+3. **They asked for "core skills":** use the autonomous setup flow with `--profile core`; the plugin always installs everything.
+4. **None of these:** install the plugin. The message is the request for it, so don't ask a second time.
+
+   ```sh
+   claude plugin marketplace add generosomm/universal-web-dev
+   claude plugin install universal-web-dev@universal-web-dev
+   ```
+
+The plugin install downloads 35 companions and can take several minutes: give the command at least 10 minutes or run it in the background, and don't start a second one while it runs. Then check with `claude plugin list` that this skill and every companion are listed without an error. If one is missing, run the install command it names. Report what was installed or updated, and ask the person to restart Claude Code or run `/reload-plugins`. If the `claude` command isn't available or the install fails, say so and offer the two `/plugin` commands above to type, or the installer route.
+
 `--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev` and `claude plugin uninstall writing-skills@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
 
 ## Autonomous setup flow
 
 1. Read README.md, this guide and dependencies.lock.json from a fresh checkout/download of the user-selected repository revision. Inspect the installer before running it. Use the current published revision unless the user pins a release. Preserve dirty/existing checkouts; use a separate temporary download rather than resetting someone's work.
-2. Identify the host and its documented skills directory, then pass its `--host` name from the table below; for another host verify its actual support and use --dest explicitly. If this skill is already in a skills folder (for example after `npx skills add`), install the companions into that same folder with `--dest`; run from there, the installer leaves its own folder alone. Do not write to an arbitrary guessed global config file. Check Python 3.10+; do not install Python, a plugin, a CLI binary or administrator tooling as an unrequested side effect.
+2. Identify the host and its documented skills directory, then pass its `--host` name from the table below; for another host verify its actual support and use --dest explicitly. If this skill is already in a skills folder (for example after `npx skills add`), install the companions into that same folder with `--dest`; run from there, the installer leaves its own folder alone. Do not write to an arbitrary guessed global config file. Check Python 3.10+; do not install Python, another plugin, a CLI binary or administrator tooling as an unrequested side effect.
 3. Plan and apply the selected installation with the commands below, replacing the target with the resolved directory. The user's install/update request authorizes ordinary selected skill installation subject to host permissions; do not add a second routine confirmation when authorization is already clear. Honor any explicit hold or review request. "All of its skills" (the README prompt) means `--profile all`; "core skills" means `--profile core`. If the host already provides a module through a plugin (for example Supabase's Postgres skill), install the remaining profiles by name instead of `all` and report the skip, so the catalog has no duplicate. The default is all profiles; explicit profiles are smaller installation filters. Installation does not mean loading every skill for every task.
 4. Run the dependency checker for the selected profiles. Report installed, updated, unchanged, preserved custom/unmanaged, missing and manual requirements honestly. If the host caches skills, explain its supported refresh/restart step. Do not run a newly installed skill or start a project just to demonstrate installation.
 
