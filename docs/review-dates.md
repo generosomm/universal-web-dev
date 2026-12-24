@@ -11,6 +11,7 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Web quality baseline and its sources | [web baseline](../references/web-baseline.md) | 2026-10-31 |
 | Laravel page (checked against the Laravel 13 docs) | [Laravel](../references/laravel.md) | 2026-12-22 |
 | Platform notes (AWS and Vercel's Hobby terms checked against official pages; the other rows are general) | [any stack](../references/any-stack.md#platform-notes) | 2026-12-22 |
+| Popular sites and what modern apps look like | [popular sites](../references/site-examples.md), [modern, not AI-made](../references/modern-ui.md) | 2026-12-23 |
 | Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
 | Named tools' skills folders (`--host`) | [installer](../scripts/install.py) | 2026-12-11 (OpenAI Codex skills docs, skills.sh docs/agents.md) |
 | Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#two-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |

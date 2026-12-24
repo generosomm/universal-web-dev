@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Photo studio</title>
+<!-- The photo studio: lights and renders the objects a project describes. Served by studio.mjs; see studio-objects.js for how to describe them. -->
+<style>body{margin:24px;font:14px system-ui;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}figure{margin:0}img{width:100%;border-radius:20px;background:#f1f1f3}#state{grid-column:1/-1}</style>
+<p id="state">Rendering</p>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+// ---- The studio: every picture has the same light ----
+const SIZE = 800, renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+if (!('outputColorSpace' in renderer)) { renderer.outputEncoding = 3001; THREE.ColorManagement.legacyMode = false; } // three before r152
+renderer.setSize(SIZE, SIZE, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+const room = new THREE.Scene(); room.background = new THREE.Color(0x6f7175);
+const softbox = (w, h, x, y, z, power) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.setScalar(power); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); };
+softbox(7, 5, -2, 7, 2, 7); softbox(2, 8, -7, 2, 2, 6); softbox(1.6, 7, 7, 2, 1, 4); softbox(9, 3, 0, -6, 0, .8); softbox(3, 3, 1, 1, 8, .4); softbox(1.2, 7, 4, 1, -7, .05);
+const light = new THREE.PMREMGenerator(renderer).fromScene(room, .015).texture;
+
+// ---- Parts to build objects from. Sizes are free: the camera fits itself to the object ----
+const mat = (color, more = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .42, ...more });
+const plastic = (color, more = {}) => mat(color, { roughness: .32, clearcoat: .5, clearcoatRoughness: .25, ...more });
+const metal = (color = 0xc9ccd1, roughness = .26) => mat(color, { metalness: 1, roughness });
+const put = (thing, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { thing.position.set(x, y, z); thing.rotation.set(rx, ry, rz); return thing; };
+const solid = (geometry, material) => { const m = new THREE.Mesh(geometry, material); m.castShadow = m.receiveShadow = true; return m; };
+const group = (...parts) => { const g = new THREE.Group(); g.add(...parts); return g; };
+const turned = (outline, material) => { const m = solid(new THREE.LatheGeometry(outline.map((p) => new THREE.Vector2(...p)), 128), material); m.material.side = THREE.DoubleSide; return m; }; // [radius, height] pairs spun around: cans, bottles, bulbs, cups, screws
+const smooth = (outline, n = 90) => new THREE.SplineCurve(outline.map((p) => new THREE.Vector2(...p))).getPoints(n).map((p) => [Math.max(0, p.x), p.y]);
+const rod = (r1, r2, length, material) => solid(new THREE.CylinderGeometry(r1, r2, length, 96), material);
+const ring = (radius, thickness, material, arc = Math.PI * 2) => solid(new THREE.TorusGeometry(radius, thickness, 40, 160, arc), material);
+const block = (w, h, d, corner, material) => solid(new RoundedBoxGeometry(w, h, d, 6, corner), material);
+const bent = (points, radius, material) => solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), 200, radius, 24), material); // cords, hoses, handles, wires
+const cutout = (draw, depth, material) => { const s = new THREE.Shape(); draw(s); return solid(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: .025, bevelThickness: .025, curveSegments: 48, bevelSegments: 4 }), material); }; // flat shapes with thickness
+const printed = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if ('colorSpace' in t) t.colorSpace = 'srgb'; else t.encoding = 3001; t.anisotropy = 8; return t; }; // labels, wood grain: use as { map: printed(...) }
+const wood = (base = '#c68f55') => printed(256, 1024, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < 150; i++) { c.strokeStyle = `rgba(80,45,15,${Math.random() * .2})`; c.lineWidth = 1 + Math.random() * 3; const x = Math.random() * w; c.beginPath(); c.moveTo(x, 0); c.bezierCurveTo(x + 12, h * .3, x - 12, h * .6, x + 6, h); c.stroke(); } });
+
+function shoot(object, { yaw = -.5, pitch = .34, fill = .84 } = {}) {
+  const scene = new THREE.Scene(), all = group(object); scene.environment = light; scene.add(all); all.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(all, true), mid = box.getCenter(new THREE.Vector3()), reach = box.getSize(new THREE.Vector3()).length() / 2, tall = box.max.y - box.min.y;
+  all.position.set(-mid.x, -box.min.y, -mid.z); all.updateMatrixWorld(true);
+  const floor = solid(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: .26 })); floor.rotation.x = -Math.PI / 2; floor.castShadow = false; scene.add(floor);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-reach * .9, reach * 3.6, reach * .9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -2.4 * reach, right: 2.4 * reach, top: 2.4 * reach, bottom: -2.4 * reach, near: .01, far: 12 * reach }); sun.shadow.radius = 16; sun.shadow.blurSamples = 25; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02 * reach; scene.add(sun);
+  const half = THREE.MathUtils.degToRad(11), camera = new THREE.PerspectiveCamera(22, 1, .01, 500), aim = new THREE.Vector3(0, tall / 2, 0), from = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  let far = reach / Math.sin(half); const place = () => { camera.position.copy(aim).addScaledVector(from, far); camera.lookAt(aim); camera.updateMatrixWorld(); };
+  for (let i = 0; i < 5; i++) { // fit the object to the frame
+    place(); const v = new THREE.Vector3(); let [x0, x1, y0, y1] = [9, -9, 9, -9];
+    all.traverse((part) => { const p = part.geometry?.attributes.position; if (p) for (let k = 0; k < p.count; k += Math.ceil(p.count / 900)) { v.fromBufferAttribute(p, k).applyMatrix4(part.matrixWorld).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } });
+    const span = Math.tan(half) * far; aim.addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), (x0 + x1) / 2 * span).addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), (y0 + y1) / 2 * span); far *= Math.max(x1 - x0, y1 - y0) / 2 / fill;
+  }
+  place(); renderer.render(scene, camera); return renderer.domElement;
+}
+
+const kit = { THREE, mat, plastic, metal, put, solid, group, turned, smooth, rod, ring, block, bent, cutout, printed, wood };
+const state = document.querySelector('#state'), only = new URLSearchParams(location.search).get('only')?.split(','); let saved = 0, things = {}; const failed = [];
+try { things = (await import('/objects.js')).default(kit); } catch (error) { failed.push(`the objects file: ${error.message}`); }
+for (const [name, [make, view]] of Object.entries(things)) {
+  if (only && !only.includes(name)) continue;
+  try {
+    const picture = await new Promise((done) => shoot(make(), view).toBlob(done, 'image/webp', .9)), figure = document.createElement('figure'), img = new Image(); img.src = URL.createObjectURL(picture); img.alt = name; figure.append(img, name); document.body.append(figure);
+    const answer = await fetch('/save/' + name, { method: 'POST', body: picture, headers: { 'X-Studio': '1' } }); if (!answer.ok) throw new Error(await answer.text()); saved++;
+  } catch (error) { failed.push(`${name}: ${error.message}`); }
+}
+state.textContent = `Done: ${saved} saved${failed.length ? '. Failed: ' + failed.join('; ') : ''}`;
+</script>
+</html>

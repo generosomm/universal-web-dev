@@ -229,3 +229,16 @@ Claude Sonnet 5.5 at medium effort, one run each.
 - Design tests after the sketch change, Haiku with the Sonnet judge, 2 tries: `approved-plan-still-gets-designs` 2 of 2 against 0 of 2; `design-three-options` and `design-creative-compact` 0 of 2 both ways, as before.
 - The clinic planned as sprints was also built from its own planning files, five sprints in four prompts: 10 of 10 on the clinic checks, about $5.51 with planning.
 - The five example projects were built before the sketch step, so they showed finished previews.
+
+### Modern look, popular sites and a full system, 24 December 2026
+
+One made-up hardware store's stock system with sign-in and a database, built once with the skill and once without from the same 890-word brief by Claude Sonnet 5.5 at medium effort. The with side's brief had one extra line, "Use universal-web-dev for this.", and each had its own test address.
+
+- Twenty tests that try to break it (no sign-in, staff doing a manager's job, twenty sales at once, password guessing and more), written before either system was opened: 20 of 20 on both sides. Two needed a fix on the test side first: the version without the skill only starts in online mode with HTTPS, and one request had been sent to the with version in the wrong format. On these tests the skill didn't make the system safer.
+- With the skill: 7 prompts, 28 minutes, about $8.63 of usage. Without: 1 prompt, 9 minutes, about $1.52. The with side got three rounds of requested changes, the other none.
+- Speed 100 on both, on our own computer. Accessibility of the item list 100 on both; of the sign-in page 96 with and 98 without.
+- An earlier version with the skill passed the same 20 tests but looked like any admin template. That led to `modern-ui.md`, `site-examples.md`, the photo studio and `look-check.js`, and to a new build. The final build ran on this version of the skill and its automatic check, except for the between-sizes rule (added before its 7th prompt), the two fixes below and the documentation.
+- Found in that build: the manager's item list slid sideways between 900 and 1100 pixels wide, because the skill only asked for a check at 1280 and 390. The new rule names the widths in between, and the 7th prompt fixed it: no sideways scroll at 20 widths, as manager and as staff.
+- Fixed in the last review, after the build: `look-check.js` misread the page width in browsers that show a scrollbar, and the photo studio now stops other websites from loading its files.
+- The guides come from looking at about 60 popular sites on phone and computer widths on 23 December 2026. Sites that turned automated visits away weren't opened and are in brackets. No picture, logo or wording from them is in this repository.
+- Not done: the behaviour tests in `evals/` were not rerun on this version. Not tested: a real phone, a hosted database, browsers other than Chrome, or these rules on Codex or another host.

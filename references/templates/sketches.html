@@ -11,7 +11,7 @@ h1{font-size:24px;margin:0}h2{font-size:20px;margin:0}p{margin:4px 0 0}section{b
 .flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:16px 0}.to{font-size:24px;line-height:1;align-self:center}
 figure{margin:0}figcaption{font-size:14px;color:#55555c;margin-bottom:4px}
 .w{border:2px solid #33333a;border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;font-size:14px;line-height:1.3;min-height:300px;overflow:hidden}
-.phone{width:176px}.desk{width:460px;max-width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.st{display:grid;gap:8px;align-content:start}
+.phone{width:176px}.desk{width:460px;max-width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st{display:grid;gap:8px;align-content:start}
 .bar{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #77777f;padding-bottom:6px}.glass{border:2px dashed #55555c;border-radius:999px;padding:4px 10px}
 .h{font-size:18px;font-weight:700;line-height:1.15}.l{height:8px;border-radius:4px;background:#d5d5da}.l.s{width:60%}
 .x{min-height:84px;border:1px solid #77777f;display:grid;place-items:center;background:linear-gradient(to top right,#0000 49.5%,#99999f 49.5% 50.5%,#0000 50.5%),linear-gradient(to bottom right,#0000 49.5%,#99999f 49.5% 50.5%,#0000 50.5%)}
@@ -26,7 +26,7 @@ figure{margin:0}figcaption{font-size:14px;color:#55555c;margin-bottom:4px}
 
 <section>
   <h2>A. Option name (calm)</h2>
-  <p>Its idea in one sentence.</p>
+  <p>Its idea in one sentence. Pattern: its app pattern.</p>
   <div class="flow">
     <figure><figcaption>Home, phone</figcaption><div class="w phone">
       <div class="bar glass"><b>Name</b><span>Menu</span></div>
@@ -37,7 +37,7 @@ figure{margin:0}figcaption{font-size:14px;color:#55555c;margin-bottom:4px}
     <figure><figcaption>Home, desktop</figcaption><div class="w desk">
       <div class="bar glass"><b>Name</b><span>Page · Page · Page</span></div>
       <div class="two"><div class="st"><div class="h">The real headline</div><div class="l"></div><div class="l s"></div><div class="b">Main button</div></div><div class="x"><b>photo or drawing</b></div></div>
-      <div class="r"><span>First real item +</span><span>price</span></div><div class="r"><span>Second real item +</span><span>price</span></div>
+      <div class="three"><div><div class="x"><b>picture</b></div><b>price</b> First real item</div><div><div class="x"><b>picture</b></div><b>price</b> Second real item</div><div><div class="x"><b>picture</b></div><b>price</b> Third real item</div></div>
     </div></figure>
     <span class="to" aria-hidden="true">→</span>
     <figure><figcaption>Next step</figcaption><div class="w phone">
@@ -46,7 +46,8 @@ figure{margin:0}figcaption{font-size:14px;color:#55555c;margin-bottom:4px}
     <span class="to" aria-hidden="true">→</span>
     <figure><figcaption>Done</figcaption><div class="w phone"><div class="h">What they see after</div><div class="l"></div><div class="l s"></div></div></figure>
   </div>
-  <div class="mood"><span class="sw"><i style="background:#f6f0e0"></i><i style="background:#cfe0c3"></i><i style="background:#2f5d3a"></i><i style="background:#e0a93b"></i></span><span style="font-family:Georgia,serif;font-size:20px">Headline typeface</span><span>Very round corners</span><span>Dashed bar = soft glass</span><span>3D: none</span></div>
+  <div class="mood"><span class="sw"><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#777"></i><i style="background:#ccc"></i></span><span style="font:700 20px system-ui,sans-serif">Headline typeface</span><span>Corner style</span><span>Dashed bar = soft glass</span><span>3D: none</span></div>
 </section>
+<!-- The greys and system font in the strip above are placeholders. Choose each option's own after reading modern-ui.md; white, black and one blue is a default, not a choice. Every item shows a picture box. -->
 <!-- Section B (bold) and section C (unexpected) follow, each drawn with its own layout, never A with other words. -->
 </html>
