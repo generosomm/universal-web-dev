@@ -73,7 +73,7 @@ Plan every site as one that real visitors will use and that can go live safely, 
 | Who updates the site, and how often | An editor, or files changed by hand |
 | Money per month, and the deadline | Rules services in or out |
 | Web address, business email, hosting and accounts they already have, and in whose name | Launch stops without them |
-| Logo, colours, photos, and sites they like or dislike | The 3 sketches |
+| Logo, colours, photos, sites they like or dislike, and which app should it feel most like to use (offer 3 or more from [app patterns](modern-ui.md#4-start-from-a-pattern-people-know), picture-led and quiet ones, and the leaders for this kind of site from [popular sites](site-examples.md)) | The 3 sketches |
 
 **Don't show the blueprint while one of these is still unasked**, however clear the site already seems, unless they said "choose for me". Then your recommendations fill the rest, and each one is marked as yours.
 
