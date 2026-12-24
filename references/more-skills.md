@@ -11,6 +11,7 @@ Former companions, no longer installed by Universal Web Dev and not pinned. Inst
 | Very short replies, when asked | [caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0, with retained MIT notices | From `JuliusBrussee/caveman`, skill `caveman`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 | A language-specific security review in Python, JavaScript, TypeScript or Go, when explicitly asked | [security-best-practices](https://github.com/openai/skills) | Apache-2.0 for its folder | From `openai/skills`, skill `security-best-practices`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 | A project skill for one site, such as how a client updates the menu | [writing-skills](https://github.com/obra/superpowers) | MIT | From `obra/superpowers`, skill `writing-skills`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
+| A GraphQL schema designed in depth | [api-design-principles](https://github.com/wshobson/agents) | MIT | From `wshobson/agents`, skill `api-design-principles`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 
 Other vetted skills:
 

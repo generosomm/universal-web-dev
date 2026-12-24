@@ -4,7 +4,7 @@ Core skills cover workflow/design; these domain modules are conditional, not ext
 
 | Task | Module and boundary |
 | --- | --- |
-| REST/GraphQL endpoint design or API contract review | `api-design-principles`, installed from wshobson/agents. Read its details only when the short entrypoint is insufficient. Provider-specific integration mechanics still require official provider docs and the full-stack integration contract. |
+| REST/GraphQL endpoint design or API contract review | `api-and-interface-design`, installed from addyosmani/agent-skills: one error format, paging, safe repeats and changes that don't break callers. Its GraphQL advice is short; for a GraphQL schema also read the server library's official docs. Provider-specific integration mechanics still require official provider docs and the full-stack integration contract. |
 | Security review, secure-by-default coding help | `owasp-security` with the [security](security.md) defaults for the site's risk level. A language-specific review from `security-best-practices` is an optional extra ([more skills](more-skills.md#vetted-not-installed)), installed only with approval. |
 | Supabase database, Auth, Storage, functions or integrations | Existing catalog skill supabase:supabase; follow its provider workflow. No duplicate installation. |
 | Postgres schemas, SQL, migrations, RLS, indexes or query performance | Catalog skill supabase:supabase-postgres-best-practices or standalone supabase-postgres-best-practices (a required companion), maintained by Supabase. Postgres-specific; verify installed reference scope and load applicable sections. No duplicate installation. |

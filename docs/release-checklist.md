@@ -256,3 +256,18 @@ All 35 companions, from 16 repositories, were compared with their newest upstrea
 - Checked: unit tests, consistency, package check, a fresh install of all profiles, a repeat sync with nothing to change, and an upgrade from the previous lock.
 - The all-in-one bundle builds with all 36 skill folders, but was not tried in Codex, Cursor or Gemini CLI.
 - Not checked: Impeccable's new engine, the behaviour tests in `evals/`, or a website built with the updated companions.
+
+### Four companions added, one replaced, 25 December 2026
+
+Now 39 companions from 17 repositories.
+
+- Added from Addy Osmani's agent-skills: `documentation-and-adrs`, `observability-and-instrumentation` and `ci-cd-and-automation`. Added from Currents: `playwright-best-practices`.
+- `api-and-interface-design` (agent-skills) replaces `api-design-principles`. It adds safe repeats, unknown timeouts and changes that don't break callers, and moves API design from the `backend` profile to `core`. It says little about GraphQL, so `api-design-principles` stays listed as an optional skill for GraphQL schemas. An update leaves an installed copy in place and reports it as no longer required.
+- A model and effort guide replaces the effort table (`references/guardrails.md`): which model and effort suit which work, asked once per project, with Fable and anything above high effort asked each time. The three plugin helpers now set their own effort. The skill can't switch the main model in a tool that gives it no way to; it says when a switch is worth it.
+- Measured on a full install, at four characters per token: 40 names and descriptions about 3,500 tokens per conversation (about 3,000 with 35 companions), this skill's SKILL.md about 6,500, all companion SKILL.md files together about 121,000.
+- Logs are now written with each feature, and each feature with server code is made to fail once on purpose to prove its logs show the cause (`references/logging.md`, "While you build").
+- Every site now gets a folder map that follows its framework, one place for decisions, and a check before handover that the documents still match the code (`references/project-bootstrap.md`).
+- The agent-skills files name five sibling skills that aren't in the kit. `references/guardrails.md` says what to use instead.
+- The Claude directory copy can't be built at its 220 KiB limit. It was already over it before this change: about 216 KiB of the skill's own text plus about 82 KiB of companions. That route is stopped, so the limit was left alone. Its unit tests use empty stand-ins for the companions and now check only how the copy is made, not its size.
+- Checked on Windows: unit tests, consistency, package check, plugin validation (passes with warnings), and installs from nothing by plugin and by installer (39 of 39 each). Updates from the 35-companion version: the installer added five and changed nothing else but this skill, a second run found nothing to change, and the plugin added five and switched `api-design-principles` off. The all-in-one bundle builds with 40 skill folders.
+- Not checked: the usage question and the model and effort guide in a real conversation, a plugin install after the helpers got their effort settings (validation passes), a website built with the new rules, the behaviour tests in `evals/`, or the bundle in Codex, Cursor or Gemini CLI.

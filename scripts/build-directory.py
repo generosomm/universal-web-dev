@@ -78,7 +78,7 @@ PATCHES = {
          " Don't raise missing companions again for each task."),
     ],
     ('universal-web-dev', 'references/backend-skills.md'): [
-        ("`api-design-principles`, installed from wshobson/agents.", "`api-design-principles` (from wshobson/agents), when available."),
+        ("`api-and-interface-design`, installed from addyosmani/agent-skills:", "`api-and-interface-design` (from addyosmani/agent-skills), when available:"),
         (", installed only with approval. |", "; adding it is the developer's own step. |"),
         (" (a required companion)", " (in the full version)"),
         ("## Sources and installation provenance", "## Sources"),
@@ -157,6 +157,7 @@ PATCHES = {
         ("From `JuliusBrussee/caveman`, skill `caveman`" + SKILLS_CLI, "`caveman`"),
         ("From `openai/skills`, skill `security-best-practices`" + SKILLS_CLI, "`security-best-practices`"),
         ("From `obra/superpowers`, skill `writing-skills`" + SKILLS_CLI, "`writing-skills`"),
+        ("From `wshobson/agents`, skill `api-design-principles`" + SKILLS_CLI, "`api-design-principles`"),
         ("| Need | Skill | License | Before installing |", "| Need | Skill | License | Good to know |"),
         ("| Finding another skill | [find-skills](https://github.com/vercel-labs/skills) | MIT | Its commands install "
          "globally with `-y` (no confirmation): show the command and get approval first |\n", ""),

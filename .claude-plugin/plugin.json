@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "universal-web-dev",
   "displayName": "Universal Web Dev",
-  "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Plans with you first, then builds. Installs its 35 pinned companion skills (Impeccable, Superpowers, OWASP security, accessibility, SEO and more) as dependencies.",
+  "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Plans with you first, then builds. Installs its 39 pinned companion skills (Impeccable, Superpowers, OWASP security, accessibility, SEO and more) as dependencies.",
   "author": {
     "name": "generosomm",
     "url": "https://github.com/generosomm"
@@ -43,13 +43,17 @@
     "pick-ui-library",
     "impeccable",
     "webapp-testing",
+    "playwright-best-practices",
     "performance",
     "core-web-vitals",
     "accessibility",
     "seo-aeo-best-practices",
     "copywriting",
     "information-architecture",
-    "api-design-principles",
+    "documentation-and-adrs",
+    "observability-and-instrumentation",
+    "ci-cd-and-automation",
+    "api-and-interface-design",
     "database-schema-designer",
     "supabase-postgres-best-practices",
     "owasp-security"

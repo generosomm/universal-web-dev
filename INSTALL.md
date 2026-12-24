@@ -6,9 +6,9 @@ Read this when the user asks to install or update Universal Web Dev from its rep
 
 | Route | Gets | Hosts |
 | --- | --- | --- |
-| Plugin | This skill plus all 35 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
+| Plugin | This skill plus all 39 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
 | Installer | The same skills copied into a skills folder, with receipts, backups and a dependency check | Any host with a skills folder: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and others |
-| Bundle | This skill and copies of all 35 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
+| Bundle | This skill and copies of all 39 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
 
 Every route installs every companion: they are required. The [bundle route](#bundle-route) is for hosts whose plugins can't install skills from other repositories. How the plugin route differs from the installer:
 
@@ -71,9 +71,9 @@ In Codex, Gemini CLI or Cursor, first check whether the [bundle](#bundle-route) 
    claude plugin install universal-web-dev@universal-web-dev
    ```
 
-The plugin install downloads 35 companions and can take several minutes: give the command at least 10 minutes or run it in the background, and don't start a second one while it runs. Then check with `claude plugin list` that this skill and every companion are listed without an error. If one is missing, run the install command it names. Report what was installed or updated, and ask the person to restart Claude Code or run `/reload-plugins`. If the `claude` command isn't available or the install fails, say so and offer the two `/plugin` commands above to type, or the installer route.
+The plugin install downloads 39 companions and can take several minutes: give the command at least 10 minutes or run it in the background, and don't start a second one while it runs. Then check with `claude plugin list` that this skill and every companion are listed without an error. If one is missing, run the install command it names. Report what was installed or updated, and ask the person to restart Claude Code or run `/reload-plugins`. If the `claude` command isn't available or the install fails, say so and offer the two `/plugin` commands above to type, or the installer route.
 
-`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev` and `claude plugin uninstall writing-skills@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
+`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, former companions (`caveman`, `security-best-practices` and `writing-skills`, removed in 1.1.0, and `api-design-principles`, replaced later by `api-and-interface-design`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev`, `claude plugin uninstall writing-skills@universal-web-dev` and `claude plugin uninstall api-design-principles@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
 
 ## Autonomous setup flow
 

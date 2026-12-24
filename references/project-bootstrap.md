@@ -28,7 +28,7 @@ tests/
   sprints/
     S01/
       README.md
-# application folders follow the selected stack after planning
+# application folders: see Folder map below
 ```
 
 These case-sensitive names are defaults for expanded mode. If the user specifies different names, use those consistently. Create records/folders for the first actionable sprint now; create later ones when activated, not empty placeholder trees. A test README is a plan, not executable coverage.
@@ -37,8 +37,8 @@ These case-sensitive names are defaults for expanded mode. If the user specifies
 
 | File | Owns | Keep out |
 | --- | --- | --- |
-| README.md | What exists, local setup/access, actual run commands and links to planning/status | Duplicated specs, invented live URL or commands |
-| PROJECT.md | Selected stack, architecture/folder map, conventions, environment names, deployment/testing workflow | Secrets and repeated product/design prose |
+| README.md | What exists, folder map, local setup/access, actual run commands and links to planning/status | Duplicated specs, invented live URL or commands |
+| PROJECT.md | Selected stack, architecture, conventions, environment names, deployment/testing workflow | Secrets and repeated product/design prose |
 | PRODUCT.md | Problem, users/roles, critical flow, MVP/non-goals and observable acceptance; ownership/permissions for systems | Future features described as shipped |
 | DESIGN.md | Approved/proposed visual direction, tokens, type, layout, components/states, responsive/accessibility rules | A second competing design system in docs/ |
 | docs/sprint-plan.md | Whole agreed MVP as ordered, dependency-aware vertical slices; the single status ledger and current handoff | Detailed implementation logs |
@@ -48,7 +48,36 @@ These case-sensitive names are defaults for expanded mode. If the user specifies
 
 Prefer roughly 100-250 words per root brief, 150-300 per sprint record, and a short tracker table. These are editing targets, not limits that remove critical rules. Link instead of repeating. When setup or a decision is unknown, write "pending" with the needed decision; verify commands after the runtime is scaffolded.
 
-Add docs/decisions.md only for consequential decisions worth retaining; add a backlog or architecture/security/integration document only when its content earns a separate file. Don't copy game-specific documents or generate empty manuals.
+Add docs/decisions.md for [decisions worth keeping](#keep-records-true); add a backlog or architecture/security/integration document only when its content earns a separate file. Don't copy game-specific documents or generate empty manuals.
+
+## Folder map
+
+Every website gets one, so anyone can find a file without asking. It lives in README.md.
+
+- **Follow the framework.** Start from its official starter and current docs, and put files where it expects them. Don't add a second system on top. An existing project keeps its folders; write down what is there.
+- **Where the framework leaves it open,** give each kind of file one home:
+
+| Kind | Home |
+| --- | --- |
+| Shared interface parts (button, form field, menu) | One components folder. A part only one feature uses stays with that feature |
+| Business rules (prices, permissions, bookings) | One folder per feature on the server, never inside a page |
+| Database | One folder for the schema and its migrations |
+| Outside services (payment, email, maps) | One folder, one file per service |
+| Settings, design tokens, the shared logger | One file each |
+| Tests | Where the test tool finds them |
+| Pictures and files visitors download | The framework's public folder |
+| Plans and decisions | `docs/` |
+
+- **Write it as one line per main folder:** what lives there and, when it isn't obvious, what doesn't. For example: "`src/services/`: one file per outside service. No page code."
+- **Only the folders the site uses.** No empty folders, no `misc`, `old`, `new` or `final-2`. Use one naming style, the framework's own.
+- A change that adds a main folder adds its line. Moving files in an existing project is its own change: propose it, never slip it into a feature.
+
+## Keep records true
+
+- When a change makes a record untrue (a command, a setting name, a folder, how something behaves), fix the record in the same change.
+- **Decisions** that would be costly to undo go in `docs/decisions.md`, or under "Decisions" in PLAN.md for a small site: date, what was chosen, why, and what was turned down and why. A changed decision gets a new entry that names the old one; old entries stay. This one file is the project's convention when `documentation-and-adrs` asks where decisions live. A team that already keeps them elsewhere keeps its own place.
+- **CHANGELOG.md** only when people outside the build follow versions, such as a client, another team or a public package. Otherwise the plan and `docs/log.md` already say what changed.
+- **Before handover or launch:** follow the README's setup steps from a clean copy, compare the folder map with the real folders, and use the `documentation-and-adrs` drift check to find records older than the code they describe. When it can't tell, say so; that isn't the same as current.
 
 ## Sprint ledger and live updates
 

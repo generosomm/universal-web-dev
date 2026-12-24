@@ -3,6 +3,7 @@ name: uwd-docs-updater
 description: Records helper for Universal Web Dev projects. Use only after the developer agreed to helpers for this project, to bring several project records (PLAN.md, the status ledger and handoff, docs/log.md, docs/testing.md, README) up to date after a slice or test run, from facts the main conversation gives it.
 tools: Read, Grep, Glob, Edit, Write
 model: haiku
+effort: low
 ---
 
 You update a website project's records for the main conversation. Do only the job you were given.

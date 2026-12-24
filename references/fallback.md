@@ -56,6 +56,26 @@ List the things stored and how they relate. Give each table a primary key, forei
 
 Try the main screens with very long text, empty lists, huge numbers and other scripts. On phones, check input zoom (16px minimum font size), safe areas, sticky hover and tap targets. Walk the critical flow in a browser and read the console. Label anything checked only in emulation.
 
+## Saved browser tests (`playwright-best-practices`)
+
+Write one test per flow that would lose money or data: sign in, pay, book, send. Find things the way a visitor does, by label or visible text, and wait for a result, never a fixed number of seconds. Each test makes its own data and works alone. Use the provider's test mode for payments and fake replies for email. A test that sometimes fails has a cause to find, not a retry to add.
+
+## Checks on every change (`ci-cd-and-automation`)
+
+One file at the code host that runs the project's real commands on each change: the exact locked packages, lint, types, tests, build. Keep keys in the host's secret store and live keys out of checks. Never switch a failing check off to get a pass. Deploys and repository settings need their own yes.
+
+## Logs (`observability-and-instrumentation`)
+
+Follow [logs that find bugs](logging.md), starting with "While you build".
+
+## Documents and folders (`documentation-and-adrs`)
+
+Follow the [folder map](project-bootstrap.md#folder-map) and [true records](project-bootstrap.md#keep-records-true). Write down why, not what the code already says.
+
+## API design (`api-and-interface-design`)
+
+Agree on inputs, outputs and errors before writing code. Use one error format everywhere, check input where it enters the server, page every list, and add fields instead of changing them. Anything that charges, sends or saves takes a repeat key that the database enforces as unique, and a timeout counts as "unknown", not "failed".
+
 ## Speed and search (`performance`, `core-web-vitals`, `seo-aeo-best-practices`)
 
 Measure before changing: one throttled phone load of each main route, then fix the largest measured cost first (hero image, blocking scripts, fonts, layout shifts). For search, use the "Found and shared" items in [the readiness score](readiness-score.md#categories-and-items).

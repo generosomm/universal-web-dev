@@ -1,8 +1,19 @@
 # Logs that find bugs
 
-Use when planning or building a system that stores data, when adding logs to an existing one, and when hunting a bug that already happened. The test of good logs: someone who didn't write the code can go from "it failed for Ana at 3 pm" to the cause without guessing.
+Use when planning or building anything with server code, when adding logs to an existing system, and when hunting a bug that already happened. The test of good logs: someone who didn't write the code can go from "it failed for Ana at 3 pm" to the cause without guessing.
 
-Contents: [Two kinds of record](#two-kinds-of-record) · [What each log line holds](#what-each-log-line-holds) · [What to log](#what-to-log) · [Never log](#never-log) · [Alerts](#alerts) · [Find a bug from the logs](#find-a-bug-from-the-logs)
+Contents: [While you build](#while-you-build) · [Two kinds of record](#two-kinds-of-record) · [What each log line holds](#what-each-log-line-holds) · [What to log](#what-to-log) · [Never log](#never-log) · [Alerts](#alerts) · [Find a bug from the logs](#find-a-bug-from-the-logs)
+
+## While you build
+
+Logs are part of each feature, not something added after the first failure.
+
+1. **With the first feature:** set up one shared logger that adds the request ID and removes sensitive fields, and an error page that shows the reference. A site with no server code needs only its browser errors noticed: read the console on every page you check. Reporting live browser errors to a service needs approval and a line in the privacy notice.
+2. **Before coding a feature:** write down the two or three questions someone will ask when it fails ("was the booking saved?", "did the email leave?"), and log what answers them.
+3. **Before calling it done:** make it fail once on purpose, on a local or test copy (a refused test payment, a wrong reply from a service). The visitor sees a clear message, and its reference leads to the cause in the logs. Read a few real lines: no secrets, no `[object Object]`.
+4. **Temporary debug lines** are fine while hunting a bug. Mark every one with the same word, such as `DEBUG-TEMP`, and send them only to the console or a git-ignored file. Search for that word and remove them all when the fix is proven, and again before launch.
+
+`observability-and-instrumentation` has the code patterns. Its metrics, tracing and paging parts are for several services or heavy traffic; leave them out elsewhere. Where its example reuses the request ID a visitor sends, accept only a short one made of letters, numbers and dashes, and otherwise create a new one. Saved browser tests can fail on an unexpected console error (`playwright-best-practices`).
 
 ## Two kinds of record
 

@@ -9,7 +9,7 @@
     {
       "name": "universal-web-dev",
       "source": "./",
-      "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Plans with you first, then builds. Installs its 35 pinned companion skills (Impeccable, Superpowers, OWASP security, accessibility, SEO and more) as dependencies.",
+      "description": "Plans, builds, reviews and launches websites and web apps, including client projects from brief to handover. Plans with you first, then builds. Installs its 39 pinned companion skills (Impeccable, Superpowers, OWASP security, accessibility, SEO and more) as dependencies.",
       "category": "development",
       "dependencies": [
         "brainstorming",
@@ -37,13 +37,17 @@
         "pick-ui-library",
         "impeccable",
         "webapp-testing",
+        "playwright-best-practices",
         "performance",
         "core-web-vitals",
         "accessibility",
         "seo-aeo-best-practices",
         "copywriting",
         "information-architecture",
-        "api-design-principles",
+        "documentation-and-adrs",
+        "observability-and-instrumentation",
+        "ci-cd-and-automation",
+        "api-and-interface-design",
         "database-schema-designer",
         "supabase-postgres-best-practices",
         "owasp-security"
@@ -375,6 +379,19 @@
       "category": "development"
     },
     {
+      "name": "playwright-best-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/currents-dev/playwright-best-practices-skill.git",
+        "path": "playwright-best-practices",
+        "sha": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from currents-dev/playwright-best-practices-skill.",
+      "homepage": "https://github.com/currents-dev/playwright-best-practices-skill",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
       "name": "performance",
       "source": {
         "source": "git-subdir",
@@ -453,15 +470,54 @@
       "category": "development"
     },
     {
-      "name": "api-design-principles",
+      "name": "documentation-and-adrs",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/wshobson/agents.git",
-        "path": "plugins/backend-development/skills/api-design-principles",
-        "sha": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5"
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/documentation-and-adrs",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
       },
-      "description": "Companion skill for universal-web-dev, pinned from wshobson/agents.",
-      "homepage": "https://github.com/wshobson/agents",
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "observability-and-instrumentation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/observability-and-instrumentation",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "ci-cd-and-automation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/ci-cd-and-automation",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "api-and-interface-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/api-and-interface-design",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
       "license": "MIT",
       "category": "development"
     },
@@ -508,6 +564,7 @@
   "renames": {
     "caveman": null,
     "security-best-practices": null,
-    "writing-skills": null
+    "writing-skills": null,
+    "api-design-principles": null
   }
 }

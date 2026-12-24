@@ -79,6 +79,10 @@ Use the installed skills instead of improvising, each once at release and only w
 | Load speed and Core Web Vitals | `performance`, and `core-web-vitals` for LCP, INP or CLS; measure first |
 | Titles, structured data, sitemaps, AI-answer visibility | `seo-aeo-best-practices` |
 | Critical flow, console errors, screenshots in a real browser | `webapp-testing`, or the host's own browser tool |
+| Saved tests for the flows that lose money or data (login, payment, booking) | `playwright-best-practices` |
+| Checks that run on every change | `ci-cd-and-automation`, only when the project has a code host |
+| Logs that lead to the cause, alerts that arrive | `observability-and-instrumentation`, sized by [logs](logging.md) |
+| README, folder map and decisions match the code | `documentation-and-adrs`, with [true records](project-bootstrap.md#keep-records-true) |
 | Worst-case content: long names, empty lists, huge numbers, other scripts | `break-ui` |
 | Real-phone feel: viewport height, input zoom, notch, tap states | `mobile-native` |
 | Security of code that handles login, data, uploads, payments or AI | `owasp-security`, using the [security](security.md) release gate |

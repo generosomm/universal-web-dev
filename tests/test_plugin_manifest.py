@@ -75,7 +75,7 @@ class PluginManifestTests(unittest.TestCase):
     def test_removed_companions_are_retired_in_the_marketplace(self):
         # Without this, people who had them see "not found in marketplace" after updating.
         listed = {p['name'] for p in self.market['plugins']}
-        for name in ('caveman', 'security-best-practices', 'writing-skills'):
+        for name in ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles'):
             self.assertIn(name, self.market['renames'])
             self.assertIsNone(self.market['renames'][name])
             self.assertNotIn(name, listed)
