@@ -14,7 +14,7 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Popular sites and what modern apps look like | [popular sites](../references/site-examples.md), [modern, not AI-made](../references/modern-ui.md) | 2026-12-23 |
 | Plugin and eval docs used for packaging | [release checklist](release-checklist.md) | 2026-12-10 |
 | Named tools' skills folders (`--host`) | [installer](../scripts/install.py) | 2026-12-11 (OpenAI Codex skills docs, skills.sh docs/agents.md) |
-| Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#two-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
+| Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#three-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
 | `owasp-security` vetting: MIT, markdown only, no hooks or scripts in the skill folder, 507 stars, pinned `1ae29cb` | [CREDITS](../CREDITS.md) | 2026-12-10 |
 | New companions (accessibility, copywriting, information-architecture, database-schema-designer) | design/companion-review.md in the repository (not installed) | 2026-12-18 |
 | Former companions, now optional | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-12-18 |
