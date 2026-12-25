@@ -190,6 +190,10 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 
 **Answers you can defend.** Ask "can it handle 100,000 users?" and your AI is told not to just say yes. It should turn people into requests per second, find what gives way first, and write a growth plan with the next steps. A load test runs only with your OK. For a code review, it goes through seven qualities and asks for proof of each: readability, maintainability, reusability, testability, speed, scalability, and security as a list of what was tested and refused. It can also help you keep a journal in your own words and practise explaining your project to a lead or client. This part is new and not yet tested on a real project. See [built to last](references/built-to-last.md).
 
+**It shouldn't grade its own work.** Before a risky change, your AI is told to find what else could break and prove the one fact that makes it safe by running the code. Login, payments, permissions and personal data also get a separate check: automatic tests, another person or a fresh reviewer. If that didn't happen, it says so. These rules are new and not yet tested on a real project. See [feature completion](references/feature-completion.md#a-separate-check).
+
+**Documents that sound like you.** Plans, test records and commits are written plainly, and your AI is told to leave AI credits out unless you want them. Some tools still add a credit line on their own; it should tell you where to switch that off. Test records stay true: they never say a person checked something when nobody did. If a client, school or employer asks about AI use, tell them the truth. This rule is new and not yet tested on a real project.
+
 **A score you can show.** Say "check" or "audit" and you get a Launch Readiness Score from 0 to 100, with the evidence behind every point and the fixes that matter most. Freelancers can turn it into a plain-language handoff report for a client.
 
 **The official expert for your stack.** It recognizes WordPress, Shopify, Laravel, Svelte, React, Stripe, Sanity, Prisma and more, and offers the official skill from that tool's maker, where one exists. See [works with your stack](#works-with-your-stack).
@@ -275,7 +279,7 @@ A token is a small piece of text, roughly four characters, and it's what AI tool
 | A client brief, feedback round, change request or handover | the client workflow and its templates | code for requests the client hasn't approved |
 | A WordPress, Shopify or Laravel project | an offer to add that platform's official skill pack | packs for stacks you don't use |
 
-All the routing lives in [SKILL.md](SKILL.md), about 27 KB.
+The short version of every rule lives in [SKILL.md](SKILL.md), about 15 KB, written to fit what Claude Code can keep of a skill when it shortens a long conversation. The details open from `references/` when a task needs them.
 
 ### What gets checked before launch
 
@@ -352,6 +356,7 @@ A few more things you might say, and what they lead to:
 | "Is it safe to launch?" | `owasp-security` reviews logins, payments, forms and secrets |
 | "Write the text for my homepage" | `copywriting` drafts it from what you told it, with placeholders for anything it doesn't know |
 | "I want to build a small app people can pay for" | It checks the idea and picks a size with you, then plans the first visit, plans and payments |
+| "What could this change break?" | It looks past the code that calls it, proves the one fact that makes the change safe, and says "unproven" when it can't |
 | "Can it handle 100k users?" | It works out the load, finds what gives way first and writes a growth plan. Without a load test, it says the answer is an estimate |
 | "What pages does my site need?" | `information-architecture` plans pages, navigation and the flow of each page |
 
@@ -591,7 +596,7 @@ Installed skills still have discovery overhead. The host initially sees metadata
 | What | Tokens | When |
 | --- | --- | --- |
 | Every skill description (the companions plus this one) | about 3,600 | Initial discovery; names, paths and host formatting add overhead |
-| This skill's routing | about 6,900 (SKILL.md is about 27 KB) | Once when selected in a conversation; reuse loaded context |
+| This skill's routing | about 4,700 (SKILL.md is about 15 KB) | Once when selected in a conversation; reuse loaded context |
 | Every pinned upstream skill's full instructions added up | about 124,000 (every SKILL.md, without its reference files) | Not a normal task budget: only relevant techniques and references should load |
 
 A typo loads nothing extra. A new landing page loads Taste and, at the end, Impeccable. Backend and Postgres guidance stay unloaded on a static site. `Prototype` and `Pick UI Library` load only when you invoke them yourself, in assistants that honour that setting, such as Claude Code.
