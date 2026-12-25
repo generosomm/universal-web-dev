@@ -7,7 +7,7 @@
         "core"
       ],
       "repo": "obra/superpowers",
-      "ref": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -74,7 +74,7 @@
         "core"
       ],
       "repo": "DietrichGebert/ponytail",
-      "ref": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -92,7 +92,7 @@
         "core"
       ],
       "repo": "blader/humanizer",
-      "ref": "8c307f367c91bd974002f10f2be2965d642c13df",
+      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -101,14 +101,22 @@
         {
           "name": "humanizer",
           "path": ".",
+          "plugin_path": "skills/humanizer",
           "exclude": [
+            ".agents",
             ".claude-plugin",
+            ".codex-plugin",
             ".cursor-plugin",
+            ".gitattributes",
             ".github",
             "AGENTS.md",
             "CHANGELOG.md",
             "README.md",
-            "scripts"
+            "assets",
+            "package.json",
+            "scripts",
+            "skills",
+            "tests"
           ]
         }
       ]
@@ -119,7 +127,7 @@
         "core"
       ],
       "repo": "anthropics/skills",
-      "ref": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "license": "Apache-2.0 for skills/frontend-design only",
       "license_files": [
         "skills/frontend-design/LICENSE.txt"
@@ -155,7 +163,7 @@
         "core"
       ],
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "ref": "9a3f14f7423037ccb8feeb4fee7482291b9c820e",
+      "ref": "813772fca40395c162d07851e652ce9f01d1c0f1",
       "license": "MIT for repository code and guidance; preserve bundled data provenance and font metadata notices",
       "license_files": [
         "LICENSE"
@@ -173,7 +181,7 @@
         "core"
       ],
       "repo": "emilkowalski/skills",
-      "ref": "2d228630ba1446365f614a108cb8252f1feda202",
+      "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -207,7 +215,7 @@
         "core"
       ],
       "repo": "pbakaus/impeccable",
-      "ref": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860",
+      "ref": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c",
       "license": "Apache-2.0; NOTICE.md attributes MIT-derived platform references",
       "license_files": [
         "LICENSE",
@@ -232,7 +240,7 @@
         "core"
       ],
       "repo": "anthropics/skills",
-      "ref": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "license": "Apache-2.0 for skills/webapp-testing only",
       "license_files": [
         "skills/webapp-testing/LICENSE.txt"
@@ -277,7 +285,7 @@
         "core"
       ],
       "repo": "sanity-io/agent-toolkit",
-      "ref": "571a2d077554bd1272f31c345ecb7719889e7957",
+      "ref": "b27e02525af3b5cefaf7e1ab951b51950e485a33",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -295,7 +303,7 @@
         "core"
       ],
       "repo": "coreyhaines31/marketingskills",
-      "ref": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -334,7 +342,7 @@
         "backend"
       ],
       "repo": "wshobson/agents",
-      "ref": "0874a27b17a22e2b7c2e2bcd725768e0803cad06",
+      "ref": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
       "license": "MIT",
       "license_files": [
         "LICENSE"

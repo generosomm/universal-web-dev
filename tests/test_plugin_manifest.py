@@ -40,6 +40,14 @@ class PluginManifestTests(unittest.TestCase):
     def test_frontmatter_stays_portable(self):
         self.assertLessEqual(frontmatter_keys(), PORTABLE_FRONTMATTER)
 
+    def test_every_companion_has_a_job(self):
+        """Being on the required list isn't a job: the workflow must say when each one is used."""
+        body = '\n'.join(l for l in skill_text().splitlines()
+                         if not l.startswith('This skill works together with these companion skills'))
+        unused = {skill['name'] for _, skill in lock_skills() if '`{}`'.format(skill['name']) not in body}
+        # using-superpowers only teaches the AI how to find skills; guardrails.md keeps it from routing tasks.
+        self.assertEqual(unused, {'using-superpowers'})
+
     def test_marketplace_required_fields(self):
         self.assertTrue(self.market['name'])
         self.assertTrue(self.market['owner']['name'])
@@ -50,7 +58,7 @@ class PluginManifestTests(unittest.TestCase):
         self.assertTrue((ROOT / 'SKILL.md').is_file())
 
     def test_every_companion_is_a_pinned_dependency(self):
-        expected = [(skill['name'], package['repo'], skill['path'], package['ref']) for package, skill in lock_skills()]
+        expected = [(skill['name'], package['repo'], skill.get('plugin_path', skill['path']), package['ref']) for package, skill in lock_skills()]
         found = []
         for entry in self.companions:
             source = entry['source']

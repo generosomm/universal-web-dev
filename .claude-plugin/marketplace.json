@@ -55,7 +55,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/brainstorming",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -68,7 +68,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/dispatching-parallel-agents",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -81,7 +81,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/executing-plans",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -94,7 +94,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/finishing-a-development-branch",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -107,7 +107,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/receiving-code-review",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -120,7 +120,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/requesting-code-review",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -133,7 +133,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/subagent-driven-development",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -146,7 +146,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/systematic-debugging",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -159,7 +159,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/test-driven-development",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -172,7 +172,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/using-git-worktrees",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -185,7 +185,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/using-superpowers",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -198,7 +198,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/verification-before-completion",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -211,7 +211,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/writing-plans",
-        "sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
       "homepage": "https://github.com/obra/superpowers",
@@ -224,7 +224,7 @@
         "source": "git-subdir",
         "url": "https://github.com/DietrichGebert/ponytail.git",
         "path": "skills/ponytail",
-        "sha": "09c434ab73ca43761c5d8b0c5d341926c2fba710"
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
       },
       "description": "Companion skill for universal-web-dev, pinned from DietrichGebert/ponytail.",
       "homepage": "https://github.com/DietrichGebert/ponytail",
@@ -234,9 +234,10 @@
     {
       "name": "humanizer",
       "source": {
-        "source": "github",
-        "repo": "blader/humanizer",
-        "sha": "8c307f367c91bd974002f10f2be2965d642c13df"
+        "source": "git-subdir",
+        "url": "https://github.com/blader/humanizer.git",
+        "path": "skills/humanizer",
+        "sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
       },
       "description": "Companion skill for universal-web-dev, pinned from blader/humanizer.",
       "homepage": "https://github.com/blader/humanizer",
@@ -249,7 +250,7 @@
         "source": "git-subdir",
         "url": "https://github.com/anthropics/skills.git",
         "path": "skills/frontend-design",
-        "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070"
       },
       "description": "Companion skill for universal-web-dev, pinned from anthropics/skills.",
       "homepage": "https://github.com/anthropics/skills",
@@ -275,7 +276,7 @@
         "source": "git-subdir",
         "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
         "path": ".claude/skills/ui-ux-pro-max",
-        "sha": "9a3f14f7423037ccb8feeb4fee7482291b9c820e"
+        "sha": "813772fca40395c162d07851e652ce9f01d1c0f1"
       },
       "description": "Companion skill for universal-web-dev, pinned from nextlevelbuilder/ui-ux-pro-max-skill.",
       "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
@@ -288,7 +289,7 @@
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
         "path": "skills/emil-design-eng",
-        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
       "homepage": "https://github.com/emilkowalski/skills",
@@ -301,7 +302,7 @@
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
         "path": "skills/break-ui",
-        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
       "homepage": "https://github.com/emilkowalski/skills",
@@ -314,7 +315,7 @@
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
         "path": "skills/mobile-native",
-        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
       "homepage": "https://github.com/emilkowalski/skills",
@@ -327,7 +328,7 @@
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
         "path": "skills/prototype",
-        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
       "homepage": "https://github.com/emilkowalski/skills",
@@ -340,7 +341,7 @@
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
         "path": "skills/pick-ui-library",
-        "sha": "2d228630ba1446365f614a108cb8252f1feda202"
+        "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "description": "Companion skill for universal-web-dev, pinned from emilkowalski/skills.",
       "homepage": "https://github.com/emilkowalski/skills",
@@ -353,7 +354,7 @@
         "source": "git-subdir",
         "url": "https://github.com/pbakaus/impeccable.git",
         "path": ".agents/skills/impeccable",
-        "sha": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860"
+        "sha": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c"
       },
       "description": "Companion skill for universal-web-dev, pinned from pbakaus/impeccable.",
       "homepage": "https://github.com/pbakaus/impeccable",
@@ -366,7 +367,7 @@
         "source": "git-subdir",
         "url": "https://github.com/anthropics/skills.git",
         "path": "skills/webapp-testing",
-        "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070"
       },
       "description": "Companion skill for universal-web-dev, pinned from anthropics/skills.",
       "homepage": "https://github.com/anthropics/skills",
@@ -418,7 +419,7 @@
         "source": "git-subdir",
         "url": "https://github.com/sanity-io/agent-toolkit.git",
         "path": "skills/seo-aeo-best-practices",
-        "sha": "571a2d077554bd1272f31c345ecb7719889e7957"
+        "sha": "b27e02525af3b5cefaf7e1ab951b51950e485a33"
       },
       "description": "Companion skill for universal-web-dev, pinned from sanity-io/agent-toolkit.",
       "homepage": "https://github.com/sanity-io/agent-toolkit",
@@ -431,7 +432,7 @@
         "source": "git-subdir",
         "url": "https://github.com/coreyhaines31/marketingskills.git",
         "path": "skills/copywriting",
-        "sha": "90606af73c0848bc7d86e011a2e305c83961e0b3"
+        "sha": "52e78c716af775e50b80f72025413872aa0b09b5"
       },
       "description": "Companion skill for universal-web-dev, pinned from coreyhaines31/marketingskills.",
       "homepage": "https://github.com/coreyhaines31/marketingskills",
@@ -457,7 +458,7 @@
         "source": "git-subdir",
         "url": "https://github.com/wshobson/agents.git",
         "path": "plugins/backend-development/skills/api-design-principles",
-        "sha": "0874a27b17a22e2b7c2e2bcd725768e0803cad06"
+        "sha": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5"
       },
       "description": "Companion skill for universal-web-dev, pinned from wshobson/agents.",
       "homepage": "https://github.com/wshobson/agents",

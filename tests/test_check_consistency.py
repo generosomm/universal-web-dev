@@ -63,7 +63,7 @@ class ConsistencyTests(unittest.TestCase):
         self.assertTrue(any('numbering' in p for p in problems), problems)
 
     def test_wrong_credit_commit_is_reported(self):
-        self.edit('CREDITS.md', 'marketingskills/tree/90606af73c0848bc7d86e011a2e305c83961e0b3',
+        self.edit('CREDITS.md', 'marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5',
                   'marketingskills/tree/' + '1' * 40)
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('CREDITS.md' in p and 'copywriting' in p for p in problems), problems)

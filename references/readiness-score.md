@@ -40,7 +40,7 @@ Each category scores 0 to 100 from its applicable items. The total is the weight
 | Undo | Going back to the last version was tried or shown step by step |
 | Alerts | A forced error reached a named person |
 | Policies | Privacy notice, and terms or consent when needed, match what the site does |
-| Search and sharing | Titles, sitemap and share image use the live address |
+| Search and sharing | Titles, sitemap and share image use the live address, and nothing on the live site tells search engines to stay away |
 | Ownership | Domain, hosting, email and payment accounts are in the owner's name, with renewals noted |
 
 Never answer "is it safe to launch?" with a plain yes. Say what is set up, what is missing and what couldn't be checked. Even a **Ready** site is "ready to launch, with these checks done", never "secure" or "unhackable".
