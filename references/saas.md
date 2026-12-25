@@ -42,7 +42,7 @@ Recommend the smallest one that delivers the first result. Name what would make 
 
 **Set the time first, then cut the features to fit.** Ask how long they want to spend: a weekend, two weeks or six weeks. What doesn't fit goes to the "later" list; the time doesn't grow. Safety, backups and a way to undo are never what gets cut.
 
-**One application, one database** at every size to start. Well-known large products grew for years this way. Splitting services or databases answers a limit that was measured, not one that is imagined.
+**One application, one database** at every size to start. Well-known large products grew for years this way. Splitting services or databases answers a limit that was measured, not one that is imagined ([growth plan](built-to-last.md#can-it-handle-100000-users)).
 
 ## First use
 
