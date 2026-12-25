@@ -11,6 +11,9 @@ Former companions, no longer installed by Universal Web Dev and not pinned. Inst
 | Very short replies, when asked | [caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0, with retained MIT notices | From `JuliusBrussee/caveman`, skill `caveman`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 | A language-specific security review in Python, JavaScript, TypeScript or Go, when explicitly asked | [security-best-practices](https://github.com/openai/skills) | Apache-2.0 for its folder | From `openai/skills`, skill `security-best-practices`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 | A project skill for one site, such as how a client updates the menu | [writing-skills](https://github.com/obra/superpowers) | MIT | From `obra/superpowers`, skill `writing-skills`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
+| How to split unrelated bugs between several helpers | [dispatching-parallel-agents](https://github.com/obra/superpowers) | MIT | From `obra/superpowers`, skill `dispatching-parallel-agents`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3). [Helpers](guardrails.md#helpers) already has the rules that matter |
+| Superpowers used on its own, without Universal Web Dev | [using-superpowers](https://github.com/obra/superpowers) | MIT | From `obra/superpowers`, skill `using-superpowers`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3). It tells the AI to open any skill with a 1% chance of fitting, which works against this skill's "fewest skills" rule |
+| A GraphQL schema designed in depth | [api-design-principles](https://github.com/wshobson/agents) | MIT | From `wshobson/agents`, skill `api-design-principles`, with the skills CLI ([stack packs](stack-packs.md#how-to-offer-a-pack) step 3) |
 
 Other vetted skills:
 
@@ -18,6 +21,9 @@ Other vetted skills:
 | Need | Skill | License | Before installing |
 | --- | --- | --- | --- |
 | Diagrams for docs or case studies: architecture, flows, data models | [diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | About 6 MB, with a long description every session loads. Its Python scripts run only when asked |
+| Visitor statistics: what to measure, event names, campaign links | [analytics](https://github.com/coreyhaines31/marketingskills) | MIT | Same source as the installed `copywriting`. Its examples lean on Google Analytics; the [readiness rules](website-readiness.md#assets-speed-and-analytics) on consent and personal data still apply |
+| What current browsers can do without extra code | [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 code, CC-BY-4.0 guides | By the Chrome team with Edge, Firefox and MDN. Runs a separate package (Node 22 or later) that sends usage data unless `DISABLE_TELEMETRY=1` is set |
+| A step-by-step plan kept in files, for work outside a website project | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) | MIT | Adds its own three plan files and optional hooks. In a website project use [long projects](long-projects.md) instead, never both |
 | A second copy pass, or a detect-only review | [no-ai-slop](https://github.com/petergyang/no-ai-slop) | MIT | Same job as the installed `humanizer`; keep one |
 | A different website design direction | [Hallmark](https://github.com/Nutlope/hallmark) | MIT | Alternative to the existing director, never another simultaneous layer. Render checks need Node 18+, Chrome/Chromium and a resolvable local/global `puppeteer-core` (or its documented configured path). |
 | Finding another skill | [find-skills](https://github.com/vercel-labs/skills) | MIT | Its commands install globally with `-y` (no confirmation): show the command and get approval first |
@@ -60,6 +66,8 @@ Promising, but very new. Review the source before use.
 | [paulablaza/bare-research](https://github.com/paulablaza/bare-research) | Web research rather than site building; its install line points to a different organization |
 | [xerj-org/xerj](https://github.com/xerj-org/xerj), [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Code-search tools installed by a downloaded script or pip, not website skills |
 | [udaysharmadev/Gravitas](https://github.com/udaysharmadev/Gravitas), [rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) | Install hooks or edit agent configuration; overlap the installed verification and skill-writing skills |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Records what happens in every conversation outside the project, runs a second AI beside yours, sends usage data by default and updates itself. A risk for client work under a confidentiality agreement; [long projects](long-projects.md) keeps the facts in the project instead |
+| [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) | 110 website skills in one library: a second system beside this one, with overlapping planning, design, SEO and launch skills |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Overlaps the installed Superpowers skills, and its `prototype` name clashes with the installed one |
 | [Sahil-SS9/hermes-simplify-swarm](https://github.com/Sahil-SS9/hermes-simplify-swarm) | When a test fails it runs `git checkout -- .`, which discards every uncommitted change, not only its own. It also starts three review agents after each code change |
 | [Sahil-SS9/hermaguard](https://github.com/Sahil-SS9/hermaguard) | Setup uses `sudo` and a Python static-analysis toolchain; overlaps the installed code-review and security skills |

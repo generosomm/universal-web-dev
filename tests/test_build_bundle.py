@@ -29,7 +29,7 @@ class BuildBundleTests(unittest.TestCase):
 
     def test_builds_skills_and_one_manifest_per_tool(self):
         names = bundle.build(self.out, '1.2.3', install=self.fake_install)
-        self.assertEqual(len(names), 36)
+        self.assertEqual(len(names), 40)
         self.assertFalse(list(self.out.glob('skills/*/' + bundle.installer.RECEIPT)))
         plugin = json.loads((self.out / 'plugin.json').read_text(encoding='utf-8'))
         self.assertEqual((plugin['name'], plugin['version']), ('universal-web-dev', '1.2.3'))

@@ -17,4 +17,9 @@ When each time-sensitive list in the skill was last checked against its sources.
 | Claude Code skills, plugin dependencies, marketplace sources and hooks docs | [INSTALL.md](../INSTALL.md#three-routes-pick-one), `scripts/build-marketplace.py` | 2026-12-10 |
 | `owasp-security` vetting: MIT, markdown only, no hooks or scripts in the skill folder, 507 stars, pinned `1ae29cb` | [CREDITS](../CREDITS.md) | 2026-12-10 |
 | New companions (accessibility, copywriting, information-architecture, database-schema-designer) | design/companion-review.md in the repository (not installed) | 2026-12-18 |
+| Later companions: four from `addyosmani/agent-skills` (`702dac3`) and `playwright-best-practices` (`0b75b58`), both MIT. Every file in the five skill folders was read: Markdown only, no scripts or hooks | [CREDITS](../CREDITS.md) | 2026-12-25 |
+| `deprecation-and-migration` and `source-driven-development` (`addyosmani/agent-skills`, `702dac3`, MIT): both read in full, one Markdown file each | [CREDITS](../CREDITS.md) | 2026-12-25 |
+| `SessionStart` event and its `compact`, `resume` and `clear` starts (Claude Code hooks docs) | `hooks/hooks.json` | 2026-12-25 |
+| analytics, modern-web-guidance, planning-with-files, claude-mem, rampstackco/claude-skills and laravel/agent-skills | [more skills](../references/more-skills.md), [stack packs](../references/stack-packs.md) | 2026-12-25 |
+| Model names, effort levels, `/model opusplan` and helper `effort` (Claude Code model and subagent docs) | [guardrails](../references/guardrails.md#matching-model-and-effort-to-the-task), `agents/` | 2026-12-25 |
 | Former companions, now optional | [more skills](../references/more-skills.md#vetted-not-installed) | 2026-12-18 |

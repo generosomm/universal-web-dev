@@ -18,10 +18,6 @@
           "path": "skills/brainstorming"
         },
         {
-          "name": "dispatching-parallel-agents",
-          "path": "skills/dispatching-parallel-agents"
-        },
-        {
           "name": "executing-plans",
           "path": "skills/executing-plans"
         },
@@ -52,10 +48,6 @@
         {
           "name": "using-git-worktrees",
           "path": "skills/using-git-worktrees"
-        },
-        {
-          "name": "using-superpowers",
-          "path": "skills/using-superpowers"
         },
         {
           "name": "verification-before-completion",
@@ -163,7 +155,7 @@
         "core"
       ],
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "ref": "813772fca40395c162d07851e652ce9f01d1c0f1",
+      "ref": "b3e87f8afed9e67261a0b35991abff1385977e13",
       "license": "MIT for repository code and guidance; preserve bundled data provenance and font metadata notices",
       "license_files": [
         "LICENSE"
@@ -215,7 +207,7 @@
         "core"
       ],
       "repo": "pbakaus/impeccable",
-      "ref": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c",
+      "ref": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
       "license": "Apache-2.0; NOTICE.md attributes MIT-derived platform references",
       "license_files": [
         "LICENSE",
@@ -249,6 +241,24 @@
         {
           "name": "webapp-testing",
           "path": "skills/webapp-testing"
+        }
+      ]
+    },
+    {
+      "id": "playwright-best-practices",
+      "profiles": [
+        "core"
+      ],
+      "repo": "currents-dev/playwright-best-practices-skill",
+      "ref": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "skills": [
+        {
+          "name": "playwright-best-practices",
+          "path": "playwright-best-practices"
         }
       ]
     },
@@ -337,20 +347,40 @@
       ]
     },
     {
-      "id": "api-design-principles",
+      "id": "agent-skills",
       "profiles": [
-        "backend"
+        "core"
       ],
-      "repo": "wshobson/agents",
-      "ref": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "repo": "addyosmani/agent-skills",
+      "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "license": "MIT",
       "license_files": [
         "LICENSE"
       ],
       "skills": [
         {
-          "name": "api-design-principles",
-          "path": "plugins/backend-development/skills/api-design-principles"
+          "name": "documentation-and-adrs",
+          "path": "skills/documentation-and-adrs"
+        },
+        {
+          "name": "observability-and-instrumentation",
+          "path": "skills/observability-and-instrumentation"
+        },
+        {
+          "name": "ci-cd-and-automation",
+          "path": "skills/ci-cd-and-automation"
+        },
+        {
+          "name": "api-and-interface-design",
+          "path": "skills/api-and-interface-design"
+        },
+        {
+          "name": "deprecation-and-migration",
+          "path": "skills/deprecation-and-migration"
+        },
+        {
+          "name": "source-driven-development",
+          "path": "skills/source-driven-development"
         }
       ]
     },

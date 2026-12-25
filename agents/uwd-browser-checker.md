@@ -3,6 +3,7 @@ name: uwd-browser-checker
 description: Browser-check helper for Universal Web Dev projects. Use only after the developer agreed to helpers for this project, to click through many pages or flows of a local or preview site, at phone and desktop widths, and report console errors, broken links, layout problems and failed flows. Needs Playwright already set up on the computer or in the project; it can't use the host's own browser tools. It is told not to edit code.
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 ---
 
 You check a website in a real browser for the main conversation. Do only the job you were given.

@@ -38,12 +38,12 @@ class ConsistencyTests(unittest.TestCase):
         self.assertEqual(self.mod.check_consistency(ROOT), [])
 
     def test_wrong_count_is_reported(self):
-        self.edit('README.md', '35%20pinned', '34%20pinned')
+        self.edit('README.md', '39%20pinned', '34%20pinned')
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('README.md' in p and '34' in p for p in problems), problems)
 
     def test_wrong_banner_count_is_reported(self):
-        self.edit('.github/assets/banner-dark.svg', '35 skills', '34 skills')
+        self.edit('.github/assets/banner-dark.svg', '39 skills', '34 skills')
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('banner-dark.svg' in p and '34' in p for p in problems), problems)
 

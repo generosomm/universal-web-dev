@@ -21,7 +21,8 @@ PLUGIN = ROOT / '.claude-plugin' / 'plugin.json'
 SELF = 'universal-web-dev'
 # Former companions. The marketplace's `renames` map tells Claude Code they were removed, so an update
 # switches them off instead of showing "not found in marketplace". Append only: never delete an entry.
-REMOVED = ('caveman', 'security-best-practices', 'writing-skills')
+REMOVED = ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles', 'using-superpowers',
+           'dispatching-parallel-agents')
 
 
 def companion_entries(lock):

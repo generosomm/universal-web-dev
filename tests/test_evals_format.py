@@ -36,9 +36,10 @@ class EvalFormatTests(unittest.TestCase):
                      'approved-plan-still-gets-designs', 'safe-to-launch-covers-setup',
                      'brainstorm-good-choices', 'open-plan-keeps-asking', 'design-unique-minimal',
                      'plan-reuses-parts', 'weak-prompt-gets-workflow', 'setup-before-first-feature',
-                     'compact-hides-the-right-things', 'design-creative-compact'):
+                     'compact-hides-the-right-things', 'design-creative-compact',
+                     'long-project-keeps-requests', 'rename-live-column-in-steps'):
             self.assertIn(name, names)
-        self.assertEqual(len(names), 37)
+        self.assertEqual(len(names), 39)
         self.assertFalse((EVALS / 'kickoff-no-scope-question/graders/proceeds-sensibly.md').exists())
 
 

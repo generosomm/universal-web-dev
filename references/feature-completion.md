@@ -17,6 +17,7 @@ For each promised user-visible feature record: **outcome | implementation mode |
 | Payments/webhooks | Provider sandbox result and server-verified event, signature/idempotency checks and failure/cancel recovery. A browser success redirect is insufficient |
 | Uploads/user content | Allowed type/size/content rules, permissions, unsafe input handling, failed upload and access to the stored result |
 | CMS/admin | Owner can perform the promised update and published/user-visible data actually changes |
+| Errors and logs, for anything with server code | One failure caused on purpose: the visitor sees a clear message, and its reference finds the cause in the logs ([how](logging.md#while-you-build)). No unexpected console errors and no temporary debug lines left |
 
 Select relevant cases rather than running every row. Reuse tests/fixtures and available browser tools. Run required build/lint/tests and the critical user journey. Inspect console and failed network requests where browser access exists. Test relevant loading/empty/error/success/disabled states and retry without duplicate side effects. Use [full-stack contracts](full-stack.md) for backend details.
 
