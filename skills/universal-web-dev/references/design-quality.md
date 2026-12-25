@@ -111,6 +111,7 @@ DESIGN.md starts with this table, one column for each page. In an existing proje
 | The site's one idea, in a sentence, visible on the first screen | | |
 | Compact: what is one tap away, and nothing important hidden | | |
 | Interactive: every control reacts; which parts can be tried and the question each answers; tested by mouse, tap and keyboard | | |
+| Menu bar when scrolling: the developer's [choice](menu-bar.md), tested | | |
 | Soft glass on which floating part, solid fallback; 3D piece or "none", and why | | |
 | Everything that worked before still works (existing site) | | |
 | Matches the other pages: header, footer, buttons, forms, headings, spacing | n/a | |
@@ -139,7 +140,7 @@ Say in the reply that these are rough on purpose: they show layout and flow, and
 
 ### Step 2: the full look of the pick
 
-Open the direction skill, then make `design-options/picked.html`: the first screen and one section below it with real type, colours, [soft glass](#compact-soft-glass-a-touch-of-3d) and content, at phone and desktop widths. Check it as below, show it, and ask: approve, change something (say what), or try another sketch, plus type your own. Approval locks the tokens in DESIGN.md and the site is built from it. "Go ahead" is an approval; don't ask twice.
+Open the direction skill, then make `design-options/picked.html`: the first screen and one section below it with real type, colours, [soft glass](#compact-soft-glass-a-touch-of-3d) and content, at phone and desktop widths. Check it as below, show it, and ask: approve, change something (say what), or try another sketch, plus type your own. For a public site with a floating menu bar, ask next how the bar should [move when people scroll](menu-bar.md): glide to the edges, stay still, or hide and return. Approval locks the tokens in DESIGN.md and the site is built from it. "Go ahead" is an approval; don't ask twice.
 
 ### Rules for both
 
