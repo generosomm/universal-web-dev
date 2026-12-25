@@ -188,6 +188,8 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 
 **A guide for products, not only websites.** Building a SaaS, a tool to sell or a fun side project? It asks who needs it and what they use now, then helps you pick a size, from a tool that just opens to a system many companies share. It plans the first visit, free and paid plans, failed payments, cancelling, and a limit on what a busy day can cost you. Selling websites to clients? It covers packages, a starter kit you reuse, and what must never move from one client to another. It is new: no product has been built with it yet. See [building a product](references/saas.md).
 
+**Answers you can defend.** Ask "can it handle 100,000 users?" and your AI is told not to just say yes. It should turn people into requests per second, find what gives way first, and write a growth plan with the next steps. A load test runs only with your OK. For a code review, it goes through seven qualities and asks for proof of each: readability, maintainability, reusability, testability, speed, scalability, and security as a list of what was tested and refused. It can also help you keep a journal in your own words and practise explaining your project to a lead or client. This part is new and not yet tested on a real project. See [built to last](references/built-to-last.md).
+
 **A score you can show.** Say "check" or "audit" and you get a Launch Readiness Score from 0 to 100, with the evidence behind every point and the fixes that matter most. Freelancers can turn it into a plain-language handoff report for a client.
 
 **The official expert for your stack.** It recognizes WordPress, Shopify, Laravel, Svelte, React, Stripe, Sanity, Prisma and more, and offers the official skill from that tool's maker, where one exists. See [works with your stack](#works-with-your-stack).
@@ -350,6 +352,7 @@ A few more things you might say, and what they lead to:
 | "Is it safe to launch?" | `owasp-security` reviews logins, payments, forms and secrets |
 | "Write the text for my homepage" | `copywriting` drafts it from what you told it, with placeholders for anything it doesn't know |
 | "I want to build a small app people can pay for" | It checks the idea and picks a size with you, then plans the first visit, plans and payments |
+| "Can it handle 100k users?" | It works out the load, finds what gives way first and writes a growth plan. Without a load test, it says the answer is an estimate |
 | "What pages does my site need?" | `information-architecture` plans pages, navigation and the flow of each page |
 
 For a new project, it writes a blueprint with you and waits for your approval before code, then builds one working feature at a time. A sprint is one small, finished piece of a larger site, such as "visitors can book a room".

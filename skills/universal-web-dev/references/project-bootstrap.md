@@ -50,7 +50,7 @@ These case-sensitive names are defaults for expanded mode. If the user specifies
 
 Prefer roughly 100-250 words per root brief, 150-300 per sprint record, and a short tracker table. These are editing targets, not limits that remove critical rules. Link instead of repeating. When setup or a decision is unknown, write "pending" with the needed decision; verify commands after the runtime is scaffolded.
 
-Add docs/decisions.md for [decisions worth keeping](#keep-records-true); add a backlog or architecture/security/integration document only when its content earns a separate file. Don't copy game-specific documents or generate empty manuals.
+Add docs/decisions.md for [decisions worth keeping](#keep-records-true); add a backlog or architecture/security/integration document only when its content earns a separate file. A developer who must explain or show the work can also keep a [journal](built-to-last.md#documentation-that-shows-understanding), only if they choose it. Don't copy game-specific documents or generate empty manuals.
 
 ## Folder map
 

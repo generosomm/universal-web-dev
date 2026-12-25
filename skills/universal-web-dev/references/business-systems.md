@@ -24,7 +24,7 @@ Before changing code in a project other people built:
 - Never commit straight to the main branch, force-push a shared branch, or edit a migration others already ran: add a new one.
 - The pull request says what changed and why, how to test it, screenshots for screens, migrations and new settings, risks, and how to undo it. Draft it; the developer sends it, and a teammate reviews it before it is merged.
 - Automatic checks on every pull request: format, tests, build, dependency audit. If there are none, propose them as their own task.
-- The developer must be able to explain every line. Explain the non-obvious parts, and offer "explain this as if I'll present it to my lead".
+- The developer must be able to explain every line. Explain the non-obvious parts, and offer "explain this as if I'll present it to my lead", or the [practice questions](built-to-last.md#can-you-explain-it).
 - Teammates may use different AI tools (Codex, Claude Code, Cursor). Project rules live in the shared instructions file the team already uses, such as `AGENTS.md`; don't add your own tool's files to the repository without asking.
 - A blocker goes to the lead early. Draft it: what was tried, what happened, what is needed.
 
@@ -53,7 +53,7 @@ For a product many companies pay to use (SaaS). The idea, size, plans, payments 
 
 ## Built for growth
 
-Ask for real numbers first: records now and in two years, users at the busiest hour, the biggest report or import. Then:
+Ask for real numbers first: records now and in two years, users at the busiest hour, the biggest report or import. Work out the load and the next steps with the [growth plan](built-to-last.md#can-it-handle-100000-users). Then:
 
 - Test with that amount of made-up data, not ten rows. Lists have pages; searches and filters run on the server.
 - Look for a query repeated per row, and add indexes for the filters and sorts really used. Measure before and after.
@@ -81,5 +81,6 @@ Before calling a task ready, check and report:
 - Failure is handled: the user sees a clear message and the [logs](logging.md) show the cause.
 - No repeated queries, no unpaged lists, no secret, no leftover debug output.
 - Names are clear, and the code looks like the code around it.
+- The [seven qualities](built-to-last.md#seven-qualities): name any weak one and its fix.
 - The team's formatter, tests and build pass, with the commands and results shown.
 - Public pages keep their titles, addresses, redirects and speed ([website readiness](website-readiness.md#discovery-and-sharing)); private pages stay out of search.
