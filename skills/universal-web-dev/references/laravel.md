@@ -14,6 +14,8 @@ Use when the project has `artisan`, or the approved stack is Laravel. Read the v
 | Repeating work | The scheduler, with `withoutOverlapping`, and `onOneServer` when there are several servers |
 | Settings | `config()` in code; `env()` only inside config files, because it returns nothing once config is cached |
 
+For paid plans, [Cashier](https://laravel.com/docs/billing) covers subscriptions with Stripe or Paddle; read the page for the installed version, and [building a product](saas.md) for what to decide first.
+
 ## Common problems to check
 
 - **Repeated queries:** load relations with `with()`, and turn on `Model::preventLazyLoading()` outside production.

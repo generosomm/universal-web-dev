@@ -77,6 +77,8 @@ Plan every site as one that real visitors will use and that can go live safely, 
 
 **Don't show the blueprint while one of these is still unasked**, however clear the site already seems, unless they said "choose for me". Then your recommendations fill the rest, and each one is marked as yours.
 
+For something strangers sign up for or pay for (a SaaS, an online tool, a side project), also settle the questions in [building a product](saas.md), its size first.
+
 Take them in this order:
 
 1. Restate what they asked in a sentence and the likely goal.
@@ -138,7 +140,7 @@ The blueprint always shows both halves, the table and the list under it (a campi
 
 ## Contents
 
-Write the approved plan with the [blueprint template](templates/blueprint.md), sized by the [bootstrap](project-bootstrap.md#size-rules) rules: a one-page site fits in PLAN.md. Every item is covered, briefly when it doesn't apply ("No accounts: nobody logs in").
+Write the approved plan with the [blueprint template](templates/blueprint.md), sized by the [bootstrap](project-bootstrap.md#size-rules) rules: a one-page site fits in PLAN.md. A product people sign up for also gets [these lines](saas.md#what-the-blueprint-adds). Every item is covered, briefly when it doesn't apply ("No accounts: nobody logs in").
 
 - Site type, goal, audience and success.
 - Pages, navigation, URLs and the flow of each key page.
