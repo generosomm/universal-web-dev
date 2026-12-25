@@ -39,7 +39,7 @@ When one system serves several client companies, a leak between them is the wors
 
 ## Software sold by subscription
 
-For a product many companies pay to use (SaaS):
+For a product many companies pay to use (SaaS). The idea, size, plans, payments and running costs are in [building a product](saas.md); this list is about serving many companies:
 
 - **One product, many settings.** A client's special request becomes a setting, a rule stored as data, or a module that can be switched on. Never a copy of the code or an `if` with the client's name.
 - **Plans and modules:** the server checks what each company has paid for, not only the menu. Decide what happens to their data when a trial or subscription ends.
