@@ -128,6 +128,13 @@ class PluginManifestTests(unittest.TestCase):
             self.assertNotIn('email', owner)
 
 
+class SkillSizeTests(unittest.TestCase):
+    def test_skill_survives_a_shortened_conversation(self):
+        """Claude Code keeps only the first 5,000 tokens of a skill after compaction. At about 3.2 characters
+        a token, 15,000 characters stay under it. Put detail in references/ instead of raising this."""
+        self.assertLessEqual(len(skill_text()), 15000)
+
+
 class CompanionRoutingTests(unittest.TestCase):
     def test_required_list_matches_lock(self):
         text = skill_text()

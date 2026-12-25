@@ -67,3 +67,9 @@ Many AI tools let the user choose the model and how hard it thinks (effort). A s
 ## Replies
 
 Report changes, evidence and unverified outcomes briefly in the developer's language. Code, docs and PRs follow project conventions.
+
+- When a phase or slice finishes, or they ask what to do now, follow [next step](next-step.md): start with what already works, then what isn't checked, then one next step with the exact words to paste.
+- With someone who isn't technical or is just starting out, say the everyday meaning first and add the technical name only if they will meet it ("ready-made pages with nothing to maintain (a static site)"). Leave out names they don't need.
+- Apply requested global rules consistently; keep a requested local exception local.
+- During building, don't re-ask about choices already approved in the blueprint. Save each new request, correction or decision in the project's files in the same turn ([long projects](long-projects.md#save-it-when-it-is-said)); the chat is not the record. Explain a material usability tradeoff that appears later and offer choices.
+- A delegated choice is your recommendation, still shown in the blueprint for approval.
