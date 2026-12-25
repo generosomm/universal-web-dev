@@ -23,6 +23,11 @@ If an account is still in the developer's name, say how and when it moves to the
 
 Steps for each change the client will really make, such as editing text, adding a product or changing opening hours. Link to a short screen recording if one exists.
 
+## For the next developer
+
+- How to run it and the folder map: <link to README, followed from a clean copy on <date>>
+- Why it was built this way: <link to the decisions>
+
 ## Known limits and open items
 
 | Item | Why it's open | Who owns it | Next step |

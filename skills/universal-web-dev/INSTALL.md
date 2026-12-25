@@ -6,22 +6,23 @@ Read this when the user asks to install or update Universal Web Dev from its rep
 
 | Route | Gets | Hosts |
 | --- | --- | --- |
-| Plugin | This skill plus all 35 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
+| Plugin | This skill plus all 39 required companion skills, installed as plugin dependencies, each pinned to a reviewed commit (skill folders only, no upstream hooks or MCP servers) | Claude Code |
 | Installer | The same skills copied into a skills folder, with receipts, backups and a dependency check | Any host with a skills folder: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and others |
-| Bundle | This skill and copies of all 35 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
+| Bundle | This skill and copies of all 39 companions in one plugin on the `dist` branch, built by `scripts/build-bundle.py` from the same pins | Codex, Cursor, Gemini CLI and other hosts that read Agent Plugins |
 
 Every route installs every companion: they are required. The [bundle route](#bundle-route) is for hosts whose plugins can't install skills from other repositories. How the plugin route differs from the installer:
 
-- Each companion installs as its own small plugin from a `git-subdir` source pinned to the lock's commit, so upstream hooks, MCP servers and status lines are not installed. Humanizer's skill is its repository root, so its whole repository is fetched, including folders the installer leaves out.
+- Each companion installs as its own small plugin from a `git-subdir` source pinned to the lock's commit, so upstream hooks, MCP servers and status lines are not installed.
 - Impeccable's skill folder contains an `agents/` folder of Codex agent files (`.toml`); Claude Code does not load them (checked with `claude agents --json`).
 - A few skills link to sibling skill folders with relative paths (Superpowers, Web Quality, Caveman, Impeccable). Those links don't resolve in the plugin cache; the skills still load by name. The installer keeps the canonical sibling layout.
-- If the official `superpowers`, `impeccable` or another companion plugin is already installed, you get two copies of those skills. With the user's approval, remove the duplicates first. Installed skills add about 2,500 tokens to each session for their names and descriptions; each skill's full instructions load only when a task uses it.
+- If the official `superpowers`, `impeccable` or another companion plugin is already installed, you get two copies of those skills. With the user's approval, remove the duplicates first. Installed skills add about 3,600 tokens to each session for their names and descriptions; each skill's full instructions load only when a task uses it.
 
 ### The automatic check (plugin route only)
 
 The Claude Code plugin has one automatic script (a hook) of its own, `hooks/frontend-gate.mjs`. Written rules alone didn't make the AI open its frontend skills every time. It acts only in a conversation that uses universal-web-dev, or in a project whose `CLAUDE.md`, `AGENTS.md`, `PROJECT.md` or `PLAN.md` says "This project uses universal-web-dev":
 
 - **With each message you send:** it adds a short reminder that the skill is still on, so you don't have to call it again. In a new conversation in a marked project, it asks the AI to open the skill first.
+- **When a long conversation was shortened, or you continue or clear one:** it asks the AI to read the plan, current handoff, open requests and decisions saved in the project before it changes anything.
 - **Before a page or stylesheet is created:** on a new site, including one just started from a framework in the same conversation, it asks for three quick sketches, the full look of the one you pick, and the approved plan and DESIGN.md saved in the project, first. On any site it asks for the frontend skills to be opened. Test files and files outside the project are left alone.
 - **Before a design option is created:** it asks once for the skill's design guides to be read, and once whether a cream page with serif headings or dark green, the look AI tools fall back on, is really what you or the brand asked for.
 - **Before the AI finishes a request that created a page or a design preview:** it asks once for the design checks, for the look to be measured, for soft glass on a floating part, and for pictures of the items instead of drawings.
@@ -71,9 +72,9 @@ In Codex, Gemini CLI or Cursor, first check whether the [bundle](#bundle-route) 
    claude plugin install universal-web-dev@universal-web-dev
    ```
 
-The plugin install downloads 35 companions and can take several minutes: give the command at least 10 minutes or run it in the background, and don't start a second one while it runs. Then check with `claude plugin list` that this skill and every companion are listed without an error. If one is missing, run the install command it names. Report what was installed or updated, and ask the person to restart Claude Code or run `/reload-plugins`. If the `claude` command isn't available or the install fails, say so and offer the two `/plugin` commands above to type, or the installer route.
+The plugin install downloads 39 companions and can take several minutes: give the command at least 10 minutes or run it in the background, and don't start a second one while it runs. Then check with `claude plugin list` that this skill and every companion are listed without an error. If one is missing, run the install command it names. Report what was installed or updated, and ask the person to restart Claude Code or run `/reload-plugins`. If the `claude` command isn't available or the install fails, say so and offer the two `/plugin` commands above to type, or the installer route.
 
-`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, companions removed in 1.1.0 (`caveman`, `security-best-practices`, `writing-skills`) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev` and `claude plugin uninstall writing-skills@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
+`--profile lean` was retired in 1.1.0: its only skill (`caveman`) is no longer a companion. The installer still accepts it, prints a notice and installs nothing extra. On the installer route, former companions (`caveman`, `security-best-practices` and `writing-skills`, removed in 1.1.0, and `api-design-principles`, replaced later by `api-and-interface-design`, and `using-superpowers` and `dispatching-parallel-agents`, dropped after that) stay installed where they are and are reported as "no longer required"; remove them by hand if unused. On the plugin route, updating installs the added companions and switches the dropped ones off; they stay installed but unused. To remove them: `claude plugin uninstall caveman@universal-web-dev`, `claude plugin uninstall security-best-practices@universal-web-dev`, `claude plugin uninstall writing-skills@universal-web-dev`, `claude plugin uninstall api-design-principles@universal-web-dev`, `claude plugin uninstall using-superpowers@universal-web-dev` and `claude plugin uninstall dispatching-parallel-agents@universal-web-dev`. If a new companion is still missing after the update, run `/reload-plugins`.
 
 ## Autonomous setup flow
 

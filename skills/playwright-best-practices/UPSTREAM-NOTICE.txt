@@ -1,0 +1,4 @@
+currents-dev/playwright-best-practices-skill
+Commit: 0b75b5835a87de1fdd202ba965f3bc5a27738fdf
+License: MIT
+Upstream content retains its original license.

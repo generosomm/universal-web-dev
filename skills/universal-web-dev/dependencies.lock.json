@@ -7,7 +7,7 @@
         "core"
       ],
       "repo": "obra/superpowers",
-      "ref": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -16,10 +16,6 @@
         {
           "name": "brainstorming",
           "path": "skills/brainstorming"
-        },
-        {
-          "name": "dispatching-parallel-agents",
-          "path": "skills/dispatching-parallel-agents"
         },
         {
           "name": "executing-plans",
@@ -54,10 +50,6 @@
           "path": "skills/using-git-worktrees"
         },
         {
-          "name": "using-superpowers",
-          "path": "skills/using-superpowers"
-        },
-        {
           "name": "verification-before-completion",
           "path": "skills/verification-before-completion"
         },
@@ -74,7 +66,7 @@
         "core"
       ],
       "repo": "DietrichGebert/ponytail",
-      "ref": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+      "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -92,7 +84,7 @@
         "core"
       ],
       "repo": "blader/humanizer",
-      "ref": "8c307f367c91bd974002f10f2be2965d642c13df",
+      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -101,14 +93,22 @@
         {
           "name": "humanizer",
           "path": ".",
+          "plugin_path": "skills/humanizer",
           "exclude": [
+            ".agents",
             ".claude-plugin",
+            ".codex-plugin",
             ".cursor-plugin",
+            ".gitattributes",
             ".github",
             "AGENTS.md",
             "CHANGELOG.md",
             "README.md",
-            "scripts"
+            "assets",
+            "package.json",
+            "scripts",
+            "skills",
+            "tests"
           ]
         }
       ]
@@ -119,7 +119,7 @@
         "core"
       ],
       "repo": "anthropics/skills",
-      "ref": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "license": "Apache-2.0 for skills/frontend-design only",
       "license_files": [
         "skills/frontend-design/LICENSE.txt"
@@ -155,7 +155,7 @@
         "core"
       ],
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "ref": "9a3f14f7423037ccb8feeb4fee7482291b9c820e",
+      "ref": "b3e87f8afed9e67261a0b35991abff1385977e13",
       "license": "MIT for repository code and guidance; preserve bundled data provenance and font metadata notices",
       "license_files": [
         "LICENSE"
@@ -173,7 +173,7 @@
         "core"
       ],
       "repo": "emilkowalski/skills",
-      "ref": "2d228630ba1446365f614a108cb8252f1feda202",
+      "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -207,7 +207,7 @@
         "core"
       ],
       "repo": "pbakaus/impeccable",
-      "ref": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860",
+      "ref": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
       "license": "Apache-2.0; NOTICE.md attributes MIT-derived platform references",
       "license_files": [
         "LICENSE",
@@ -232,7 +232,7 @@
         "core"
       ],
       "repo": "anthropics/skills",
-      "ref": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "license": "Apache-2.0 for skills/webapp-testing only",
       "license_files": [
         "skills/webapp-testing/LICENSE.txt"
@@ -241,6 +241,24 @@
         {
           "name": "webapp-testing",
           "path": "skills/webapp-testing"
+        }
+      ]
+    },
+    {
+      "id": "playwright-best-practices",
+      "profiles": [
+        "core"
+      ],
+      "repo": "currents-dev/playwright-best-practices-skill",
+      "ref": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "skills": [
+        {
+          "name": "playwright-best-practices",
+          "path": "playwright-best-practices"
         }
       ]
     },
@@ -277,7 +295,7 @@
         "core"
       ],
       "repo": "sanity-io/agent-toolkit",
-      "ref": "571a2d077554bd1272f31c345ecb7719889e7957",
+      "ref": "b27e02525af3b5cefaf7e1ab951b51950e485a33",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -295,7 +313,7 @@
         "core"
       ],
       "repo": "coreyhaines31/marketingskills",
-      "ref": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
       "license": "MIT",
       "license_files": [
         "LICENSE"
@@ -329,20 +347,40 @@
       ]
     },
     {
-      "id": "api-design-principles",
+      "id": "agent-skills",
       "profiles": [
-        "backend"
+        "core"
       ],
-      "repo": "wshobson/agents",
-      "ref": "0874a27b17a22e2b7c2e2bcd725768e0803cad06",
+      "repo": "addyosmani/agent-skills",
+      "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "license": "MIT",
       "license_files": [
         "LICENSE"
       ],
       "skills": [
         {
-          "name": "api-design-principles",
-          "path": "plugins/backend-development/skills/api-design-principles"
+          "name": "documentation-and-adrs",
+          "path": "skills/documentation-and-adrs"
+        },
+        {
+          "name": "observability-and-instrumentation",
+          "path": "skills/observability-and-instrumentation"
+        },
+        {
+          "name": "ci-cd-and-automation",
+          "path": "skills/ci-cd-and-automation"
+        },
+        {
+          "name": "api-and-interface-design",
+          "path": "skills/api-and-interface-design"
+        },
+        {
+          "name": "deprecation-and-migration",
+          "path": "skills/deprecation-and-migration"
+        },
+        {
+          "name": "source-driven-development",
+          "path": "skills/source-driven-development"
         }
       ]
     },

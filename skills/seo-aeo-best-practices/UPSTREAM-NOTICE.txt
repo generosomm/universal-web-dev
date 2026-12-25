@@ -1,4 +1,4 @@
 sanity-io/agent-toolkit
-Commit: 571a2d077554bd1272f31c345ecb7719889e7957
+Commit: b27e02525af3b5cefaf7e1ab951b51950e485a33
 License: MIT
 Upstream content retains its original license.

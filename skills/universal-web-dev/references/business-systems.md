@@ -1,6 +1,6 @@
 # Business systems and teams
 
-Use for a company's or client's system (payroll, HR, inventory, ordering, learning, chat, a customer portal), a site with many users or records, or any project where several developers share the code. A small site skips this page.
+Use for a company's or client's system (accounting, HR, inventory, ordering, learning, chat, a customer portal), a site with many users or records, or any project where several developers share the code. A small site skips this page.
 
 Contents: [Joining a project](#joining-a-project) · [Working in a team](#working-in-a-team) · [Several companies in one system](#several-companies-in-one-system) · [Software sold by subscription](#software-sold-by-subscription) · [Built for growth](#built-for-growth) · [Sensitive records](#sensitive-records) · [Code ready for review](#code-ready-for-review)
 
@@ -9,7 +9,7 @@ Contents: [Joining a project](#joining-a-project) · [Working in a team](#workin
 Before changing code in a project other people built:
 
 1. **Permission first.** Ask the developer once whether the company or client allows AI tools on this code, and which data must stay out of the chat. Until they answer, work from descriptions and made-up data. Real customer or employee records, `.env` values and database dumps never go in the chat.
-   Under a confidentiality agreement (NDA), also: keep the code only in the company's own repository, never in a personal or public one; no company or client names, code or screenshots in public posts, portfolios, issues or online tools; use made-up names in examples; ask before adding any service, plugin or AI tool that would receive the code. The agreement and the company decide what is allowed, not this skill.
+   Under a confidentiality agreement (NDA), also: keep the code only in the company's own repository, never in a personal or public one; no company or client names, code or screenshots in public posts, portfolios, issues or online tools; use made-up names in examples; ask before adding any service, plugin, memory add-on or AI tool that would receive the code or record the conversation. The agreement and the company decide what is allowed, not this skill.
 2. **Read, don't change:** the README, contribution rules, manifest and lockfile, routes, database migrations, tests, CI file, and one finished feature that resembles the task.
 3. **Give a one-page map:** what the system does, main folders, how a request flows, how to run and test it, who can access what, and what is unclear. List questions for the team lead.
 4. **Run it locally** with sample data, and run the tests before touching anything, so old failures aren't mistaken for new ones.
@@ -57,7 +57,7 @@ Ask for real numbers first: records now and in two years, users at the busiest h
 
 - Test with that amount of made-up data, not ten rows. Lists have pages; searches and filters run on the server.
 - Look for a query repeated per row, and add indexes for the filters and sorts really used. Measure before and after.
-- Slow or failure-prone work (email, payroll runs, imports, exports, reports) goes to a background job that is safe to run twice, shows its progress, and reports failure.
+- Slow or failure-prone work (email, bulk invoices, imports, exports, reports) goes to a background job that is safe to run twice, shows its progress, and reports failure.
 - Cache only a measured slow spot, with a clear rule for when it refreshes and the company ID in its key.
 - A change to a big live table is done in steps: add the new part, copy data in batches, switch, then remove the old part in a later release.
 - Start as one well-organized application. Separate services need a proven reason.
@@ -69,7 +69,7 @@ For pay, IDs, health, grades and similar:
 - List who may see each field; hide the rest on the server, including in exports and logs.
 - Money is stored exactly (whole cents or a decimal type), never as a floating-point number. The rounding rule comes from the business and is tested with examples they approve.
 - Tax, contribution and labor rules come from the current official source or the company's accountant. Never fill in a rate from memory. Keep rates as data with start dates, so old records still compute correctly.
-- A finished record (a paid payslip, an issued invoice) isn't edited; a correction is a new record that points to it.
+- A finished record (an issued invoice, a paid order) isn't edited; a correction is a new record that points to it.
 - Keep an [audit trail](logging.md#two-kinds-of-record).
 
 ## Code ready for review

@@ -267,6 +267,29 @@ class FrontendGateTests(unittest.TestCase):
         (self.site / 'CLAUDE.md').write_text('This project uses universal-web-dev for all website work.\n', encoding='utf-8')
         self.assertIn('Skill tool', self.prompt([said('hi')], transcript_path=str(self.site / 'missing.jsonl')))
 
+    def started(self, rows, source, **extra):
+        answer = self.run_gate(rows, 'SessionStart', source=source, **extra)
+        return answer and answer['hookSpecificOutput']['additionalContext']
+
+    def test_a_shortened_conversation_reads_the_saved_records_first(self):
+        self.assertIsNone(self.started([said('hi')], 'compact'))
+        self.assertIsNone(self.started(self.start, 'startup'))
+        self.assertIn('no saved plan was found', self.started(self.start, 'compact'))
+        (self.site / 'docs').mkdir()
+        (self.site / 'docs' / 'requests.md').write_text('private words\n', encoding='utf-8')
+        note = self.started(self.start, 'compact')
+        self.assertIn('just shortened', note)
+        self.assertIn('`docs/requests.md`', note)
+        self.assertNotIn('PLAN.md', note)
+        self.assertNotIn('private words', note)
+        self.assertIsNone(self.started(self.start + [said('stop universal-web-dev')], 'compact'))
+        self.assertIsNone(self.started(self.start, 'compact', env={'UWD_FRONTEND_CHECK': 'off'}))
+
+    def test_a_cleared_conversation_in_a_marked_project_reads_the_records(self):
+        (self.site / 'PLAN.md').write_text('This project uses universal-web-dev for all website work.\n', encoding='utf-8')
+        for source in ('clear', 'resume'):
+            self.assertIn('`PLAN.md`', self.started([], source, transcript_path=str(self.site / 'missing.jsonl')))
+
     def test_the_developer_can_turn_it_off(self):
         self.assertIsNone(self.write(self.start + [said('stop universal-web-dev')]))
         self.assertIsNone(self.write(self.start, env={'UWD_FRONTEND_CHECK': 'off'}))

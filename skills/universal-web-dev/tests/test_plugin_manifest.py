@@ -40,6 +40,13 @@ class PluginManifestTests(unittest.TestCase):
     def test_frontmatter_stays_portable(self):
         self.assertLessEqual(frontmatter_keys(), PORTABLE_FRONTMATTER)
 
+    def test_every_companion_has_a_job(self):
+        """Being on the required list isn't a job: the workflow must say when each one is used."""
+        body = '\n'.join(l for l in skill_text().splitlines()
+                         if not l.startswith('This skill works together with these companion skills'))
+        unused = {skill['name'] for _, skill in lock_skills() if '`{}`'.format(skill['name']) not in body}
+        self.assertEqual(unused, set())
+
     def test_marketplace_required_fields(self):
         self.assertTrue(self.market['name'])
         self.assertTrue(self.market['owner']['name'])
@@ -50,7 +57,7 @@ class PluginManifestTests(unittest.TestCase):
         self.assertTrue((ROOT / 'SKILL.md').is_file())
 
     def test_every_companion_is_a_pinned_dependency(self):
-        expected = [(skill['name'], package['repo'], skill['path'], package['ref']) for package, skill in lock_skills()]
+        expected = [(skill['name'], package['repo'], skill.get('plugin_path', skill['path']), package['ref']) for package, skill in lock_skills()]
         found = []
         for entry in self.companions:
             source = entry['source']
@@ -67,7 +74,7 @@ class PluginManifestTests(unittest.TestCase):
     def test_removed_companions_are_retired_in_the_marketplace(self):
         # Without this, people who had them see "not found in marketplace" after updating.
         listed = {p['name'] for p in self.market['plugins']}
-        for name in ('caveman', 'security-best-practices', 'writing-skills'):
+        for name in ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles'):
             self.assertIn(name, self.market['renames'])
             self.assertIsNone(self.market['renames'][name])
             self.assertNotIn(name, listed)
@@ -98,7 +105,8 @@ class PluginManifestTests(unittest.TestCase):
     def test_the_only_hook_is_the_automatic_check(self):
         self.assertEqual(sorted(p.name for p in (ROOT / 'hooks').iterdir()), ['frontend-gate.mjs', 'hooks.json'])
         hooks = json.loads((ROOT / 'hooks' / 'hooks.json').read_text(encoding='utf-8'))['hooks']
-        self.assertEqual(sorted(hooks), ['PreToolUse', 'Stop', 'UserPromptSubmit'])
+        self.assertEqual(sorted(hooks), ['PreToolUse', 'SessionStart', 'Stop', 'UserPromptSubmit'])
+        self.assertEqual([group['matcher'] for group in hooks['SessionStart']], ['compact|resume|clear'])
         self.assertEqual([group['matcher'] for group in hooks['PreToolUse']], ['Write'])
         for groups in hooks.values():
             for group in groups:

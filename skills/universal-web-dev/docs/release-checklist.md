@@ -242,3 +242,47 @@ One made-up hardware store's stock system with sign-in and a database, built onc
 - Fixed in the last review, after the build: `look-check.js` misread the page width in browsers that show a scrollbar, and the photo studio now stops other websites from loading its files. A code review of the pull request then found 19 more problems in the look check, the photo studio, the automatic check and the guides; all are fixed. The full system was not built again on the fixed version.
 - The guides come from looking at about 60 popular sites on phone and computer widths on 23 December 2026. Sites that turned automated visits away weren't opened and are in brackets. No picture, logo or wording from them is in this repository.
 - Not done: the behaviour tests in `evals/` were not rerun on this version. Not tested: a real phone, a hosted database, browsers other than Chrome, or these rules on Codex or another host.
+
+### All companions reviewed and updated, 25 December 2026
+
+All 35 companions, from 16 repositories, were compared with their newest upstream commits.
+
+- Ten pins moved after a review of the changes to the installed files: Superpowers, Ponytail, Humanizer, Anthropic's skills, UI/UX Pro Max, Emil Kowalski's skills, Impeccable, Sanity, Marketing Skills and wshobson's agents. Five repositories had no new commits.
+- Taste stays at `12af471`. Its newer version adds a command that runs by itself after every reply, grows from 39 files (2.3 MB) to 3,531 (112 MB) and drops the `draw.mjs` and `lint.mjs` scripts this skill uses.
+- Humanizer now keeps a second copy of itself in `skills/`, which its zip downloads leave out. The installer uses the root copy, with the new extra files excluded. The plugin route now uses the folder, because Claude Code also scans a plugin's `skills/` folder and would have loaded Humanizer twice.
+- `api-design-principles` and `supabase-postgres-best-practices` were only named in the reference guides; the routing table now names them. A new test fails when a companion has no job. `using-superpowers` is the one exception: it only teaches the AI to find skills.
+- Added after comparing similar skills: a check that the live site isn't hidden from search, a choice about AI crawlers, first-day checks, and rules for going back to the last version.
+- Known: `emil-design-eng` links to a `choreograph` skill that isn't in the kit. Impeccable now downloads a newer engine on its first run.
+- Checked: unit tests, consistency, package check, a fresh install of all profiles, a repeat sync with nothing to change, and an upgrade from the previous lock.
+- The all-in-one bundle builds with all 36 skill folders, but was not tried in Codex, Cursor or Gemini CLI.
+- Not checked: Impeccable's new engine, the behaviour tests in `evals/`, or a website built with the updated companions.
+
+### Every companion checked for a job, and long projects, 25 December 2026
+
+Still 39 companions from 17 repositories: two added, two dropped.
+
+- Each companion was checked for three things: a request that opens it, a job no other companion does, and no conflict with this skill's rules. The table is in design/companion-review.md.
+- Dropped `using-superpowers`: it tells the AI to open any skill with a 1% chance of fitting, against this skill's "fewest skills" rule, and no request led to it. Dropped `dispatching-parallel-agents`: no other companion needs it, and the helper rules in `references/guardrails.md` now hold what it added.
+- Added `deprecation-and-migration` (changing live tables, APIs and versions in steps), which the guides said was missing, and `source-driven-development` (official docs for the exact version). Both come from the agent-skills commit already in use and are one Markdown file each.
+- New `references/long-projects.md`: requests, corrections and decisions are saved in the project when they are said, with a request list that shows status and proof, and steps for starting again. The plugin's automatic check now also runs when a conversation is shortened, continued or cleared, and names the saved records to read. It reads the same files as before and still writes and sends nothing.
+- UI/UX Pro Max moved to `b3e87f8`: its React security rule named a version that is no longer safe. Impeccable moved to `dfc1d23`, with no change to the installed files. Taste still stays at `12af471`.
+- Two behaviour tests were written and not run: `long-project-keeps-requests` and `rename-live-column-in-steps`.
+- Payslip and payroll examples in the guides became invoice examples.
+- Measured again: 40 names and descriptions about 3,600 tokens per conversation, all companion SKILL.md files about 124,000.
+- Checked on Windows: unit tests, consistency, package check, plugin validation (passes with warnings), links between documents, a fresh install of all 39 by the installer, and an update from the previous 39: two added, two reported as no longer required and left in place.
+- Not checked: the new rules, the shortened-conversation reminder or the two new companions in a real conversation or a website build, a plugin install or update of this version, other hosts, or the behaviour tests in `evals/`.
+
+### Four companions added, one replaced, 25 December 2026
+
+Now 39 companions from 17 repositories.
+
+- Added from Addy Osmani's agent-skills: `documentation-and-adrs`, `observability-and-instrumentation` and `ci-cd-and-automation`. Added from Currents: `playwright-best-practices`.
+- `api-and-interface-design` (agent-skills) replaces `api-design-principles`. It adds safe repeats, unknown timeouts and changes that don't break callers, and moves API design from the `backend` profile to `core`. It says little about GraphQL, so `api-design-principles` stays listed as an optional skill for GraphQL schemas. An update leaves an installed copy in place and reports it as no longer required.
+- A model and effort guide replaces the effort table (`references/guardrails.md`): which model and effort suit which work, asked once per project, with Fable and anything above high effort asked each time. The three plugin helpers now set their own effort. The skill can't switch the main model in a tool that gives it no way to; it says when a switch is worth it.
+- Measured on a full install, at four characters per token: 40 names and descriptions about 3,500 tokens per conversation (about 3,000 with 35 companions), this skill's SKILL.md about 6,500, all companion SKILL.md files together about 121,000.
+- Logs are now written with each feature, and each feature with server code is made to fail once on purpose to prove its logs show the cause (`references/logging.md`, "While you build").
+- Every site now gets a folder map that follows its framework, one place for decisions, and a check before handover that the documents still match the code (`references/project-bootstrap.md`).
+- The agent-skills files name five sibling skills that aren't in the kit. `references/guardrails.md` says what to use instead.
+- The Claude directory copy can't be built at its 220 KiB limit. It was already over it before this change: about 216 KiB of the skill's own text plus about 82 KiB of companions. That route is stopped, so the limit was left alone. Its unit tests use empty stand-ins for the companions and now check only how the copy is made, not its size.
+- Checked on Windows: unit tests, consistency, package check, plugin validation (passes with warnings), and installs from nothing by plugin and by installer (39 of 39 each). Updates from the 35-companion version: the installer added five and changed nothing else but this skill, a second run found nothing to change, and the plugin added five and switched `api-design-principles` off. The all-in-one bundle builds with 40 skill folders.
+- Not checked: the usage question and the model and effort guide in a real conversation, a plugin install after the helpers got their effort settings (validation passes), a website built with the new rules, the behaviour tests in `evals/`, or the bundle in Codex, Cursor or Gemini CLI.

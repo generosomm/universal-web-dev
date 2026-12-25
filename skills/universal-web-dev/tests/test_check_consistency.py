@@ -38,12 +38,12 @@ class ConsistencyTests(unittest.TestCase):
         self.assertEqual(self.mod.check_consistency(ROOT), [])
 
     def test_wrong_count_is_reported(self):
-        self.edit('README.md', '35%20pinned', '34%20pinned')
+        self.edit('README.md', '39%20pinned', '34%20pinned')
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('README.md' in p and '34' in p for p in problems), problems)
 
     def test_wrong_banner_count_is_reported(self):
-        self.edit('.github/assets/banner-dark.svg', '35 skills', '34 skills')
+        self.edit('.github/assets/banner-dark.svg', '39 skills', '34 skills')
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('banner-dark.svg' in p and '34' in p for p in problems), problems)
 
@@ -63,7 +63,7 @@ class ConsistencyTests(unittest.TestCase):
         self.assertTrue(any('numbering' in p for p in problems), problems)
 
     def test_wrong_credit_commit_is_reported(self):
-        self.edit('CREDITS.md', 'marketingskills/tree/90606af73c0848bc7d86e011a2e305c83961e0b3',
+        self.edit('CREDITS.md', 'marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5',
                   'marketingskills/tree/' + '1' * 40)
         problems = self.mod.check_consistency(self.copy)
         self.assertTrue(any('CREDITS.md' in p and 'copywriting' in p for p in problems), problems)

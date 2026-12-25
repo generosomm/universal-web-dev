@@ -18,7 +18,7 @@ A cloud provider such as AWS is a good choice when the developer, employer or cl
 
 ## Look it up first
 
-Cloud services, free tiers, prices and supported versions change, and memory is often out of date (AWS App Runner, once a common recommendation, is closed to new customers). Before recommending or setting up a service, check the provider's current official documentation for: open to new customers, supported framework version, region, limits, price. If you can't check, name the service, mark it "unchecked" in the blueprint and give the official page to confirm. Never invent a service, command, flag or price.
+Cloud services, free tiers, prices and supported versions change, and memory is often out of date (AWS App Runner, once a common recommendation, is closed to new customers). Before recommending or setting up a service, check the provider's current official documentation (`source-driven-development` has the method: exact version, official page, source named) for: open to new customers, supported framework version, region, limits, price. If you can't check, name the service, mark it "unchecked" in the blueprint and give the official page to confirm. Never invent a service, command, flag or price.
 
 When the stack has an official skill, offer it once from [stack packs](stack-packs.md).
 

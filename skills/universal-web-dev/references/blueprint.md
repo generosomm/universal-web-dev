@@ -154,7 +154,7 @@ Write the approved plan with the [blueprint template](templates/blueprint.md), s
 - Privacy notice, terms and cookie consent when personal data or analytics are involved.
 - Quality targets: WCAG 2.2 AA (`accessibility`) and a speed budget for page weight and load time (`performance`).
 - Running costs per month and the account each needs, in whose name.
-- Records and status updates ([bootstrap](project-bootstrap.md)) and the testing plan.
+- Records, [folder map](project-bootstrap.md#folder-map) and status updates ([bootstrap](project-bootstrap.md)), the testing plan, and which checks run on every change.
 - Launch steps, handover and a care plan: updates, renewals, who fixes what.
 - For client work: the client gates and the questions to send.
 
@@ -162,7 +162,15 @@ Mark each line as the developer's decision or your recommendation. Never invent 
 
 ## Helpers
 
-Ask once per project, as a choice, while settling the blueprint (or at the first big job in a project that has none): "Use helpers for big jobs?" (helpers are separate AI workers that do a large reading, research, browser-check or docs job and report back, which keeps this conversation smaller). A yes covers that project. See [guardrails](guardrails.md#helpers).
+Ask once per project, as a choice, while settling the blueprint (or at the first big job in a project that has none): "How should I save your usage on this project?"
+
+- **Helpers and matching (recommended):** separate AI workers do the big reading, research, browser-check and docs jobs and report back, and I match the model and effort to each task. Recommended because easy work uses less and hard work gets more care. A helper starts fresh, so it pays off only on big jobs; I won't use one on small ones.
+- **Matching only:** no helpers. Suits a small site; long reading stays in this conversation and fills it faster.
+- **Helpers only:** I stay on the model and effort you picked. Suits you if you want to control that yourself; easy work costs the same as hard work.
+- **Neither:** one conversation, one setting. The simplest to follow, and usually the most usage on a big project.
+- **Type your own.**
+
+Say in one line what you can really switch in this tool; where you can't switch, you'll say when a change is worth it. The answer covers that project. See guardrails for [helpers](guardrails.md#helpers) and [model and effort](guardrails.md#matching-model-and-effort-to-the-task).
 
 ## Approval
 

@@ -21,7 +21,8 @@ PLUGIN = ROOT / '.claude-plugin' / 'plugin.json'
 SELF = 'universal-web-dev'
 # Former companions. The marketplace's `renames` map tells Claude Code they were removed, so an update
 # switches them off instead of showing "not found in marketplace". Append only: never delete an entry.
-REMOVED = ('caveman', 'security-best-practices', 'writing-skills')
+REMOVED = ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles', 'using-superpowers',
+           'dispatching-parallel-agents')
 
 
 def companion_entries(lock):
@@ -29,12 +30,14 @@ def companion_entries(lock):
     for package in lock['packages']:
         repo, ref = package['repo'], package['ref']
         for skill in package['skills']:
-            if skill['path'] in ('', '.'):
+            # Set when the installer's folder would load a second copy as a plugin (a `skills/` folder is always scanned).
+            path = skill.get('plugin_path', skill['path'])
+            if path in ('', '.'):
                 # The repo root is the skill: a plain pinned GitHub source.
                 source = {'source': 'github', 'repo': repo, 'sha': ref}
             else:
                 source = {'source': 'git-subdir', 'url': 'https://github.com/{}.git'.format(repo),
-                          'path': skill['path'], 'sha': ref}
+                          'path': path, 'sha': ref}
             entries.append({
                 'name': skill['name'],
                 'source': source,

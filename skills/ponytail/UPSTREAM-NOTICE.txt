@@ -1,4 +1,4 @@
 DietrichGebert/ponytail
-Commit: 09c434ab73ca43761c5d8b0c5d341926c2fba710
+Commit: c01848810e995f356b91dfcf5d1d24fa8c5dda67
 License: MIT
 Upstream content retains its original license.
