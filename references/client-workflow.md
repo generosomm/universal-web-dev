@@ -2,7 +2,7 @@
 
 Use when a website is built for someone else: a client, an employer, a committee or any business owner who approves the work. A site for yourself, family or friends is a personal project unless the developer says someone formally signs off: follow the same phases, skip the client gates, and write the phase line without approvals (`Phase: 5 Build`). Existing project records and the developer's own process win; map these phases onto them instead of adding paperwork.
 
-Contents: [Roles](#roles) · [Phases](#phases) · [Gates](#gates) · [Scope changes](#scope-changes) · [Launch day](#launch-day) · [Handover](#handover) · [Resume a project](#resume-a-project)
+Contents: [Roles](#roles) · [Phases](#phases) · [Gates](#gates) · [Scope changes](#scope-changes) · [Launch day](#launch-day) · [Handover](#handover) · [Selling custom websites](#selling-custom-websites) · [Resume a project](#resume-a-project)
 
 ## Roles
 
@@ -75,6 +75,19 @@ Fill the [handover pack](templates/handover.md) from facts in the project, not f
 - Open items, known limits and the care period's terms are written down.
 
 Use readiness `handoff` mode for the plain-language quality summary inside the pack.
+
+## Selling custom websites
+
+For a developer, freelancer or agency that builds sites for many clients:
+
+- **Sell the result, not the pages.** Name what the client's customers will be able to do ("book a visit without calling") and how the client will see that it works, such as bookings per month. Never promise sales or a search position.
+- **Two or three packages, plus "type your own".** For each: who it suits, what is included, what isn't, review rounds, what the client supplies, and the monthly costs. Prices stay `<developer to fill>`.
+- **Keep one starter kit** with what every client needs: form handling, sign-in, the [security defaults](security.md), logs, checks, page titles, empty screens and the launch list. Improve it after each project. Fix a security problem in the kit, then in every site made from it, so keep a list of those sites and their versions.
+- **What never moves between clients:** content, photos, customer data, keys, names, and code a client owns under the agreement. Check that agreement before anything goes into the kit. Each client gets separate accounts, database and DESIGN.md.
+- **Every site gets its own look,** from that business, through the usual sketches. Two clients in one trade must not receive the same site with another logo.
+- **Show, don't claim.** A proposal can include a sketch made for that business, clearly marked as a proposal. Show past work only with permission.
+- **Offer care after launch** as a choice: none, updates and backups checked, or updates plus small changes each month. Say who answers when the site is down and how fast.
+- When several clients ask for the same system, compare a site per client with [one product they all use](saas.md) before building the third copy.
 
 ## Resume a project
 
