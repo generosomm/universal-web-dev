@@ -165,10 +165,12 @@ class InstallerTests(unittest.TestCase):
         lock = self.mod.load_manifest(SCRIPT.parents[1] / 'dependencies.lock.json')
         names = [s['name'] for p in lock['packages'] for s in p['skills']]
         self.assertEqual(len(names), 39)
-        for removed in ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles'):
+        for removed in ('caveman', 'security-best-practices', 'writing-skills', 'api-design-principles', 'using-superpowers',
+                        'dispatching-parallel-agents'):
             self.assertNotIn(removed, names)
         for added in ('accessibility', 'copywriting', 'information-architecture', 'database-schema-designer', 'playwright-best-practices',
-                      'documentation-and-adrs', 'observability-and-instrumentation', 'ci-cd-and-automation', 'api-and-interface-design'):
+                      'documentation-and-adrs', 'observability-and-instrumentation', 'ci-cd-and-automation', 'api-and-interface-design',
+                      'deprecation-and-migration', 'source-driven-development'):
             self.assertIn(added, names)
 
     def test_new_companion_profiles(self):

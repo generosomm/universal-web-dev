@@ -26,7 +26,7 @@ Use when the project has `artisan`, or the approved stack is Laravel. Read the v
 ## Logs
 
 - Middleware puts a request ID, user ID and company ID in `Context`. Laravel adds them to every log line and carries them into queued jobs.
-- Write fixed event words with fields: `Log::error('payslip.generate.failed', ['payslip_id' => $payslip->id, 'exception' => $e])`.
+- Write fixed event words with fields: `Log::error('invoice.generate.failed', ['invoice_id' => $invoice->id, 'exception' => $e])`.
 - Attach details to exceptions with their `context()` method, and use `report($e)` when the page can recover.
 - Pail follows logs in the terminal, and Telescope shows requests, queries and jobs on a local machine. Pulse shows slow queries and exceptions on a live one, behind an access check. `DB::whenQueryingForLongerThan` catches slow requests. Install any of these only with approval.
 - Failed jobs wait in `failed_jobs`: see them with `queue:failed`, and fix the cause before retrying.

@@ -13,6 +13,7 @@ PLAN_LIMIT = 1000  # one file for the whole blueprint; the empty template is alr
 BRIEF_LIMIT = 400
 SPRINT_LIMIT = 400
 TESTING_LIMIT = 400
+REQUESTS_LIMIT = 1000
 HANDOFF_LIMIT = 150
 BRIEFS = ('PROJECT.md', 'PRODUCT.md', 'DESIGN.md')
 LEDGERS = ('docs/sprint-plan.md', 'PLAN.md')
@@ -54,6 +55,7 @@ def check(project):
     project = Path(project)
     targets = [('PLAN.md', PLAN_LIMIT)] + [(name, BRIEF_LIMIT) for name in BRIEFS]
     targets.append(('docs/testing.md', TESTING_LIMIT))
+    targets.append(('docs/requests.md', REQUESTS_LIMIT))
     sprints = project / 'docs' / 'sprints'
     if sprints.is_dir():
         targets += [(path.relative_to(project).as_posix(), SPRINT_LIMIT) for path in sorted(sprints.glob('*.md'))]

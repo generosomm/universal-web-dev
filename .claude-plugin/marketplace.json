@@ -13,7 +13,6 @@
       "category": "development",
       "dependencies": [
         "brainstorming",
-        "dispatching-parallel-agents",
         "executing-plans",
         "finishing-a-development-branch",
         "receiving-code-review",
@@ -22,7 +21,6 @@
         "systematic-debugging",
         "test-driven-development",
         "using-git-worktrees",
-        "using-superpowers",
         "verification-before-completion",
         "writing-plans",
         "ponytail",
@@ -48,6 +46,8 @@
         "observability-and-instrumentation",
         "ci-cd-and-automation",
         "api-and-interface-design",
+        "deprecation-and-migration",
+        "source-driven-development",
         "database-schema-designer",
         "supabase-postgres-best-practices",
         "owasp-security"
@@ -59,19 +59,6 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/brainstorming",
-        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
-      },
-      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
-      "homepage": "https://github.com/obra/superpowers",
-      "license": "MIT",
-      "category": "development"
-    },
-    {
-      "name": "dispatching-parallel-agents",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/obra/superpowers.git",
-        "path": "skills/dispatching-parallel-agents",
         "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
@@ -184,19 +171,6 @@
       "category": "development"
     },
     {
-      "name": "using-superpowers",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/obra/superpowers.git",
-        "path": "skills/using-superpowers",
-        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
-      },
-      "description": "Companion skill for universal-web-dev, pinned from obra/superpowers.",
-      "homepage": "https://github.com/obra/superpowers",
-      "license": "MIT",
-      "category": "development"
-    },
-    {
       "name": "verification-before-completion",
       "source": {
         "source": "git-subdir",
@@ -280,7 +254,7 @@
         "source": "git-subdir",
         "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
         "path": ".claude/skills/ui-ux-pro-max",
-        "sha": "813772fca40395c162d07851e652ce9f01d1c0f1"
+        "sha": "b3e87f8afed9e67261a0b35991abff1385977e13"
       },
       "description": "Companion skill for universal-web-dev, pinned from nextlevelbuilder/ui-ux-pro-max-skill.",
       "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
@@ -358,7 +332,7 @@
         "source": "git-subdir",
         "url": "https://github.com/pbakaus/impeccable.git",
         "path": ".agents/skills/impeccable",
-        "sha": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c"
+        "sha": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a"
       },
       "description": "Companion skill for universal-web-dev, pinned from pbakaus/impeccable.",
       "homepage": "https://github.com/pbakaus/impeccable",
@@ -522,6 +496,32 @@
       "category": "development"
     },
     {
+      "name": "deprecation-and-migration",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/deprecation-and-migration",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "source-driven-development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/addyosmani/agent-skills.git",
+        "path": "skills/source-driven-development",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Companion skill for universal-web-dev, pinned from addyosmani/agent-skills.",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
       "name": "database-schema-designer",
       "source": {
         "source": "git-subdir",
@@ -565,6 +565,8 @@
     "caveman": null,
     "security-best-practices": null,
     "writing-skills": null,
-    "api-design-principles": null
+    "api-design-principles": null,
+    "using-superpowers": null,
+    "dispatching-parallel-agents": null
   }
 }

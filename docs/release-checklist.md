@@ -257,6 +257,21 @@ All 35 companions, from 16 repositories, were compared with their newest upstrea
 - The all-in-one bundle builds with all 36 skill folders, but was not tried in Codex, Cursor or Gemini CLI.
 - Not checked: Impeccable's new engine, the behaviour tests in `evals/`, or a website built with the updated companions.
 
+### Every companion checked for a job, and long projects, 25 December 2026
+
+Still 39 companions from 17 repositories: two added, two dropped.
+
+- Each companion was checked for three things: a request that opens it, a job no other companion does, and no conflict with this skill's rules. The table is in design/companion-review.md.
+- Dropped `using-superpowers`: it tells the AI to open any skill with a 1% chance of fitting, against this skill's "fewest skills" rule, and no request led to it. Dropped `dispatching-parallel-agents`: no other companion needs it, and the helper rules in `references/guardrails.md` now hold what it added.
+- Added `deprecation-and-migration` (changing live tables, APIs and versions in steps), which the guides said was missing, and `source-driven-development` (official docs for the exact version). Both come from the agent-skills commit already in use and are one Markdown file each.
+- New `references/long-projects.md`: requests, corrections and decisions are saved in the project when they are said, with a request list that shows status and proof, and steps for starting again. The plugin's automatic check now also runs when a conversation is shortened, continued or cleared, and names the saved records to read. It reads the same files as before and still writes and sends nothing.
+- UI/UX Pro Max moved to `b3e87f8`: its React security rule named a version that is no longer safe. Impeccable moved to `dfc1d23`, with no change to the installed files. Taste still stays at `12af471`.
+- Two behaviour tests were written and not run: `long-project-keeps-requests` and `rename-live-column-in-steps`.
+- Payslip and payroll examples in the guides became invoice examples.
+- Measured again: 40 names and descriptions about 3,600 tokens per conversation, all companion SKILL.md files about 124,000.
+- Checked on Windows: unit tests, consistency, package check, plugin validation (passes with warnings), links between documents, a fresh install of all 39 by the installer, and an update from the previous 39: two added, two reported as no longer required and left in place.
+- Not checked: the new rules, the shortened-conversation reminder or the two new companions in a real conversation or a website build, a plugin install or update of this version, other hosts, or the behaviour tests in `evals/`.
+
 ### Four companions added, one replaced, 25 December 2026
 
 Now 39 companions from 17 repositories.

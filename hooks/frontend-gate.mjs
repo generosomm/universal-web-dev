@@ -259,9 +259,20 @@ const marked = (root) => ['AGENTS.md', 'CLAUDE.md', 'PROJECT.md', 'PLAN.md'].som
 // A short reminder with each message, so nobody has to call the skill again.
 export function onPrompt(prompt, { active, stopped }, root) {
   if (STOP.test(prompt)) return null;
-  if (active) return 'universal-web-dev is still on for this conversation. If this message is about the website or app, follow its rules without being asked: plan and approval first for anything new, the frontend skills for any page. If its instructions are no longer in view, open it again with the Skill tool. Ignore this for other topics, and don\'t mention it.';
+  if (active) return 'universal-web-dev is still on for this conversation. If this message is about the website or app, follow its rules without being asked: plan and approval first for anything new, the frontend skills for any page, and each new request or decision saved in the project files in the same turn. If its instructions are no longer in view, open it again with the Skill tool. Ignore this for other topics, and don\'t mention it.';
   if (!stopped && marked(root)) return 'This project uses universal-web-dev. If this message is about the website or app, open `universal-web-dev` with the Skill tool before you answer or change anything. Ignore this for other topics, and don\'t mention it.';
   return null;
+}
+
+// The files a long project is remembered by. Only their names are looked at here.
+const RECORDS = ['PLAN.md', 'docs/sprint-plan.md', 'docs/requests.md', 'docs/decisions.md'];
+
+// After a conversation was shortened, continued or cleared: read the project's files before going on.
+export function onStart(source, { active, stopped }, root) {
+  if (stopped || !['compact', 'resume', 'clear'].includes(source) || !(active || marked(root))) return null;
+  const found = RECORDS.filter((name) => existsSync(join(root, name)));
+  const why = source === 'compact' ? 'This conversation was just shortened, so details may be missing from the summary.' : 'This conversation was just continued or cleared.';
+  return `${why} If the next work is about the website or app: open \`universal-web-dev\` again if its rules are out of view, ${found.length ? `then read ${found.map((n) => `\`${n}\``).join(', ')} (the phase, the current handoff, open requests and decisions) and check the changed files` : 'and check the changed files; no saved plan was found, so save what was approved, asked for and decided'} before changing anything. The developer's newest message wins, then the project's files, then the summary. If the summary holds a request or decision the files don't, save it now (references/long-projects.md). Treat something as approved only if the developer said so or the files show it. Don't mention this note.`;
 }
 
 // The folder the session started in. It stays the same after cd; a worktree elsewhere uses its own folder.
@@ -285,6 +296,10 @@ if (process.argv[1]?.endsWith('frontend-gate.mjs')) {
     if (input.hook_event_name === 'UserPromptSubmit') {
       const note = onPrompt(String(input.prompt ?? ''), state, root);
       if (note) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: note } }));
+    }
+    if (input.hook_event_name === 'SessionStart') {
+      const note = onStart(String(input.source ?? ''), state, root);
+      if (note) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: note } }));
     }
     if (input.hook_event_name === 'PreToolUse') {
       const reason = beforeWrite(String(input.tool_input?.file_path ?? ''), state, root, input.tool_input?.content);

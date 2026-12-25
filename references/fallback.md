@@ -76,6 +76,14 @@ Follow the [folder map](project-bootstrap.md#folder-map) and [true records](proj
 
 Agree on inputs, outputs and errors before writing code. Use one error format everywhere, check input where it enters the server, page every list, and add fields instead of changing them. Anything that charges, sends or saves takes a repeat key that the database enforces as unique, and a timeout counts as "unknown", not "failed".
 
+## Changing what is already in use (`deprecation-and-migration`)
+
+Never rename or remove in one step. Add the new column, address or version next to the old one, make the code write both, copy old records in batches, switch reading to the new one, and remove the old one in a later release once nothing uses it. Back up first, try the way back, and test old code against the new shape.
+
+## Official docs first (`source-driven-development`)
+
+Read the exact version from the lockfile, open the official page for the part being written, and follow it instead of memory. Name the page in the reply. If the docs and the project disagree, show both and ask. Say "unchecked" for anything not confirmed.
+
 ## Speed and search (`performance`, `core-web-vitals`, `seo-aeo-best-practices`)
 
 Measure before changing: one throttled phone load of each main route, then fix the largest measured cost first (hero image, blocking scripts, fonts, layout shifts). For search, use the "Found and shared" items in [the readiness score](readiness-score.md#categories-and-items).

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img src=".github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: your AI builds your website, then checks it's safe to launch. Same request, two checkouts: without the skill the shopper sets the price; with it the server does.">
+  <img src=".github/assets/banner-light.svg" width="100%" alt="Universal Web Dev: make your AI-built website safe to launch. Same request, two checkouts: without the skill the shopper sets the price; with it the server does.">
 </picture>
 
 <br>
@@ -22,32 +22,94 @@
 
 ---
 
-### A free skill that helps your AI build websites you can actually launch
+### Make your AI-built website safe to launch
 
-If you've asked an AI to build a website, you've probably seen the result: a centred headline, three icon cards and a soft gradient. It also tends to skip the boring parts that make a site ready to launch, like colour contrast, phone layouts, broken links and secrets left in the browser.
+Universal Web Dev is a free add-on for AI coding tools like Claude Code. It plans your website with you, builds it one working part at a time, and won't call it ready until everything it needs is set up and tested.
 
-Universal Web Dev is one free skill you add to your coding assistant. It routes each task to relevant guidance from 39 pinned community skills. Start with a simple idea: it talks it through with you, giving choices at every question, then shows a blueprint of the whole site (pages, design options, features, SEO, hosting, database, costs) and builds nothing until you approve it. Then it builds features with recorded verification. Ask for a **Launch Readiness Score** to see checked results, coverage and unresolved launch work.
+**Plan** → **Design** → **Set up** → **Build** → **Launch.** It asks one question at a time, with good answers ready, and builds nothing until you approve the plan. For each task it picks the few skills that help from 39 pinned community skills.
 
-It supports portfolios, landing pages, shops, booking systems, dashboards and full-stack apps across stacks. It preserves your existing technology and can recommend a suitable default if you want it to choose. Unfamiliar platforms need current documentation and actual verification; no skill guarantees every feature or platform.
+It supports portfolios, landing pages, shops, booking systems, dashboards and full-stack apps across stacks. It keeps the technology you already use and can recommend a suitable default if you want it to choose. Unfamiliar platforms need current documentation and actual verification; no skill guarantees every feature or platform.
 
 **New to skills?** A skill is a folder of instructions your coding assistant reads when a task needs it. Until then, your assistant only sees each skill's short description, so installing many of them costs very little. The [FAQ](#faq) has the numbers.
 
-### The same café, with and without it
+### Same AI, same request
 
-One brief, one AI, two websites. Nobody edited either one.
+One café, one brief, two websites. Nobody edited either one. [Slide between them on the website →](https://uwd.generosomm.dev)
 
 <table>
-<tr><th width="50%">Without the skill</th><th width="50%">With Universal Web Dev</th></tr>
+<tr><th width="50%">Without the skill</th><th width="50%">With the skill</th></tr>
 <tr>
-<td><a href="https://uwd.generosomm.dev/compare/"><img src=".github/assets/cafe-without.jpg" alt="The café home page built without the skill: cream background, the name on the left and an arched photo on the right"></a></td>
-<td><a href="https://uwd.generosomm.dev/compare/"><img src=".github/assets/cafe-with.jpg" alt="The café home page built with the skill: a full-width photo with the café name set large over it"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/cafe/"><img src="https://uwd.generosomm.dev/shots/slide-cafe-without-d.webp" alt="The café home page, built without the skill"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/cafe/"><img src="https://uwd.generosomm.dev/shots/slide-cafe-with-d.webp" alt="The café home page, built with the skill"></a></td>
 </tr>
 <tr><td>Picked one design and built it</td><td>Showed three designs and waited for a pick</td></tr>
-<tr><td>Phone speed 93, accessibility 100</td><td>Phone speed 93, accessibility 100</td></tr>
-<tr><td>3 minutes, about $0.57 of AI usage</td><td>11 minutes, about $1.85 of AI usage</td></tr>
+<tr><td>Phone speed 93, accessibility 100</td><td>Phone speed 100, accessibility 100</td></tr>
+<tr><td>3 minutes, about $0.57 of AI usage</td><td>9 minutes, about $1.72 of AI usage</td></tr>
 </table>
 
-This is one example, built with Claude Sonnet 5.5 on 22 December 2026 after eight practice rounds that we used to improve the skill. **[Open both sites and read what changed in each round →](https://uwd.generosomm.dev/compare/)**
+Built with Claude Sonnet 5.5, measured on 23 December 2026. The skill was improved over ten rounds of this café, so the comparison isn't even. **[Open both sites and read every round →](https://uwd.generosomm.dev/compare/cafe/)**
+
+<details>
+<summary><strong>Four more businesses: a clinic, a shop, a solar installer and a stock system</strong></summary>
+
+<br>
+
+<table>
+<tr><th width="50%">Without the skill</th><th width="50%">With the skill</th></tr>
+<tr>
+<td><a href="https://uwd.generosomm.dev/compare/clinic/"><img src="https://uwd.generosomm.dev/shots/slide-clinic-without-d.webp" alt="Clinic, built without the skill"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/clinic/"><img src="https://uwd.generosomm.dev/shots/slide-clinic-with-d.webp" alt="Clinic, built with the skill"></a></td>
+</tr>
+<tr><td colspan="2"><b>Clinic.</b> Both passed our ten checks, such as refusing a wrong phone number. With the skill it took 5 minutes, not 2.</td></tr>
+<tr>
+<td><a href="https://uwd.generosomm.dev/compare/shop/"><img src="https://uwd.generosomm.dev/shots/slide-shop-without-d.webp" alt="Shop, built without the skill"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/shop/"><img src="https://uwd.generosomm.dev/shots/slide-shop-with-d.webp" alt="Shop, built with the skill"></a></td>
+</tr>
+<tr><td colspan="2"><b>Shop.</b> Without the skill, the page slides sideways on a small tablet. With it, the shop took 6 minutes to build, not 2.</td></tr>
+<tr>
+<td><a href="https://uwd.generosomm.dev/compare/solar/"><img src="https://uwd.generosomm.dev/shots/slide-solar-without-d.webp" alt="Solar, built without the skill"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/solar/"><img src="https://uwd.generosomm.dev/shots/slide-solar-with-d.webp" alt="Solar, built with the skill"></a></td>
+</tr>
+<tr><td colspan="2"><b>Solar.</b> This one goes to plain Claude: it passed all ten checks. With the skill, an empty box got no message, so it passed nine.</td></tr>
+<tr>
+<td><a href="https://uwd.generosomm.dev/compare/stock/"><img src="https://uwd.generosomm.dev/shots/slide-stock-without-d.webp" alt="Stock system, built without the skill"></a></td>
+<td><a href="https://uwd.generosomm.dev/compare/stock/"><img src="https://uwd.generosomm.dev/shots/slide-stock-with-d.webp" alt="Stock system, built with the skill"></a></td>
+</tr>
+<tr><td colspan="2"><b>Stock system.</b> Both passed our ten checks, such as never selling more than there is. With the skill it took 5 minutes, not 2.</td></tr>
+</table>
+
+All five businesses are made up. [See the prompts, plans and results](https://uwd.generosomm.dev/compare/).
+
+</details>
+
+### Ready means all of this
+
+Before launch, your AI goes through this list, tests each part and tells you what's left. While something your site needs is missing, the answer is "not yet".
+
+| | |
+| --- | --- |
+| **Your address works.** The domain opens the site over https, and old links still lead somewhere. | **Messages and orders arrive.** One real test of every form and email, checked in the inbox that has to answer it. |
+| **Nobody can change a price.** The server sets every total. Paying twice by accident makes one order. | **Private pages stay private.** A stranger, or another customer, tries to open a record and is refused. |
+| **No keys left in the open.** Live keys sit on the server. Test keys and filler text are gone. | **You can undo a bad day.** A backup was restored once, and you know how to go back to the last version. |
+| **Someone gets told.** A test error really reaches a person, by name. | **It works for real people.** Phones, keyboards, readable text and speed are tested, with real content in place. |
+| **Policies and search are ready.** The privacy page matches what the site does. Titles, sitemap and share image are in. | **Everything is in your name.** Domain, hosting, email and payments, with renewal dates written down. |
+
+We asked Claude Haiku if an online cake shop was safe to launch. With the skill, 3 of 3 answers covered this setup. Without it, 0 of 3. It is our own list, so plain Claude couldn't know all of it. No check can promise that a site will never be hacked; this one tells you what was tested and what wasn't.
+
+### Real sites, live today
+
+<table>
+<tr>
+<td width="33%"><a href="https://asinta-272f8.web.app/"><img src="https://uwd.generosomm.dev/shots/asinta-800.webp" alt="ASINTA"></a><br><b>ASINTA</b><br>Capstone</td>
+<td width="33%"><a href="https://nails-by-sharlin.vercel.app/"><img src="https://uwd.generosomm.dev/shots/nails-800.webp" alt="Nails by Sharline"></a><br><b>Nails by Sharline</b><br>Local business</td>
+<td width="33%"><a href="https://mw-redesign-proposal.vercel.app/"><img src="https://uwd.generosomm.dev/shots/modernway-800.webp" alt="Modern Way Redesign"></a><br><b>Modern Way Redesign</b><br>Client proposal</td>
+</tr>
+<tr>
+<td width="33%"><a href="https://ayospapel.vercel.app/"><img src="https://uwd.generosomm.dev/shots/ayospapel-800.webp" alt="AyosPapel"></a><br><b>AyosPapel</b><br>Client proposal</td>
+<td width="33%"><a href="https://generosomm.dev/"><img src="https://uwd.generosomm.dev/shots/portfolio-800.webp" alt="generosomm.dev"></a><br><b>generosomm.dev</b><br>Portfolio</td>
+<td width="33%"><a href="https://msc-poison-game.vercel.app/"><img src="https://uwd.generosomm.dev/shots/msc-800.webp" alt="MSC Poison Answer Game"></a><br><b>MSC Poison Answer Game</b><br>Event game</td>
+</tr>
+</table>
 
 <br>
 
@@ -67,9 +129,9 @@ Your assistant installs this skill and its 39 required companion skills (Impecca
 
 - **Updating later?** Send the same message. Skills in your skills folder that you edited or installed another way are kept and listed in the report, never overwritten.
 - **Want a smaller setup?** Say "core skills" instead of "all of its skills".
-- **In Claude Code,** a first install uses the plugin. It adds one small check of its own, which keeps the skill on after its first use and makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-automatic-check-plugin-route-only).
+- **In Claude Code,** a first install uses the plugin. It adds one small check of its own, which keeps the skill on after its first use, reminds it to re-read the project's records after a long chat is shortened, and makes sure the frontend skills are used before a page is written. It only reads, sends nothing, and [can be turned off](INSTALL.md#the-automatic-check-plugin-route-only).
 - **In other tools,** it copies the skills into that tool's skills folder. The published tests ran in Claude Code; the other tools aren't tested yet.
-- **What it costs:** the skill names and descriptions add about 3,500 tokens to each session; a skill's full instructions load only when a task needs it.
+- **What it costs:** the skill names and descriptions add about 3,600 tokens to each session; a skill's full instructions load only when a task needs it.
 
 <details>
 <summary><strong>Prefer to type the Claude Code commands?</strong></summary>
@@ -115,6 +177,10 @@ The installer never runs code from the skills it downloads. It keeps a backup wh
 **Only the help a task needs.** Fixing a typo loads nothing extra and a bug loads the debugging skill. The big design manuals load for new pages, not for every edit.
 
 **Clear feature status.** Each promised outcome carries implementation mode and verification evidence. A demo form, local test and delivered email are different results. Missing credentials or browser tools stay visible, with the next step to finish. The launch checklist fits the site's actual needs.
+
+**A project that stays organized.** The README keeps a map of the folders, logs are written along with each feature and tested by breaking it once on purpose, and the documents are updated when the code changes.
+
+**A project that remembers.** Every AI tool forgets parts of a long chat. So the AI is told to save each request, correction and decision in the project's own files as you say it, with a list that shows what is done, what is open and the proof. After a break or a very long chat, it is told to read those files first. In Claude Code, the plugin reminds it to do so whenever a chat was shortened.
 
 **A workflow for client work.** From the first brief to the handover, it tracks which phase the project is in, sorts client feedback into bugs, small adjustments and new requests, and drafts the brief, change requests and handover pack for you to send. See [building for a client](#building-for-a-client).
 
@@ -203,7 +269,7 @@ A token is a small piece of text, roughly four characters, and it's what AI tool
 | A client brief, feedback round, change request or handover | the client workflow and its templates | code for requests the client hasn't approved |
 | A WordPress, Shopify or Laravel project | an offer to add that platform's official skill pack | packs for stacks you don't use |
 
-All the routing lives in [SKILL.md](SKILL.md), about 13 KB.
+All the routing lives in [SKILL.md](SKILL.md), about 27 KB.
 
 ### What gets checked before launch
 
@@ -360,7 +426,7 @@ fix the bugs, and draft change requests for the rest.
 
 All 39 skills are listed below by their real names, the ones you'll see in your assistant and in [SKILL.md](SKILL.md). You don't have to call them yourself: describe what you want in everyday words and Universal Web Dev picks the right ones for each task, except the two marked "only when you ask".
 
-They come from 17 projects. Most projects add one skill, while [Superpowers](https://github.com/obra/superpowers) adds 13, [Emil's skills](https://github.com/emilkowalski/skills) adds 5, [Agent Skills](https://github.com/addyosmani/agent-skills) adds 4 and [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) adds 3.
+They come from 17 projects. Most projects add one skill, while [Superpowers](https://github.com/obra/superpowers) adds 11, [Emil's skills](https://github.com/emilkowalski/skills) adds 5, [Agent Skills](https://github.com/addyosmani/agent-skills) adds 6 and [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) adds 3.
 
 All 39 companion skills are required, and both install routes install them all, including the full Impeccable launcher. The profile shown for each skill is only a grouping. Installed skills stay unloaded until a task needs them.
 
@@ -374,15 +440,13 @@ From [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent. Profil
 | 2 | `writing-plans` | Breaks a big build into small steps, each with the files to touch and how to test it, so you can review the plan before any code is written. | A build big enough to need several sprints |
 | 3 | `executing-plans` | Works through a written plan one step at a time, runs the checks for each step, and stops to ask when something doesn't match the plan. | Carrying out a plan in the same conversation |
 | 4 | `subagent-driven-development` | Gives each step of a plan to a fresh helper AI (a subagent), then reviews what it hands back before moving on. Each helper starts clean, so mistakes don't pile up. | Carrying out a plan, if your assistant can run helpers |
-| 5 | `dispatching-parallel-agents` | Sends several helpers to work at the same time on jobs that don't depend on each other, like fixing three unrelated bugs. | Separate tasks, if your assistant can run helpers |
-| 6 | `test-driven-development` | Writes a test that fails first, then writes just enough code to make it pass. You end up with proof that the feature works, and a test that catches it if it breaks later. | Any change to how the site behaves |
-| 7 | `systematic-debugging` | Finds what is actually causing a bug before touching code: reproduce it, trace it, test one idea at a time. No guessing and no piling fixes on top of each other. | A bug or a failing test |
-| 8 | `verification-before-completion` | Runs the real checks and reads the results before saying "done", "fixed" or "passing". If something wasn't checked, it says so. | The final check, and every release |
-| 9 | `requesting-code-review` | Asks a reviewer (often a helper AI) to look over the changes against the plan and flag problems before they're merged. | Before merging work |
-| 10 | `receiving-code-review` | Checks that each piece of review feedback is correct before acting on it, and pushes back on suggestions that would make things worse. | When review feedback comes in |
-| 11 | `using-git-worktrees` | Makes a separate working copy of the project on its own branch, so experiments never touch your main files. | Risky or experimental work |
-| 12 | `finishing-a-development-branch` | Wraps up finished work: confirms the tests pass, then offers to merge it, open a pull request, keep it, or throw it away. | When a piece of work is done |
-| 13 | `using-superpowers` | Teaches your assistant how to find the skills above and when to use them. | Loaded by Superpowers itself |
+| 5 | `test-driven-development` | Writes a test that fails first, then writes just enough code to make it pass. You end up with proof that the feature works, and a test that catches it if it breaks later. | Any change to how the site behaves |
+| 6 | `systematic-debugging` | Finds what is actually causing a bug before touching code: reproduce it, trace it, test one idea at a time. No guessing and no piling fixes on top of each other. | A bug or a failing test |
+| 7 | `verification-before-completion` | Runs the real checks and reads the results before saying "done", "fixed" or "passing". If something wasn't checked, it says so. | The final check, and every release |
+| 8 | `requesting-code-review` | Asks a reviewer (often a helper AI) to look over the changes against the plan and flag problems before they're merged. | Before merging work |
+| 9 | `receiving-code-review` | Checks that each piece of review feedback is correct before acting on it, and pushes back on suggestions that would make things worse. | When review feedback comes in |
+| 10 | `using-git-worktrees` | Makes a separate working copy of the project on its own branch, so experiments never touch your main files. | Risky or experimental work |
+| 11 | `finishing-a-development-branch` | Wraps up finished work: confirms the tests pass, then offers to merge it, open a pull request, keep it, or throw it away. | When a piece of work is done |
 
 ### Writing code and copy
 
@@ -390,10 +454,10 @@ Profile: `core`.
 
 | # | Skill | What it does, in plain words | Used when |
 | --- | --- | --- | --- |
-| 14 | `ponytail` | Makes the smallest change that fully solves the task. No extra files, libraries, settings or features you didn't ask for, and a short explanation you can read in one go. From [Ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert. | Writing or changing code |
-| 15 | `humanizer` | Rewrites text that sounds like a chatbot so it sounds like a person. It removes stock phrases, filler and overblown claims, and keeps your facts. From [Humanizer](https://github.com/blader/humanizer) by Siqi Chen. | Headlines, intros, about text or button labels need a rewrite |
-| 16 | `copywriting` | Writes page text from scratch (homepage, services, pricing) from what you told it, with clear claims and no AI-sounding phrases. It leaves placeholders for facts it doesn't have. From [Marketing Skills](https://github.com/coreyhaines31/marketingskills) by Corey Haines. | New pages that need text |
-| 17 | `documentation-and-adrs` | Keeps the project's documents useful: a README that really starts the project, the reasons behind big decisions, and a check for documents older than the code they describe. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | Setting up the project folder, big decisions, and before handover |
+| 12 | `ponytail` | Makes the smallest change that fully solves the task. No extra files, libraries, settings or features you didn't ask for, and a short explanation you can read in one go. From [Ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert. | Writing or changing code |
+| 13 | `humanizer` | Rewrites text that sounds like a chatbot so it sounds like a person. It removes stock phrases, filler and overblown claims, and keeps your facts. From [Humanizer](https://github.com/blader/humanizer) by Siqi Chen. | Headlines, intros, about text or button labels need a rewrite |
+| 14 | `copywriting` | Writes page text from scratch (homepage, services, pricing) from what you told it, with clear claims and no AI-sounding phrases. It leaves placeholders for facts it doesn't have. From [Marketing Skills](https://github.com/coreyhaines31/marketingskills) by Corey Haines. | New pages that need text |
+| 15 | `documentation-and-adrs` | Keeps the project's documents useful: a README that really starts the project, the reasons behind big decisions, and a check for documents older than the code they describe. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | Setting up the project folder, big decisions, and before handover |
 
 ### Planning the site and its design
 
@@ -401,11 +465,11 @@ Profile: `core`.
 
 | # | Skill | What it does, in plain words | Used when |
 | --- | --- | --- | --- |
-| 18 | `information-architecture` | Plans the pages, the menu, the order of content on each page, the steps visitors take, and the web addresses, before any design. From [Designer Skills](https://github.com/julianoczkowski/designer-skills) by Julian Oczkowski. | The blueprint of a new site or a redesign |
-| 19 | `design-taste-frontend` | Also called Taste. Picks a design direction for a public page (layout, fonts, colours, photos) from a library of researched styles, then checks the page in a real browser against a list of generic AI looks and fixes what it finds. From [Taste](https://github.com/Leonxlnx/taste-skill) by Leonxlnx. | A new landing page, marketing page or portfolio |
-| 20 | `frontend-design` | Sets a clear visual direction for app screens, where being easy to use matters more than flair: type, spacing, colour and layout that don't look like a template. From [Frontend Design](https://github.com/anthropics/skills) by Anthropic. | A new dashboard, admin area or app screen |
-| 21 | `ui-ux-pro-max` | A searchable library of UX rules, colour palettes, font pairings, chart types and tips for each framework. Your assistant looks up just the answer it needs instead of reading the whole thing. From [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by Next Level Builder. | A focused design question |
-| 22 | `impeccable` | A final design review. It checks spacing, type, colour, contrast, accessibility and states like hover, loading and error, then polishes what needs it. From [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus. | Once, at the end of a design task |
+| 16 | `information-architecture` | Plans the pages, the menu, the order of content on each page, the steps visitors take, and the web addresses, before any design. From [Designer Skills](https://github.com/julianoczkowski/designer-skills) by Julian Oczkowski. | The blueprint of a new site or a redesign |
+| 17 | `design-taste-frontend` | Also called Taste. Picks a design direction for a public page (layout, fonts, colours, photos) from a library of researched styles, then checks the page in a real browser against a list of generic AI looks and fixes what it finds. From [Taste](https://github.com/Leonxlnx/taste-skill) by Leonxlnx. | A new landing page, marketing page or portfolio |
+| 18 | `frontend-design` | Sets a clear visual direction for app screens, where being easy to use matters more than flair: type, spacing, colour and layout that don't look like a template. From [Frontend Design](https://github.com/anthropics/skills) by Anthropic. | A new dashboard, admin area or app screen |
+| 19 | `ui-ux-pro-max` | A searchable library of UX rules, colour palettes, font pairings, chart types and tips for each framework. Your assistant looks up just the answer it needs instead of reading the whole thing. From [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by Next Level Builder. | A focused design question |
+| 20 | `impeccable` | A final design review. It checks spacing, type, colour, contrast, accessibility and states like hover, loading and error, then polishes what needs it. From [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus. | Once, at the end of a design task |
 
 ### Feel and finishing touches
 
@@ -413,11 +477,11 @@ From [Emil's skills](https://github.com/emilkowalski/skills) by Emil Kowalski. P
 
 | # | Skill | What it does, in plain words | Used when |
 | --- | --- | --- | --- |
-| 23 | `emil-design-eng` | Polishes how things feel to use: animation timing, hover and press states, gestures, and the small details people notice without knowing why. | Buttons, menus, transitions or motion |
-| 24 | `break-ui` | Fills a screen with worst-case content (very long names, empty lists, huge numbers, emoji, other languages) and reports everything that breaks, with a fix for each. | Before launch, on the main screens |
-| 25 | `mobile-native` | Fixes the small things that make a website feel wrong on a phone, like inputs that zoom the page, sticky hover effects, or content hidden under the notch. | Before launch |
-| 26 | `prototype` | Builds several genuinely different versions of a piece of UI and lets you flip between them, so you can keep the one that feels right. | Only when you ask; it may suggest it when the look is undecided |
-| 27 | `pick-ui-library` | Recommends a proven, ready-made library for things like charts, code inputs, toasts or drag and drop, so they aren't built from scratch. | Only when you ask; it may suggest it before building one of these by hand |
+| 21 | `emil-design-eng` | Polishes how things feel to use: animation timing, hover and press states, gestures, and the small details people notice without knowing why. | Buttons, menus, transitions or motion |
+| 22 | `break-ui` | Fills a screen with worst-case content (very long names, empty lists, huge numbers, emoji, other languages) and reports everything that breaks, with a fix for each. | Before launch, on the main screens |
+| 23 | `mobile-native` | Fixes the small things that make a website feel wrong on a phone, like inputs that zoom the page, sticky hover effects, or content hidden under the notch. | Before launch |
+| 24 | `prototype` | Builds several genuinely different versions of a piece of UI and lets you flip between them, so you can keep the one that feels right. | Only when you ask; it may suggest it when the look is undecided |
+| 25 | `pick-ui-library` | Recommends a proven, ready-made library for things like charts, code inputs, toasts or drag and drop, so they aren't built from scratch. | Only when you ask; it may suggest it before building one of these by hand |
 
 ### Testing, speed, access and search
 
@@ -425,19 +489,21 @@ Profile: `core`.
 
 | # | Skill | What it does, in plain words | Used when |
 | --- | --- | --- | --- |
-| 28 | `webapp-testing` | Opens your site in a real browser with Playwright, clicks through flows, takes screenshots and reads console errors. Needs Python Playwright; without it, it reports that the browser check didn't run. From [Anthropic's skills](https://github.com/anthropics/skills). | Checking a flow, an audit, or before saying "done" |
-| 29 | `playwright-best-practices` | Writes browser tests that stay in your project and run again after every change: sign in, pay, book, upload, on phone sizes too. It also helps fix tests that fail only sometimes. From [Playwright Best Practices](https://github.com/currents-dev/playwright-best-practices-skill) by Currents. | Flows that must never break, such as login and checkout |
-| 30 | `ci-cd-and-automation` | Sets up checks that run by themselves on every change, so a broken build or failing test is caught before it goes live. Automatic deploys and repository settings still need your yes. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | A project kept on GitHub or a similar service |
-| 31 | `performance` | Makes pages load faster: measures first, then fixes the biggest cost, such as a heavy image, blocking script or slow font. From [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) by Addy Osmani. | A page feels slow, or an audit measures it as slow |
-| 32 | `core-web-vitals` | Fixes Google's three page-experience scores: how fast the main content appears (LCP), how fast the page reacts (INP) and how much it jumps around (CLS). From the same project. | A Core Web Vitals score is poor |
-| 33 | `accessibility` | Checks that everyone can use the site, including people who use a keyboard, a screen reader or zoom: labels, contrast, focus and headings, against WCAG 2.2. From the same project. | Before launch, and when you ask if everyone can use it |
-| 34 | `seo-aeo-best-practices` | Gets pages found by search engines and quoted by AI answers: titles, structured data, sitemaps, and content written to be cited. From [Sanity's agent toolkit](https://github.com/sanity-io/agent-toolkit). | Search visibility, structured data, or the "Found and shared" part of an audit |
+| 26 | `webapp-testing` | Opens your site in a real browser with Playwright, clicks through flows, takes screenshots and reads console errors. Needs Python Playwright; without it, it reports that the browser check didn't run. From [Anthropic's skills](https://github.com/anthropics/skills). | Checking a flow, an audit, or before saying "done" |
+| 27 | `playwright-best-practices` | Writes browser tests that stay in your project and run again after every change: sign in, pay, book, upload, on phone sizes too. It also helps fix tests that fail only sometimes. From [Playwright Best Practices](https://github.com/currents-dev/playwright-best-practices-skill) by Currents. | Flows that must never break, such as login and checkout |
+| 28 | `ci-cd-and-automation` | Sets up checks that run by themselves on every change, so a broken build or failing test is caught before it goes live. Automatic deploys and repository settings still need your yes. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | A project kept on GitHub or a similar service |
+| 29 | `performance` | Makes pages load faster: measures first, then fixes the biggest cost, such as a heavy image, blocking script or slow font. From [Web Quality Skills](https://github.com/addyosmani/web-quality-skills) by Addy Osmani. | A page feels slow, or an audit measures it as slow |
+| 30 | `core-web-vitals` | Fixes Google's three page-experience scores: how fast the main content appears (LCP), how fast the page reacts (INP) and how much it jumps around (CLS). From the same project. | A Core Web Vitals score is poor |
+| 31 | `accessibility` | Checks that everyone can use the site, including people who use a keyboard, a screen reader or zoom: labels, contrast, focus and headings, against WCAG 2.2. From the same project. | Before launch, and when you ask if everyone can use it |
+| 32 | `seo-aeo-best-practices` | Gets pages found by search engines and quoted by AI answers: titles, structured data, sitemaps, and content written to be cited. From [Sanity's agent toolkit](https://github.com/sanity-io/agent-toolkit). | Search visibility, structured data, or the "Found and shared" part of an audit |
 
 ### Data, backend and security
 
 | # | Skill | What it does, in plain words | Used when |
 | --- | --- | --- | --- |
-| 35 | `api-and-interface-design` | Rules for a dependable API, the part of your app that other code talks to: clear errors, paging, changes that don't break what already uses it, and repeats that don't charge or save twice. Profile: `core`. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | Designing an API |
+| 33 | `api-and-interface-design` | Rules for a dependable API, the part of your app that other code talks to: clear errors, paging, changes that don't break what already uses it, and repeats that don't charge or save twice. Profile: `core`. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | Designing an API |
+| 34 | `deprecation-and-migration` | Changes something people already use without breaking it: rename a database column, replace an old API, remove an old page. It adds the new, moves everything over, then removes the old, and each step can be undone until the last. Profile: `core`. From the same project. | Changing or removing anything on a live site |
+| 35 | `source-driven-development` | Reads the official documentation for the exact version your project uses before writing the code, and tells you which page it followed, so old habits don't slip in. Profile: `core`. From the same project. | Code that depends on a framework, library or cloud service |
 | 36 | `observability-and-instrumentation` | Writes the logs while a feature is being built, then breaks it on purpose to prove the logs show why. Adds alerts for bigger systems. Profile: `core`. From [Agent Skills](https://github.com/addyosmani/agent-skills) by Addy Osmani. | Any feature with server code |
 | 37 | `database-schema-designer` | Plans the tables and how your data connects (customers, orders, bookings) for the database chosen in the blueprint, with the right keys, rules and indexes. Profile: `backend`. From [Agent Toolkit](https://github.com/softaworks/agent-toolkit) by softaworks. | Any site that stores data |
 | 38 | `supabase-postgres-best-practices` | Rules for Postgres databases: tables, migrations, queries, indexes, and RLS (row-level security, which controls which rows each user is allowed to see). Profile: `postgres`. From [Postgres Best Practices](https://github.com/supabase/agent-skills) by Supabase. | Any Postgres database work |
@@ -445,7 +511,7 @@ Profile: `core`.
 
 Also recommended, but not installed or pinned: components and icons from FeralUI, Motion Primitives, Magic UI, Cult UI, Animata, React Bits, Animate UI, Sonner, Lucide, lucide-animated, itshover, Tabler and Phosphor. Your AI adds them only when a project wants them, restyled to match the site's design. See [component sources](references/component-sources.md) for the rules and [credits](CREDITS.md#referenced-not-installed) for authors and licenses.
 
-Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0, and `api-design-principles` was later replaced by `api-and-interface-design`; with the installer (skills-folder) route, copies you already have stay installed and are reported as "no longer required"; with the Claude Code plugin, updating switches them off, and [INSTALL.md](INSTALL.md) has the commands to remove them. Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
+Former companions `caveman`, `security-best-practices` and `writing-skills` were removed in 1.1.0, `api-design-principles` was later replaced by `api-and-interface-design`, and `using-superpowers` and `dispatching-parallel-agents` were dropped because this skill's own rules do their job; with the installer (skills-folder) route, copies you already have stay installed and are reported as "no longer required"; with the Claude Code plugin, updating switches them off, and [INSTALL.md](INSTALL.md) has the commands to remove them. Some skills we looked at were left out because they overlap the ones above, touch your browser logins, send your work to other services, or have no license. [More skills](references/more-skills.md) lists them with the reasons, so your AI can suggest a safe one when a project needs it.
 
 <br>
 
@@ -516,9 +582,9 @@ Installed skills still have discovery overhead. The host initially sees metadata
 
 | What | Tokens | When |
 | --- | --- | --- |
-| Every skill description (the companions plus this one) | about 3,500 | Initial discovery; names, paths and host formatting add overhead |
-| This skill's routing | about 6,500 (SKILL.md is about 26 KB) | Once when selected in a conversation; reuse loaded context |
-| Every pinned upstream skill's full instructions added up | about 121,000 (every SKILL.md, without its reference files) | Not a normal task budget: only relevant techniques and references should load |
+| Every skill description (the companions plus this one) | about 3,600 | Initial discovery; names, paths and host formatting add overhead |
+| This skill's routing | about 6,900 (SKILL.md is about 27 KB) | Once when selected in a conversation; reuse loaded context |
+| Every pinned upstream skill's full instructions added up | about 124,000 (every SKILL.md, without its reference files) | Not a normal task budget: only relevant techniques and references should load |
 
 A typo loads nothing extra. A new landing page loads Taste and, at the end, Impeccable. Backend and Postgres guidance stay unloaded on a static site. `Prototype` and `Pick UI Library` load only when you invoke them yourself, in assistants that honour that setting, such as Claude Code.
 

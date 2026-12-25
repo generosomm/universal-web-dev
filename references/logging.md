@@ -30,7 +30,7 @@ A business system usually needs both. Audit rows are saved together with the cha
 
 - Time with time zone, level, environment and release version.
 - A **request ID**: created at the start of each request, added to every line, passed on to background jobs and calls to other services, and shown to the user on the error page ("Something went wrong. Reference: 7F3K"). One search then shows the whole story.
-- The event in fixed words (`payslip.generate.failed`), with details as separate fields: user ID, company ID, record ID, how long it took, error type.
+- The event in fixed words (`invoice.generate.failed`), with details as separate fields: user ID, company ID, record ID, how long it took, error type.
 - One line per event, in a structured format such as JSON, set up in one shared place.
 
 Levels: **error** means someone must look; **warning** means odd but handled; **info** means a business step finished; **debug** is for local work only. A wrong password or a missing form field is not an error.

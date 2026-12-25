@@ -22,6 +22,7 @@ DESIGN.md
 docs/
   sprint-plan.md
   testing.md
+  requests.md
   sprints/
     S01.md
 tests/
@@ -44,6 +45,7 @@ These case-sensitive names are defaults for expanded mode. If the user specifies
 | docs/sprint-plan.md | Whole agreed MVP as ordered, dependency-aware vertical slices; the single status ledger and current handoff | Detailed implementation logs |
 | docs/testing.md | Real test commands, test-discovery layout, environments and overall verification expectations | Copies of every test result |
 | docs/sprints/S01.md | Sprint goal, scope, acceptance checklist, changes, verification evidence and next action | Repeated global specs |
+| docs/requests.md | Everything asked for along the way, with its status and proof ([request list](long-projects.md#the-request-list)) | The conversation itself, private data |
 | tests/sprints/S01/README.md | Acceptance-to-test map, how to run, coverage gaps | Claims that planned tests passed |
 
 Prefer roughly 100-250 words per root brief, 150-300 per sprint record, and a short tracker table. These are editing targets, not limits that remove critical rules. Link instead of repeating. When setup or a decision is unknown, write "pending" with the needed decision; verify commands after the runtime is scaffolded.
@@ -131,6 +133,7 @@ Planning records grow under deadline pressure until nobody, human or AI, reads t
 | Each other root brief (PROJECT, PRODUCT, DESIGN) | 400 words |
 | Each sprint record | 400 words |
 | Ledger "Current handoff" section | 150 words, rewritten at each handoff, never appended |
+| docs/requests.md | 1,000 words; move finished rows to docs/requests-done.md |
 | docs/testing.md | 400 words; move long result tables to the sprint records that own them |
 
 - The current handoff says only where things stand now and the next action. Before rewriting it, keep anything worth remembering as one dated line in `docs/log.md`; drop the rest.
@@ -151,4 +154,5 @@ Keep the records current as you go, not at the end:
 - Each slice: mark it active before coding, record checks and evidence when done, then rewrite the current handoff with the next action.
 - Each test run: the command and result in `docs/testing.md` (or the compact plan's evidence list), including what could not be checked.
 - Business systems always keep `docs/log.md` (dated one-line decisions and events) and `docs/testing.md`.
-- A new chat resumes from the `Phase:` line and the current handoff; read those first instead of replaying the old conversation.
+- Each new request, correction or decision: saved in the same turn it is said ([long projects](long-projects.md#save-it-when-it-is-said)).
+- A new or shortened chat resumes from the `Phase:` line, the current handoff and the open requests; read those first ([starting again](long-projects.md#starting-again)) instead of replaying the old conversation.

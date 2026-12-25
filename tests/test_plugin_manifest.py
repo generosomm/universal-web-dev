@@ -45,8 +45,7 @@ class PluginManifestTests(unittest.TestCase):
         body = '\n'.join(l for l in skill_text().splitlines()
                          if not l.startswith('This skill works together with these companion skills'))
         unused = {skill['name'] for _, skill in lock_skills() if '`{}`'.format(skill['name']) not in body}
-        # using-superpowers only teaches the AI how to find skills; guardrails.md keeps it from routing tasks.
-        self.assertEqual(unused, {'using-superpowers'})
+        self.assertEqual(unused, set())
 
     def test_marketplace_required_fields(self):
         self.assertTrue(self.market['name'])
@@ -106,7 +105,8 @@ class PluginManifestTests(unittest.TestCase):
     def test_the_only_hook_is_the_automatic_check(self):
         self.assertEqual(sorted(p.name for p in (ROOT / 'hooks').iterdir()), ['frontend-gate.mjs', 'hooks.json'])
         hooks = json.loads((ROOT / 'hooks' / 'hooks.json').read_text(encoding='utf-8'))['hooks']
-        self.assertEqual(sorted(hooks), ['PreToolUse', 'Stop', 'UserPromptSubmit'])
+        self.assertEqual(sorted(hooks), ['PreToolUse', 'SessionStart', 'Stop', 'UserPromptSubmit'])
+        self.assertEqual([group['matcher'] for group in hooks['SessionStart']], ['compact|resume|clear'])
         self.assertEqual([group['matcher'] for group in hooks['PreToolUse']], ['Write'])
         for groups in hooks.values():
             for group in groups:

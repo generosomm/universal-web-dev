@@ -19,7 +19,6 @@
   ],
   "dependencies": [
     "brainstorming",
-    "dispatching-parallel-agents",
     "executing-plans",
     "finishing-a-development-branch",
     "receiving-code-review",
@@ -28,7 +27,6 @@
     "systematic-debugging",
     "test-driven-development",
     "using-git-worktrees",
-    "using-superpowers",
     "verification-before-completion",
     "writing-plans",
     "ponytail",
@@ -54,6 +52,8 @@
     "observability-and-instrumentation",
     "ci-cd-and-automation",
     "api-and-interface-design",
+    "deprecation-and-migration",
+    "source-driven-development",
     "database-schema-designer",
     "supabase-postgres-best-practices",
     "owasp-security"
