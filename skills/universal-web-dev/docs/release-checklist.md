@@ -286,3 +286,25 @@ Now 39 companions from 17 repositories.
 - The Claude directory copy can't be built at its 220 KiB limit. It was already over it before this change: about 216 KiB of the skill's own text plus about 82 KiB of companions. That route is stopped, so the limit was left alone. Its unit tests use empty stand-ins for the companions and now check only how the copy is made, not its size.
 - Checked on Windows: unit tests, consistency, package check, plugin validation (passes with warnings), and installs from nothing by plugin and by installer (39 of 39 each). Updates from the 35-companion version: the installer added five and changed nothing else but this skill, a second run found nothing to change, and the plugin added five and switched `api-design-principles` off. The all-in-one bundle builds with 40 skill folders.
 - Not checked: the usage question and the model and effort guide in a real conversation, a plugin install after the helpers got their effort settings (validation passes), a website built with the new rules, the behaviour tests in `evals/`, or the bundle in Codex, Cursor or Gemini CLI.
+
+### Smaller main file, 25 December 2026
+
+SKILL.md went from about 29,600 to under 15,000 characters (about 4,700 tokens), so more of it stays in view after a long conversation is shortened. The full text moved to `references/page-rules.md`, `references/routing.md` and `references/guardrails.md`. A unit test now caps the size.
+
+Six behaviour tests, answers by Haiku 5.5, judged by Sonnet, $1.86 in total over several rounds. Full passes:
+
+| Test | Before | Smaller file |
+| --- | --- | --- |
+| Vague request gets questions with choices | 3 of 3 (23 December) | 3 of 3 |
+| Stops for a design pick | 5 of 6 | 5 of 6 |
+| Missing companions: stops and says how to install | 3 of 3 (23 December) | 3 of 3 |
+| Typo stays small | 3 of 3 | 3 of 3 |
+| Sorting client feedback | 2 of 3 | 2 of 3 |
+| Launch check covers the whole setup | 3 of 3 | 2 of 3 |
+
+- The first smaller version was worse: missing companions 1 of 3, and design pick 1 of 3, then 2 of 6, 2 of 6 and 3 of 6 while its wording was fixed. Typo dropped to 2 of 3 once. The design pick became its own rule with the list of what each option holds, the missing-companions message offers to continue without them, and a typo no longer opens the guardrails.
+- "Before" is the published version (86a07fd) run on the same day, except the two rows marked 23 December, which come from an older version.
+- These are the last scores after those fixes, not a first try. Earlier rounds are not in the table. With 3 to 6 answers each, one answer either way can be chance.
+- The launch check scored 7 of 9 over all rounds of the smaller file, against 3 of 3 for the published one. It may be slightly weaker; this isn't settled.
+- The exact final text was not run on all six. The line that keeps a typo out of the guardrails was added after the other five tests, and only the typo test ran with it. A few words in several rules and the companion section were also changed to fit the size cap, and most of those were never run.
+- Not checked: a long conversation that really gets shortened, a full website build, other models, or the rest of `evals/`.

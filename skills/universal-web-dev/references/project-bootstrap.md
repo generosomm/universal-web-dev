@@ -81,6 +81,15 @@ Every website gets one, so anyone can find a file without asking. It lives in RE
 - **CHANGELOG.md** only when people outside the build follow versions, such as a client, another team or a public package. Otherwise the plan and `docs/log.md` already say what changed.
 - **Before handover or launch:** follow the README's setup steps from a clean copy, compare the folder map with the real folders, and use the `documentation-and-adrs` drift check to find records older than the code they describe. When it can't tell, say so; that isn't the same as current.
 
+## Written as the project's own
+
+Documents, test records, code comments, commits and pull requests belong to the developer and read that way:
+
+- **No AI credits or tool names** unless the developer or their team wants them: no "Generated with", no AI co-author line, no "As an AI" and no list of skills used. If the tool still adds one by itself, tell the developer which setting turns it off, from the tool's current docs; don't change it yourself. Leave existing history alone unless asked. Names the project really needs stay, such as an AI service it calls or its `CLAUDE.md` file; when the developer wants that file out of the repository, use the tool's personal, uncommitted one.
+- **Plain and specific.** Short sentences in the developer's usual words, the real names of pages, files and commands, and the real reason for a choice. No introduction that says what the document will say, no closing summary, no emoji headings, no bold label on every line, no praise of the project. Match documents the developer wrote; `humanizer` can check a long one.
+- **Test records say what happened:** what was checked, how, on what, the date and the result. "Automated test", "checked in Chrome at 390 px" and "not checked" are natural and true. Never write that a person tested, reviewed or approved something when nobody did.
+- The developer reads each document before it is shared, because they will be asked about it. If a client, employer or school asks about AI use or requires it to be stated, the answer is the true one.
+
 ## Sprint ledger and live updates
 
 Use a compact table: ID, outcome, acceptance summary, dependencies, status, record/tests. Plan the full MVP without fixed sprint counts or invented dates; optional expansion stays outside MVP. Each slice should produce a small usable flow, not separate disconnected UI and backend batches.
