@@ -44,6 +44,33 @@ The house finish for a new design. It is a finish, not the idea: the brand, brie
 
 **A touch of 3D: one small piece a page at most.** It shows something real: the product turning, a layered card, a small scene from the site's idea. Try CSS `perspective` or a pre-rendered picture first; load a 3D library only when the visitor gains from turning the thing, after the page is usable, and pause it off screen. It never takes over scrolling, holds text people need, or blocks a tap, and it stands still for `prefers-reduced-motion` with a picture as its fallback. Most app screens need none.
 
+## Interactive, never annoying
+
+The small reactions that make a site feel alive are called microinteractions. The first kind belongs on every page, the second only where it helps:
+
+**1. Everything usable reacts.** Each link, button, card, picture link, menu, dropdown and field has a hover, pressed and keyboard-focus look, from one shared set of styles, so the same kind of thing always reacts the same way. Hover is one step stronger in colour or a move of a few pixels, 100 to 200ms. Things that do nothing never get a hand cursor, lift or underline; a light row tint to help reading a table is the most they get.
+
+**2. A few parts can be tried.** Go through each section and ask what a visitor would want to know, compare or test there. Add interaction where it answers that faster than text:
+
+| The visitor wonders | Interaction that helps |
+| --- | --- |
+| "What does this mean?" | Pointing at, focusing or tapping an item explains it in simple words in one fixed place nearby; moving away brings the original text back |
+| "Which one is better?" | A slider or switch between the two |
+| "What would it cost me?" | A small calculator that uses the site's real prices |
+| "How does it work?" | A short example they answer, with typed answers allowed |
+| "Is there more?" | Arrows, tabs or filters that show what is left |
+
+**Keep it only if it passes all of these.** Otherwise leave that part still, and say so:
+
+- **Useful:** you can name the question it answers. "It looks cool" is not one. Usually one to three parts to try on a marketing page, more only when each answers a different question; app screens get only what speeds up the work.
+- **Calm:** it starts because the visitor did something. No sound, custom cursor, chasing or shaking parts, popups on hover, autoplay, taken-over scrolling, or replaying each time they scroll past.
+- **Steady:** nothing around it moves. Reserve the space for the longest text, and keep one answer showing while the pointer crosses the gaps between items.
+- **Quick and forgiving:** it never delays a click or reading, can be interrupted, and undoes itself or has a clear way back.
+- **For everyone:** the same information comes by tap and keyboard, nothing important shows only on hover, and movement stops for `prefers-reduced-motion`.
+- **Fits the screen:** the controls and what they change are visible together, also in a 1366 × 650 window and on a phone.
+
+Test it with a real pointer, the keyboard and a phone-size tap: start it, leave it, repeat it quickly, and check that the page did not jump.
+
 ## The frontend team
 
 Open each one for its own job, so they add to one look instead of competing. When two disagree about looks, the picked design wins, then the [house finish](#compact-soft-glass-a-touch-of-3d), then the direction skill. Readability, keyboard use and accessibility win over any style.
@@ -83,6 +110,7 @@ DESIGN.md starts with this table, one column for each page. In an existing proje
 | Shared parts reused, new ones added, nothing copied | | |
 | The site's one idea, in a sentence, visible on the first screen | | |
 | Compact: what is one tap away, and nothing important hidden | | |
+| Interactive: every control reacts; which parts can be tried and the question each answers; tested by mouse, tap and keyboard | | |
 | Soft glass on which floating part, solid fallback; 3D piece or "none", and why | | |
 | Everything that worked before still works (existing site) | | |
 | Matches the other pages: header, footer, buttons, forms, headings, spacing | n/a | |
