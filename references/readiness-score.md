@@ -27,7 +27,7 @@ Each category scores 0 to 100 from its applicable items. The total is the weight
 
 ## Launch setup
 
-"Safe to launch" means everything the site needs is set up and was tested, not only that its pages look right. Check each line that applies on the real address and record it as **set up** (with the evidence), **not needed** (with the reason), **missing** or **not checked** (with how to check it):
+"Safe to launch" means everything the site needs is set up and was tested, not only that its pages look right. Check each line that applies on the real address and record it as **set up** (with the evidence), **not needed** (with the reason), **missing** or **not checked** (with how to check it). Files or pasted code can't prove most of them; mark those not checked:
 
 | Setup | Proof |
 | --- | --- |
@@ -44,6 +44,16 @@ Each category scores 0 to 100 from its applicable items. The total is the weight
 | Ownership | Domain, hosting, email and payment accounts are in the owner's name, with renewals noted |
 
 Never answer "is it safe to launch?" with a plain yes. Say what is set up, what is missing and what couldn't be checked. Even a **Ready** site is "ready to launch, with these checks done", never "secure" or "unhackable".
+
+### In plain words
+
+When the owner isn't technical, the table is for them, not for a developer:
+
+- Start with the answer in one or two sentences, then **what to do first**: one action, who does it and how they will know it worked. The table comes after.
+- Say what each line means for their business before any technical name: "customers must not be able to open each other's orders", not "authorization". Explain a term they will meet the first time it appears ("live keys: the codes that let the site take real money").
+- Leave out terms they won't use, such as Git, noindex, coverage percentages and skill names. Still say in one plain line which checks could not run.
+- For each line not set up, give something they can do or see themselves, or the exact question to send to whoever built the site.
+- End with a short list in order: before launch, on the day, and after.
 
 ## Scoring rules
 
