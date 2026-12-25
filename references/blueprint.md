@@ -86,7 +86,7 @@ Take them in this order:
 4. Must-do features, then [feature tiers](feature-review.md#tiers) for them to tick.
 5. What happens after a request or order, what is saved, who updates the site, budget per month, deadline, existing domain, email, hosting or accounts.
 6. Pages, navigation and the flow of each key page (`information-architecture`, written into the blueprint, not a separate `.design/` record).
-7. Design: at least 3 quick sketches to pick from, then the full look of the pick ([design quality](design-quality.md)). After "choose for me", they come right after the plan is approved instead.
+7. Design: at least 3 quick sketches to pick from, then the full look of the pick ([design quality](design-quality.md)) and how the [menu bar moves](menu-bar.md). After "choose for me", they come right after the plan is approved instead.
 8. Your recommendations for everything else in [Contents](#contents), each shown as a choice.
 
 For a client project, also fill the [client brief](templates/client-brief.md) and draft the questions the developer sends to the client ([client workflow](client-workflow.md)).
