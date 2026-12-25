@@ -539,8 +539,77 @@ class InstallerTests(unittest.TestCase):
         self.assertIn('modified', self.sync_without_network())
         self.assertIn('local edit', entry.read_text())
         (self.dest / 'example/.universal-web-dev-install.json').unlink()
-        self.assertIn('unmanaged', self.sync_without_network())
+        self.assertIn('kept example', self.sync_output())
         self.assertIn('local edit', entry.read_text())
+        self.assertFalse((self.root / 'skills-backups').exists())
+
+    def sync_output(self, *args, **patches):
+        with patch.object(self.mod, 'SOURCE_ROOT', self.source), \
+                patch.object(self.mod, 'download', **(patches or {'return_value': self.payload})), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.mod.main(['--manifest', str(self.manifest), '--dest', str(self.dest), '--sync', *(args or ('--apply',))])
+        return out.getvalue()
+
+    def copy_without_receipt(self):
+        self.run_install('--apply')
+        (self.dest / 'example/.universal-web-dev-install.json').unlink()
+
+    def test_sync_takes_over_a_matching_copy_without_receipt(self):
+        self.copy_without_receipt()
+        (self.dest / 'example/UPSTREAM-NOTICE.txt').unlink()
+        entry = self.dest / 'example/SKILL.md'
+        entry.write_bytes(entry.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+        self.assertIn('taken over example', self.sync_output())
+        self.assertTrue((self.dest / 'example/UPSTREAM-NOTICE.txt').exists())
+        self.assertEqual(len(list((self.root / 'skills-backups').glob('*/example/SKILL.md'))), 1)
+        self.assertIn('skip (unchanged) example', self.sync_without_network())
+        self.data['packages'][0]['ref'] = 'b' * 40
+        self.write_manifest()
+        self.assertIn('update example', self.sync_output())
+
+    def test_sync_plan_for_a_copy_without_receipt_needs_no_network(self):
+        self.copy_without_receipt()
+        out = self.sync_output('--profile', 'all', side_effect=AssertionError('network'))
+        self.assertIn('compare example', out)
+        self.assertFalse((self.dest / 'example/.universal-web-dev-install.json').exists())
+
+    def test_sync_keeps_a_copy_with_an_added_or_missing_file(self):
+        self.copy_without_receipt()
+        extra = self.dest / 'example/my-notes.md'
+        extra.write_text('mine')
+        self.assertIn('kept example', self.sync_output())
+        extra.unlink()
+        (self.dest / 'example/references/a.md').unlink()
+        self.assertIn('kept example', self.sync_output())
+        self.assertFalse((self.root / 'skills-backups').exists())
+
+    def test_sync_keeps_a_copy_it_cannot_compare_offline(self):
+        self.copy_without_receipt()
+        self.assertIn('kept example', self.sync_output(side_effect=OSError('offline')))
+        self.assertTrue((self.dest / 'example/SKILL.md').exists())
+
+    def test_offline_still_fails_when_the_same_source_is_needed_for_an_install(self):
+        self.copy_without_receipt()
+        self.data['packages'][0]['skills'].append({'name': 'second', 'path': 'second'})
+        self.write_manifest()
+        with self.assertRaises(OSError):
+            self.sync_output(side_effect=OSError('offline'))
+        self.assertFalse((self.dest / 'second').exists())
+
+    def test_sync_leaves_a_link_to_another_folder_alone(self):
+        self.copy_without_receipt()
+        shared = self.root / 'shared-example'
+        os.replace(self.dest / 'example', shared)
+        if os.name == 'nt':
+            import _winapi
+            _winapi.CreateJunction(str(shared), str(self.dest / 'example'))
+            self.addCleanup(lambda: os.path.lexists(self.dest / 'example') and os.rmdir(self.dest / 'example'))
+            self.assertIn('skip (linked to', self.sync_without_network())
+            self.assertFalse((shared / '.universal-web-dev-install.json').exists())
+        else:
+            (self.dest / 'example').symlink_to(shared, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, 'symlink'):
+                self.sync_without_network()
 
     def test_sync_malformed_and_foreign_receipts_are_not_authorization(self):
         self.run_install('--apply')

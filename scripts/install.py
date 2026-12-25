@@ -157,6 +157,28 @@ def managed_status(target, desired):
         return 'unmanaged'
 
 
+def skill_files(root):
+    """Every file of an installed or staged skill, without our own records and caches."""
+    files = {}
+    for path in root.rglob('*'):
+        relative = path.relative_to(root)
+        if path.is_symlink():
+            raise ValueError('Refusing content symlink: ' + str(path))
+        if (not path.is_file() or path.suffix == '.pyc' or '__pycache__' in relative.parts
+                or relative.parts[0] in {RECEIPT, 'UPSTREAM-NOTICE.txt', 'upstream-licenses'}):
+            continue
+        files[relative.as_posix()] = path.read_bytes().replace(b'\r\n', b'\n')
+    return files
+
+
+def same_skill(installed, staged):
+    """True only when nothing was added, removed or edited. Line endings don't count."""
+    try:
+        return skill_files(installed) == skill_files(staged)
+    except (ValueError, OSError):
+        return False
+
+
 def safe_path(value, root_ok=False):
     if not isinstance(value, str) or not value or '\\' in value or ':' in value:
         raise ValueError('Unsafe relative path: ' + repr(value))
@@ -421,7 +443,7 @@ def main(argv=None):
         if package.get('manual_reason'):
             print('Manual: {}: {}'.format(package['id'], package['manual_reason']))
         entries.extend((s['name'], package, s) for s in package['skills'])
-    pending = []
+    pending, compare = [], set()
     for name, package, skill in entries:
         link = dest / name
         if package is None and link.is_symlink() and link.resolve() == SOURCE_ROOT:
@@ -438,14 +460,21 @@ def main(argv=None):
             elif args.sync:
                 status = managed_status(target, desired_identity(name, package, skill))
                 action = 'update' if status == 'update' else 'skip (' + status + ')'
+                if status == 'unmanaged' and package and not os.path.lexists(target / RECEIPT):
+                    if target.resolve() != target:
+                        action = 'skip (linked to {})'.format(target.resolve())
+                    else:
+                        action = 'compare'
+                        compare.add(name)
             else:
                 action = 'skip'
             if package is None and target.resolve() == SOURCE_ROOT:
                 # Installed by copying the whole skill folder (for example `npx skills add`)
                 # and run from that copy: never replace the folder this script runs from.
                 action = 'skip (this copy is running the installer)'
-        print('{} {} -> {}'.format(action, name, target))
-        if action in {'install', 'update'}:
+        note = ' (no install record; taken over with a backup if it matches this release, otherwise kept)' if action == 'compare' else ''
+        print('{} {} -> {}{}'.format(action, name, target, note))
+        if action in {'install', 'update', 'compare'}:
             pending.append((name, package, skill, target))
     report_no_longer_required(dest, manifest)
     if not args.apply or not pending:
@@ -458,7 +487,8 @@ def main(argv=None):
         scratch = Path(scratch)
         staged = scratch / 'staged'
         staged.mkdir()
-        repositories = {}
+        repositories, unreachable, kept = {}, set(), set()
+        needed = {(p['repo'], p['ref']) for n, p, _, _ in pending if p and n not in compare}
         for name, package, skill, target in pending:
             output = staged / name
             if package is None:
@@ -472,6 +502,10 @@ def main(argv=None):
                     raise ValueError('; '.join(errors))
             else:
                 key = (package['repo'], package['ref'])
+                if key in unreachable:
+                    kept.add(name)
+                    print('kept {} (its source could not be reached, so it was not compared)'.format(name))
+                    continue
                 if key not in repositories:
                     paths, excluded = set(), set()
                     for _, candidate, candidate_skill, _ in pending:
@@ -481,7 +515,16 @@ def main(argv=None):
                             paths.update(s['source'] for s in candidate_skill.get('support', []))
                             paths.update(candidate['license_files'])
                     print('Source: {} @ {}'.format(*key), flush=True)
-                    repositories[key] = unpack(download(package), scratch / ('archive-' + str(len(repositories))),
+                    try:
+                        data = download(package)
+                    except OSError:
+                        if key in needed:
+                            raise
+                        unreachable.add(key)
+                        kept.add(name)
+                        print('kept {} (its source could not be reached, so it was not compared)'.format(name))
+                        continue
+                    repositories[key] = unpack(data, scratch / ('archive-' + str(len(repositories))),
                                                selected_paths=sorted(paths), excluded_paths=sorted(excluded))
                 repository = repositories[key]
                 copy_safe(repository.joinpath(*safe_path(skill['path'], True).parts), output)
@@ -503,7 +546,12 @@ def main(argv=None):
             receipt = {'version': 1, 'identity': desired_identity(name, package, skill),
                        'digest': content_digest(output)}
             (output / RECEIPT).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
-        commit(staged, {name: target for name, _, _, target in pending}, dest)
+            if name in compare and not same_skill(target, output):
+                kept.add(name)
+                print('kept {} (it differs from this release, so it may be customized; not updated)'.format(name))
+        commit(staged, {name: target for name, _, _, target in pending if name not in kept}, dest)
+        for name in sorted(compare - kept):
+            print('taken over {} (it matches this release; later updates include it)'.format(name))
     return 0
 
 
